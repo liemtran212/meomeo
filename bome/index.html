@@ -44,6 +44,7 @@ const THU=['CN','T2','T3','T4','T5','T6','T7'];
 const AI={be:'bé',bo:'Bố',me:'Mẹ',chi:'Chị Linh Chi'};const MA0={nhancd:'Máy bé nhận cài đặt'};const MA={cau:'Câu hỏi',luot:'Xong một bài',manh:'Mở mảnh ghép',qua:'Nhận quà',choi:'Dùng vé chơi',thoitrang:'Chơi thời trang',nauan:'Chơi nấu ăn',bay:'Chơi Mèo bay',thu:'Gửi thử',tangve:'Bố mẹ tặng vé',trao:'Bố mẹ đã trao quà',tg:'Thời gian dùng app',...MA0};
 const ct=s=>{const o={};String(s||'').split('; ').forEach(p=>{const i=p.indexOf(': ');if(i>0)o[p.slice(0,i)]=p.slice(i+2)});return o};
 const phut=x=>{x=Math.round(x);return x<60?x+' phút':Math.floor(x/60)+' giờ '+(x%60?x%60+' phút':'')};
+let NDK=null;fetch('../noidung.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{NDK=j;ve()}).catch(()=>{});
 let DS=[],chon=dk(new Date()),luc=null,loi='',xem='ngay',CD=null,NHAP=null,baoCD='';
 const URL_=()=>`https://script.google.com/macros/s/${encodeURIComponent(CFG.s)}/exec`;
 async function taiCD(){try{const r=await fetch(URL_()+'?cd=1&t='+Date.now(),{cache:'no-store'});CD=await r.json()}catch(e){}}
@@ -117,6 +118,11 @@ function ve(){
  <div class="so"><b>${r.dung}<small style="font-size:15px;color:var(--phu)">/${tongCau}</small></b><span>câu đúng${tongCau?` (${Math.round(r.dung/tongCau*100)}%)`:''}</span></div>
  <div class="so"><b>${r.bai}</b><span>bài xong · ${r.ve} vé được</span></div></div>
  ${r.n?'':'<p class="ghi" style="margin:10px 0 0">Ngày này bé chưa dùng app (hoặc máy của bé chưa gửi dữ liệu về).</p>'}</div>`;
+ // nội dung mới trong ngày
+ if(NDK){const[y,m,dd]=NDK.bat.split('-').map(Number),a=new Date(y,m-1,dd),i=Math.round((new Date(chon+'T00:00:00')-a)/864e5),n=NDK.ngay[i],th=NDK.canh[((i%NDK.canh.length)+NDK.canh.length)%NDK.canh.length],con=NDK.ngay.length-1-Math.round((new Date(hn+'T00:00:00')-a)/864e5);
+  const tenDo=n?(n.do[0]=='mau'?`Màu mới cho áo, váy, giày: ${n.do[2]}`:(n.do[0]=='mu'?'Mũ/kẹp tóc: ':n.do[0]=='phu'?'Đồ cầm tay: ':'Hoa văn áo: ')+n.do[1].slice(2)+' '+n.do[2]):'';
+  h+=`<div class="the"><h2>Nội dung mới ${ten.toLowerCase()}</h2>${n?`<div class="dong"><span>👗 Thời trang</span><span>${esc(tenDo)}</span></div><div class="dong"><span>🍳 Nấu ăn</span><span>${esc(n.mon.e+' '+n.mon.ten)}</span></div>`:'<p class="ghi" style="margin:0 0 6px">Không có đồ hay món mới ngày này.</p>'}<div class="dong"><span>🐱 Mèo bay</span><span>${esc(th.vat+' '+th.ten)}</span></div>
+  ${chon==hn?`<p class="ghi" style="margin:8px 0 0">${con>7?`Kho nội dung còn ${con} ngày.`:con>0?`⚠️ Kho nội dung chỉ còn ${con} ngày, nhắn Claude để soạn thêm.`:'⚠️ Kho nội dung đã hết, nhắn Claude để soạn thêm.'}</p>`:''}</div>`}
  // 7 ngày
  const ngays=[];for(let i=6;i>=0;i--){const x=new Date(d);x.setDate(x.getDate()-i);ngays.push(dk(x))}
  const t7=ngays.map(n=>({n,r:tomTat(n)})),max=Math.max(5,...t7.map(x=>x.r.dung));
