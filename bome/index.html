@@ -38,13 +38,14 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const dk=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const gio=d=>{const x=new Date(d);return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
 const THU=['CN','T2','T3','T4','T5','T6','T7'];
+const MA={cau:'Câu hỏi',luot:'Xong một bài',manh:'Mở mảnh ghép',qua:'Nhận quà',choi:'Dùng vé chơi',thoitrang:'Chơi thời trang',nauan:'Chơi nấu ăn',bay:'Chơi Mèo bay',thu:'Gửi thử',tangve:'Bố mẹ tặng vé',trao:'Bố mẹ đã trao quà',tg:'Thời gian dùng app'};
 const ct=s=>{const o={};String(s||'').split('; ').forEach(p=>{const i=p.indexOf(': ');if(i>0)o[p.slice(0,i)]=p.slice(i+2)});return o};
 const phut=x=>{x=Math.round(x);return x<60?x+' phút':Math.floor(x/60)+' giờ '+(x%60?x%60+' phút':'')};
 let DS=[],chon=dk(new Date()),luc=null,loi='';
 async function tai(){if(!CFG.s||!CFG.k){ve();return}
  $('#capnhat').textContent='Đang cập nhật…';
- try{const r=await fetch(`https://script.google.com/macros/s/${encodeURIComponent(CFG.s)}/exec?k=${encodeURIComponent(CFG.k)}&ngay=14&t=${Date.now()}`,{cache:'no-store'});const j=await r.json();DS=(j.ds||[]).map(x=>({...x,d:new Date(x.t),o:ct(x.ct)})).filter(x=>x.loai!='Gửi thử');DS.sort((a,b)=>a.d-b.d);luc=new Date();loi='';try{localStorage.setItem(KHO+'-ds',JSON.stringify(j))}catch(e){}}
- catch(e){loi='Chưa tải được dữ liệu mới (máy đang mất mạng?). Đang hiện dữ liệu lần trước.';if(!DS.length){try{const j=JSON.parse(localStorage.getItem(KHO+'-ds')||'{}');DS=(j.ds||[]).map(x=>({...x,d:new Date(x.t),o:ct(x.ct)})).filter(x=>x.loai!='Gửi thử')}catch(_){}}}
+ try{const r=await fetch(`https://script.google.com/macros/s/${encodeURIComponent(CFG.s)}/exec?k=${encodeURIComponent(CFG.k)}&ngay=14&t=${Date.now()}`,{cache:'no-store'});const j=await r.json();DS=(j.ds||[]).map(x=>({...x,loai:MA[x.loai]||x.loai,d:new Date(x.t),o:ct(x.ct)})).filter(x=>x.loai!='Gửi thử');DS.sort((a,b)=>a.d-b.d);luc=new Date();loi='';try{localStorage.setItem(KHO+'-ds',JSON.stringify(j))}catch(e){}}
+ catch(e){loi='Chưa tải được dữ liệu mới (máy đang mất mạng?). Đang hiện dữ liệu lần trước.';if(!DS.length){try{const j=JSON.parse(localStorage.getItem(KHO+'-ds')||'{}');DS=(j.ds||[]).map(x=>({...x,loai:MA[x.loai]||x.loai,d:new Date(x.t),o:ct(x.ct)})).filter(x=>x.loai!='Gửi thử')}catch(_){}}}
  ve()}
 function tomTat(ngay){const a=DS.filter(x=>dk(x.d)==ngay),r={hoc:0,choi:0,dung:0,sai:0,dauDung:0,bai:0,ve:0,veDung:0,manh:0,qua:[],tro:{},choiDs:{},n:a.length};
  a.forEach(x=>{const o=x.o;switch(x.loai){
