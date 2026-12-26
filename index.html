@@ -436,7 +436,7 @@ bome:()=>{const ngay=Object.keys(S.nk).sort().reverse().slice(0,14),chua=S.kho.f
  <p class="ghi" style="margin:6px 0">Số câu đúng ngay (trên 6) để được 1 vé:</p><div class="chonnho">${[3,4,5,6].map(v=>`<button data-a="can" data-v="${v}" aria-pressed="${S.can==v}">${v} câu</button>`).join('')}</div>
  <p class="ghi" style="margin:6px 0">Mỗi vé được chơi:</p><div class="chonnho">${[3,5,10,15].map(v=>`<button data-a="phut" data-v="${v}" aria-pressed="${S.phut==v}">${v} phút</button>`).join('')}<button data-a="tangve">🎁 Tặng bé 1 vé</button></div>
  <label for="link">📲 Báo kết quả về máy bố mẹ (Google Sheet)</label><input type="text" id="link" value="${esc(S.link||'')}" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" style="font-size:17px">
- <div class="chonnho" style="margin-top:8px"><button data-a="luulink">Lưu và gửi thử</button></div>
+ <div class="chonnho" style="margin-top:8px"><button data-a="danlink">📋 Dán link</button><button data-a="luulink">Lưu và gửi thử</button></div>
  <p class="ghi" style="margin:6px 0 0">${S.link?`Lần gửi gần nhất: ${S.guiLuc?new Date(S.guiLuc).toLocaleString('vi-VN'):'chưa gửi'} · còn ${(S.hang||[]).length} dòng chờ gửi (tự gửi khi có mạng).`:'Chưa cài. Dữ liệu vẫn được lưu trên iPad và sẽ gửi khi bố mẹ dán link.'}</p>
  <label for="ten">Tên của bé</label><input type="text" id="ten" maxlength="16" value="${esc(S.ten)}">
  <label>Tên người hướng dẫn</label>${['bo','me','chi'].map(k=>`<input type="text" id="ng-${k}" maxlength="20" value="${esc(tenNg(k))}" style="margin-bottom:8px">`).join('')}
@@ -524,6 +524,7 @@ const A={
  bnhac:()=>{S.nhac=!S.nhac;luu();S.nhac?batNhac():tatNhac()},
  bai:v=>{S.nhac=true;doiBai(+v)},
  bome:()=>{khoaBoMe();return 1},
+ danlink:()=>{const o=$('#link');if(navigator.clipboard&&navigator.clipboard.readText){navigator.clipboard.readText().then(t=>{t=(t||'').trim();if(t){o.value=t;o.focus()}else alert('Bộ nhớ tạm đang trống. Hãy sao chép link trước.')}).catch(()=>{o.focus();alert('Máy chưa cho phép dán tự động. Hãy giữ tay vào ô link rồi chọn Dán.')})}else{o.focus()}return 1},
  giong:v=>{S.giong=+v;luu();doc('Giọng đọc to như thế này nhé','vi',null,'meo')},
  am:v=>{S.am=+v;luu();if(S.nhac){if(!choi)batNhac();nhacNho(false)}},
  toc:v=>{S.toc=+v;luu();doc('Đọc nhanh chậm thế này nhé','vi',null,'meo')},
@@ -696,19 +697,20 @@ function ve(){if(V.m!='bay'&&typeof dungBay=='function')dungBay();app.innerHTML=
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;if(!A[a]&&!M[a])return;ac();demGio();if(a!='tl'&&a!='bome')hieu('pop');
  const r=A[a]?A[a](b.dataset.v):(V={m:a});if(r!==1){ve();if(a!='tl'&&a!='mic'&&a!='chamd')scrollTo(0,0)}});
 // Android/Chrome: giữ tay sẽ hiện menu trình duyệt, chặn đi để nút Bố mẹ giữ 2 giây hoạt động
-document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
 function khoaBoMe(){if(document.getElementById('khoa'))return;const x=6+Math.floor(Math.random()*4),y=6+Math.floor(Math.random()*4),dap=x*y;
 let ds=[dap,dap+x,dap-y].sort(()=>Math.random()-.5);
 const d=document.createElement('div');d.id='khoa';d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:999';
 d.innerHTML=`<div style="background:#fff;border-radius:24px;padding:24px;max-width:420px;width:90%;text-align:center;font-family:inherit"><p style="font-size:20px;margin:0 0 6px">Dành cho bố mẹ</p><p style="font-size:34px;font-weight:700;margin:6px 0 16px">${x} × ${y} = ?</p><div style="display:flex;gap:10px;justify-content:center">${ds.map(n=>`<button data-n="${n}" style="font-size:26px;padding:12px 18px;border-radius:16px;border:3px solid #333;background:#fdf0f5">${n}</button>`).join('')}</div><button data-n="huy" style="margin-top:16px;font-size:18px;padding:8px 20px;border-radius:14px;border:2px solid #999;background:#fff">Đóng</button></div>`;
 d.addEventListener('click',e=>{const n=e.target.dataset&&e.target.dataset.n;if(e.target===d||n==='huy'){d.remove();return}if(!n)return;d.remove();if(+n===dap){hieu('dung');V={m:'bome',lui:'nha'};ve();scrollTo(0,0)}});
 document.body.appendChild(d)}
-document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){tatNhac();clearTimeout(hen1);clearTimeout(hen2);TTS&&TTS.cancel()}else if(S.nhac&&V.m!='dau')batNhac()});
 const moKhoa=()=>{const a=ac();if(a){try{const b=a.createBuffer(1,1,22050),x=a.createBufferSource();x.buffer=b;x.connect(a.destination);x.start(0)}catch(e){}}if(TTS&&!moKhoa.xong){moKhoa.xong=1;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='vi-VN';TTS.speak(u)}catch(e){}}};
 ['touchend','pointerdown','click'].forEach(k=>document.addEventListener(k,()=>{moKhoa();if(S.nhac&&S.ten&&!choi)batNhac();if(V.m=='nha'&&!moKhoa.chao){moKhoa.chao=1;setTimeout(LAP.nha,300)}},{once:true,capture:true}));
 ap();ve();
 }
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});navigator.storage?.persist?.();
+(()=>{const BAN='9191b8b8';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}if(typeof V=='undefined'||V.m=='nha'||V.m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
 </script>
 </body></html>
