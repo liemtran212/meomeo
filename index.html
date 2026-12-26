@@ -403,7 +403,7 @@ nha:()=>{const q=quaNay(),mo=S.qua.mo[q.k]||0;return`<div class="hang"><div clas
  <button data-a="vao" data-v="qua" style="width:100%;margin-top:16px;display:flex;align-items:center;gap:14px;text-align:left;background:#fff"><div style="width:180px;flex:none">${ghep(q,mo,true)}</div><div class="gian"><div style="font-size:24px">🧩 ${mo}/${q.m} mảnh</div><div class="cham5">${[0,1,2,3,4].map(i=>`<b class="${i<S.qua.dem?'co':''}"></b>`).join('')}</div></div></button>
  <button class="o" data-a="khu" style="width:100%;margin-top:16px;min-height:120px;flex-direction:row;gap:18px"><span class="hinh">🎪</span>Khu vui chơi ${veNho()}${conGio()>0?`<span class="sao">⏱ ${dongHo()}</span>`:''}</button>
  <div class="luoi" style="margin-top:16px;grid-template-columns:repeat(3,1fr)"><button class="o nho" data-a="vao" data-v="nhac"><span class="hinh">🎶</span>Nhạc</button><button class="o nho" data-a="vao" data-v="chonng"><span class="hinh">👨‍👩‍👧</span>Đổi người</button><button class="o nho" data-a="bome" aria-label="Dành cho bố mẹ, giữ 2 giây"><span class="hinh">⚙️</span>Bố mẹ</button></div>
- <p class="ghi" style="text-align:center">Nút Bố mẹ: giữ tay 2 giây để mở.</p>`},
+ <p class="ghi" style="text-align:center">Nút Bố mẹ: bấm rồi trả lời phép tính để mở.</p>`},
 tv:()=>`${dauTrang('Tiếng Việt',1)}<div class="chao" style="margin-bottom:14px"><div class="hinhsvg">${MEO}</div><div class="boi">Meomeo cùng ${esc(S.ten)} học chữ nhé!</div></div><div class="luoi"><button class="o" data-a="cvbang"><span class="hinh">📖</span>Học chữ</button><button class="o" data-a="choi" data-v="cvtim"><span class="hinh">🔍</span>Tìm chữ</button><button class="o" data-a="choi" data-v="cvdau"><span class="hinh">🧩</span>Chữ nào còn thiếu</button><button class="o" data-a="choi" data-v="cvam"><span class="hinh">👂</span>Nghe âm chọn hình</button><button class="o" data-a="cvnoi"><span class="hinh">🎤</span>Nói theo</button></div>`,
 cvbang:()=>`${dauTrang('Học chữ',1)}<div class="bang">${CV.map((c,i)=>`<button data-a="cvthe" data-v="${i}" class="${S.cv[c[0]]?'da':''}">${c[0]}</button>`).join('')}</div>`,
 cvthe:()=>{const c=CV[V.i];return`${dauTrang('Chữ '+c[0],1)}<button class="the moi" data-a="lap" style="width:100%;display:block"><p class="chu">${hoa(c[0])}<small>${c[0]}</small></p><div class="anh">${c[3]}</div><div class="tu">${daTo(c[2],c[0])}</div></button>
@@ -523,7 +523,7 @@ const A={
  noitoi:()=>{V.k++;V.kq='';V.cham='';V.xong=0;if(V.k>=V.ds.length){ketThuc(V.dungN||0,V.ds.length,null,'Nói theo');return 1}else setTimeout(docNoi,200)},
  bnhac:()=>{S.nhac=!S.nhac;luu();S.nhac?batNhac():tatNhac()},
  bai:v=>{S.nhac=true;doiBai(+v)},
- bome:()=>1,
+ bome:()=>{khoaBoMe();return 1},
  giong:v=>{S.giong=+v;luu();doc('Giọng đọc to như thế này nhé','vi',null,'meo')},
  am:v=>{S.am=+v;luu();if(S.nhac){if(!choi)batNhac();nhacNho(false)}},
  toc:v=>{S.toc=+v;luu();doc('Đọc nhanh chậm thế này nhé','vi',null,'meo')},
@@ -697,8 +697,13 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.d
  const r=A[a]?A[a](b.dataset.v):(V={m:a});if(r!==1){ve();if(a!='tl'&&a!='mic'&&a!='chamd')scrollTo(0,0)}});
 // Android/Chrome: giữ tay sẽ hiện menu trình duyệt, chặn đi để nút Bố mẹ giữ 2 giây hoạt động
 document.addEventListener('contextmenu',e=>e.preventDefault());
-let giu;app.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-a=bome]');if(!b)return;giu=setTimeout(()=>{hieu('dung');V={m:'bome',lui:'nha'};ve();scrollTo(0,0)},1800)});
-['pointerup','pointerleave','pointercancel'].forEach(k=>app.addEventListener(k,()=>clearTimeout(giu)));
+function khoaBoMe(){if(document.getElementById('khoa'))return;const x=6+Math.floor(Math.random()*4),y=6+Math.floor(Math.random()*4),dap=x*y;
+let ds=[dap,dap+x,dap-y].sort(()=>Math.random()-.5);
+const d=document.createElement('div');d.id='khoa';d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:999';
+d.innerHTML=`<div style="background:#fff;border-radius:24px;padding:24px;max-width:420px;width:90%;text-align:center;font-family:inherit"><p style="font-size:20px;margin:0 0 6px">Dành cho bố mẹ</p><p style="font-size:34px;font-weight:700;margin:6px 0 16px">${x} × ${y} = ?</p><div style="display:flex;gap:10px;justify-content:center">${ds.map(n=>`<button data-n="${n}" style="font-size:26px;padding:12px 18px;border-radius:16px;border:3px solid #333;background:#fdf0f5">${n}</button>`).join('')}</div><button data-n="huy" style="margin-top:16px;font-size:18px;padding:8px 20px;border-radius:14px;border:2px solid #999;background:#fff">Đóng</button></div>`;
+d.addEventListener('click',e=>{const n=e.target.dataset&&e.target.dataset.n;if(e.target===d||n==='huy'){d.remove();return}if(!n)return;d.remove();if(+n===dap){hieu('dung');V={m:'bome',lui:'nha'};ve();scrollTo(0,0)}});
+document.body.appendChild(d)}
+document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('visibilitychange',()=>{if(document.hidden){tatNhac();clearTimeout(hen1);clearTimeout(hen2);TTS&&TTS.cancel()}else if(S.nhac&&V.m!='dau')batNhac()});
 const moKhoa=()=>{const a=ac();if(a){try{const b=a.createBuffer(1,1,22050),x=a.createBufferSource();x.buffer=b;x.connect(a.destination);x.start(0)}catch(e){}}if(TTS&&!moKhoa.xong){moKhoa.xong=1;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='vi-VN';TTS.speak(u)}catch(e){}}};
 ['touchend','pointerdown','click'].forEach(k=>document.addEventListener(k,()=>{moKhoa();if(S.nhac&&S.ten&&!choi)batNhac();if(V.m=='nha'&&!moKhoa.chao){moKhoa.chao=1;setTimeout(LAP.nha,300)}},{once:true,capture:true}));
