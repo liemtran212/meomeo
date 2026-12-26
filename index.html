@@ -693,6 +693,12 @@ Object.assign(A,{
  can:v=>{S.can=+v;luu()},phut:v=>{S.phut=+v;luu()},
 });
 
+// Đếm thời gian dùng app: mỗi 15 giây màn hình đang mở thì cộng vào "học" hoặc "chơi"; 5 phút hoặc khi thoát app thì ghi một dòng
+let tgHoc=0,tgChoi=0;
+function ghiTG(){const h=Math.round(tgHoc/60*10)/10,c=Math.round(tgChoi/60*10)/10;if(h+c>0){ghi('tg',{hoc:h,choi:c});tgHoc=tgChoi=0}}
+setInterval(()=>{if(document.hidden||typeof V=='undefined')return;const m=V.m||'';if(/khu|bay|nau|thoi|tt/.test(m))tgChoi+=15;else if(!/^(nha|dau|bome|chonng)$/.test(m))tgHoc+=15;if(tgHoc+tgChoi>=300)ghiTG()},15000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)ghiTG()},true);
+
 function ve(){if(V.m!='bay'&&typeof dungBay=='function')dungBay();app.innerHTML=M[V.m]();}
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;if(!A[a]&&!M[a])return;ac();demGio();if(a!='tl'&&a!='bome')hieu('pop');
  const r=A[a]?A[a](b.dataset.v):(V={m:a});if(r!==1){ve();if(a!='tl'&&a!='mic'&&a!='chamd')scrollTo(0,0)}});
@@ -714,6 +720,6 @@ const moKhoa=()=>{const a=ac();if(a){try{const b=a.createBuffer(1,1,22050),x=a.c
 ap();ve();
 }
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});navigator.storage?.persist?.();
-(()=>{const BAN='fa0efb1f';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}if(typeof V=='undefined'||V.m=='nha'||V.m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
+(()=>{const BAN='2d89ad2c';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}if(typeof V=='undefined'||V.m=='nha'||V.m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
 </script>
 </body></html>

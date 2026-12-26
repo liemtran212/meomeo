@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Meomeo Bố mẹ</title>
+<meta name="theme-color" content="#D6ECFF"><meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="bm-180.png">
+<style>
+:root{--nen:#F6F8FC;--the:#fff;--chu:#22262E;--phu:#5E6673;--vien:#E3E7EE;--hong:#E2507E;--xanh:#2F6FD6;--luc:#2E9D5B;--cam:#D9822B;--cot:#7FA7E8}
+*{box-sizing:border-box}body{margin:0;background:var(--nen);color:var(--chu);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#D6ECFF;padding:12px 16px calc(10px) ;padding-top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px}
+header img{width:44px;height:44px;border-radius:12px}header h1{font-size:19px;margin:0;flex:1}header small{display:block;font-weight:400;font-size:13px;color:var(--phu)}
+button{font:inherit;cursor:pointer}.tron{border:0;background:#fff;border-radius:999px;width:42px;height:42px;font-size:20px;box-shadow:0 1px 3px #0002}
+main{max-width:720px;margin:0 auto;padding:12px 14px 40px}
+.ngay{display:flex;align-items:center;justify-content:space-between;margin:4px 0 12px}.ngay b{font-size:18px}.ngay button{border:1px solid var(--vien);background:#fff;border-radius:12px;padding:6px 14px;font-size:18px}.ngay button:disabled{opacity:.3}
+.the{background:var(--the);border:1px solid var(--vien);border-radius:16px;padding:14px;margin-bottom:12px}
+.the h2{font-size:16px;margin:0 0 10px;color:var(--phu);font-weight:600}
+.o4{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:560px){.o4{grid-template-columns:repeat(4,1fr)}}
+.so{background:var(--nen);border-radius:12px;padding:10px}.so b{display:block;font-size:26px;line-height:1.1}.so span{font-size:13px;color:var(--phu)}
+.dong{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--vien)}.dong:first-of-type{border-top:0}.dong span:last-child{color:var(--phu);text-align:right}
+.cot7{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:18px}
+.cot7 div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--phu)}
+.cot7 i{display:block;width:70%;max-width:34px;background:var(--cot);border-radius:4px 4px 0 0;min-height:2px}.cot7 .chon i{background:var(--xanh)}
+.cot7 em{font-style:normal;color:var(--chu);font-size:12px;margin-bottom:2px}
+.chu{display:flex;flex-wrap:wrap;gap:8px}.chu span{background:#FFF0F4;border:1px solid #F5C6D5;border-radius:10px;padding:6px 10px;font-size:15px}.chu b{font-size:20px;margin-right:4px}
+.nk{font-size:15px}.nk .dong span:first-child{color:var(--phu);min-width:48px}.nk .dong span:last-child{flex:1;text-align:left;color:var(--chu)}
+.ghi{color:var(--phu);font-size:14px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--luc);margin-right:6px}.dot.cu{background:#AAB2BF}
+.qua{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--vien)}.qua:first-of-type{border-top:0}
+.trong{text-align:center;padding:30px 10px;color:var(--phu)}
+</style></head><body>
+<header><img src="bm-192.png" alt=""><h1 id="tieude">Meomeo Bố mẹ<small id="capnhat">Đang tải…</small></h1><button class="tron" id="lammoi" aria-label="Tải lại">↻</button></header>
+<main id="app"><div class="trong">Đang tải…</div></main>
+<script>
+const KHO='meomeo-bome';
+let CFG={};try{CFG=JSON.parse(localStorage.getItem(KHO)||'{}')}catch(e){}
+if(location.hash.length>2){const h=new URLSearchParams(location.hash.slice(1));if(h.get('s')&&h.get('k')){CFG={s:h.get('s'),k:h.get('k')};try{localStorage.setItem(KHO,JSON.stringify(CFG))}catch(e){}}history.replaceState(null,'',location.pathname)}
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dk=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const gio=d=>{const x=new Date(d);return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
+const THU=['CN','T2','T3','T4','T5','T6','T7'];
+const ct=s=>{const o={};String(s||'').split('; ').forEach(p=>{const i=p.indexOf(': ');if(i>0)o[p.slice(0,i)]=p.slice(i+2)});return o};
+const phut=x=>{x=Math.round(x);return x<60?x+' phút':Math.floor(x/60)+' giờ '+(x%60?x%60+' phút':'')};
+let DS=[],chon=dk(new Date()),luc=null,loi='';
+async function tai(){if(!CFG.s||!CFG.k){ve();return}
+ $('#capnhat').textContent='Đang cập nhật…';
+ try{const r=await fetch(`https://script.google.com/macros/s/${encodeURIComponent(CFG.s)}/exec?k=${encodeURIComponent(CFG.k)}&ngay=14&t=${Date.now()}`,{cache:'no-store'});const j=await r.json();DS=(j.ds||[]).map(x=>({...x,d:new Date(x.t),o:ct(x.ct)})).filter(x=>x.loai!='Gửi thử');DS.sort((a,b)=>a.d-b.d);luc=new Date();loi='';try{localStorage.setItem(KHO+'-ds',JSON.stringify(j))}catch(e){}}
+ catch(e){loi='Chưa tải được dữ liệu mới (máy đang mất mạng?). Đang hiện dữ liệu lần trước.';if(!DS.length){try{const j=JSON.parse(localStorage.getItem(KHO+'-ds')||'{}');DS=(j.ds||[]).map(x=>({...x,d:new Date(x.t),o:ct(x.ct)})).filter(x=>x.loai!='Gửi thử')}catch(_){}}}
+ ve()}
+function tomTat(ngay){const a=DS.filter(x=>dk(x.d)==ngay),r={hoc:0,choi:0,dung:0,sai:0,dauDung:0,bai:0,ve:0,veDung:0,manh:0,qua:[],tro:{},choiDs:{},n:a.length};
+ a.forEach(x=>{const o=x.o;switch(x.loai){
+  case 'Thời gian dùng app':r.hoc+=+o.hoc||0;r.choi+=+o.choi||0;break;
+  case 'Câu hỏi':if(x.kq=='đúng'){r.dung++;if(o.lanDau=='1')r.dauDung++}else r.sai++;break;
+  case 'Xong một bài':{r.bai++;if(o.ve=='1')r.ve++;const t=r.tro[x.hd]||(r.tro[x.hd]={n:0,d:0,t:0});t.n++;t.d+=+o.dung||0;t.t+=+o.tong||0;break}
+  case 'Dùng vé chơi':r.veDung++;break;
+  case 'Mở mảnh ghép':r.manh++;break;
+  case 'Nhận quà':r.qua.push(x.hd);break;
+  case 'Chơi thời trang':case 'Chơi nấu ăn':case 'Chơi Mèo bay':{let k=x.loai.replace('Chơi ','');k=k[0].toUpperCase()+k.slice(1);const c=r.choiDs[k]||(r.choiDs[k]={n:0,diem:0});c.n++;if(o.diem)c.diem=Math.max(c.diem,+o.diem);break}}});
+ return r}
+function cau(x){const o=x.o;switch(x.loai){
+ case 'Câu hỏi':return (x.kq=='đúng'?'✅ ':'❌ ')+esc(x.hd)+(x.chu?` – chữ <b>${esc(x.chu)}</b>`:'')+(x.kq=='đúng'?(o.lanDau=='1'?'':' (làm lại mới đúng)'):' chưa đúng');
+ case 'Xong một bài':return '📘 Xong bài '+esc(x.hd)+`: đúng ${esc(o.dung)}/${esc(o.tong)}`+(o.ve=='1'?' 🎟️ được 1 vé chơi':'');
+ case 'Mở mảnh ghép':return '🧩 Mở mảnh ghép quà '+esc(x.hd)+' ('+esc(x.kq)+')';
+ case 'Nhận quà':return '🎁 <b>Ghép xong quà: '+esc(x.hd)+'</b>';
+ case 'Bố mẹ đã trao quà':return '💝 Bố mẹ đã trao quà '+esc(x.hd);
+ case 'Dùng vé chơi':return `🎟️ Dùng 1 vé vào khu vui chơi (${esc(o.phut)} phút, còn ${esc(o.veCon)} vé)`;
+ case 'Chơi thời trang':return '👗 Chơi thời trang cho '+esc(x.hd);
+ case 'Chơi nấu ăn':return '🍳 Nấu món '+esc(x.hd);
+ case 'Chơi Mèo bay':return '🐱 Mèo bay chặng '+esc(x.hd)+': '+esc(o.diem)+' điểm'+(o.qua=='1'?' – qua chặng!':'');
+ case 'Bố mẹ tặng vé':return '🎟️ Bố mẹ tặng vé (bé có '+esc(o.veCon)+' vé)';
+ case 'Thời gian dùng app':return `⏱️ Học ${esc(o.hoc)} phút, chơi ${esc(o.choi)} phút`;
+ default:return esc(x.loai+' '+(x.hd||''))}}
+function ve(){
+ if(!CFG.s||!CFG.k){app.innerHTML='<div class="the trong">App này cần mở bằng <b>đường link riêng</b> của bố mẹ (link có chứa khóa). Hãy mở lại đúng link đó một lần, sau đó app sẽ tự nhớ.</div>';$('#capnhat').textContent='Chưa có khóa';return}
+ const be=(DS.length&&DS[DS.length-1].be)||'bé';$('#tieude').firstChild.textContent=be+' học thế nào';
+ const cuoi=DS.length?DS[DS.length-1].d:null;
+ $('#capnhat').innerHTML=(cuoi?`<span class="dot${Date.now()-cuoi<15*60e3?'':' cu'}"></span>Bé dùng app lần cuối: ${dk(cuoi)==dk(new Date())?'hôm nay':cuoi.getDate()+'/'+(cuoi.getMonth()+1)} lúc ${gio(cuoi)}`:'Chưa có dữ liệu')+(luc?` · cập nhật ${gio(luc)}`:'');
+ const hn=dk(new Date()),d=new Date(chon+'T12:00:00'),r=tomTat(chon);
+ const ten=chon==hn?'Hôm nay':THU[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1);
+ const cu=new Date(Date.now()-13*86400000);
+ let h=`<div class="ngay"><button id="lui" ${d<=cu?'disabled':''} aria-label="Ngày trước">◀</button><b>${ten}</b><button id="toi" ${chon>=hn?'disabled':''} aria-label="Ngày sau">▶</button></div>`;
+ if(loi)h+=`<div class="the ghi">⚠️ ${loi}</div>`;
+ const tongCau=r.dung+r.sai;
+ h+=`<div class="the"><h2>Tóm tắt ${ten.toLowerCase()}</h2><div class="o4">
+ <div class="so"><b>${phut(r.hoc)}</b><span>học</span></div>
+ <div class="so"><b>${phut(r.choi)}</b><span>chơi</span></div>
+ <div class="so"><b>${r.dung}<small style="font-size:15px;color:var(--phu)">/${tongCau}</small></b><span>câu đúng${tongCau?` (${Math.round(r.dung/tongCau*100)}%)`:''}</span></div>
+ <div class="so"><b>${r.bai}</b><span>bài xong · ${r.ve} vé được</span></div></div>
+ ${r.n?'':'<p class="ghi" style="margin:10px 0 0">Ngày này bé chưa dùng app (hoặc máy của bé chưa gửi dữ liệu về).</p>'}</div>`;
+ // 7 ngày
+ const ngays=[];for(let i=6;i>=0;i--){const x=new Date(d);x.setDate(x.getDate()-i);ngays.push(dk(x))}
+ const t7=ngays.map(n=>({n,r:tomTat(n)})),max=Math.max(5,...t7.map(x=>x.r.dung));
+ h+=`<div class="the"><h2>Câu đúng 7 ngày gần đây</h2><div class="cot7">${t7.map(x=>{const dd=new Date(x.n+'T12:00:00');return `<div class="${x.n==chon?'chon':''}" data-n="${x.n}" title="${x.r.dung} câu đúng, học ${Math.round(x.r.hoc)} phút"><em>${x.r.dung||''}</em><i style="height:${x.r.dung/max*100}%"></i>${THU[dd.getDay()]}<br>${dd.getDate()}</div>`}).join('')}</div><p class="ghi" style="margin:8px 0 0">Chạm vào một cột để xem ngày đó. Tổng 7 ngày: ${t7.reduce((s,x)=>s+x.r.dung,0)} câu đúng, học ${phut(t7.reduce((s,x)=>s+x.r.hoc,0))}.</p></div>`;
+ // bài học
+ const tro=Object.entries(r.tro);
+ h+=`<div class="the"><h2>Bé đã học</h2>${tro.length?tro.map(([k,v])=>`<div class="dong"><span>${esc(k)}</span><span>${v.n} bài · đúng ${v.d}/${v.t}</span></div>`).join(''):'<p class="ghi" style="margin:0">Chưa làm xong bài nào.</p>'}</div>`;
+ // chữ hay nhầm 7 ngày
+ const nham={},tot={};DS.filter(x=>x.loai=='Câu hỏi'&&x.chu&&ngays.includes(dk(x.d))).forEach(x=>{if(x.kq=='đúng')tot[x.chu]=(tot[x.chu]||0)+1;else nham[x.chu]=(nham[x.chu]||0)+1});
+ const nn=Object.entries(nham).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ h+=`<div class="the"><h2>Chữ bé hay nhầm (7 ngày)</h2>${nn.length?`<div class="chu">${nn.map(([c,n])=>`<span><b>${esc(c)}</b>nhầm ${n} lần${tot[c]?`, đúng ${tot[c]}`:''}</span>`).join('')}</div><p class="ghi" style="margin:10px 0 0">Bố mẹ có thể cùng bé đọc lại các chữ này.</p>`:'<p class="ghi" style="margin:0">Không có chữ nào bị nhầm. Giỏi quá!</p>'}</div>`;
+ // chơi
+ const cd=Object.entries(r.choiDs);
+ h+=`<div class="the"><h2>Bé đã chơi</h2><div class="dong"><span>Vé đã dùng</span><span>${r.veDung} vé</span></div>${cd.map(([k,v])=>`<div class="dong"><span>${esc(k)}</span><span>${v.n} lần${v.diem?` · cao nhất ${v.diem} điểm`:''}</span></div>`).join('')}</div>`;
+ // quà
+ const nhan=DS.filter(x=>x.loai=='Nhận quà'),trao=DS.filter(x=>x.loai=='Bố mẹ đã trao quà').map(x=>x.hd),cho=[];
+ nhan.forEach(x=>{const i=trao.indexOf(x.hd);if(i>=0)trao.splice(i,1);else cho.push(x)});
+ h+=`<div class="the"><h2>Quà bé ghép xong, chưa trao (14 ngày)</h2>${cho.length?cho.map(x=>`<div class="qua"><span>🎁 <b>${esc(x.hd)}</b></span><span class="ghi">${x.d.getDate()}/${x.d.getMonth()+1} lúc ${gio(x.d)}</span></div>`).join('')+'<p class="ghi" style="margin:8px 0 0">Trao quà xong, bố mẹ vào app của bé → ⚙️ Bố mẹ → bấm "Đánh dấu đã trao".</p>':'<p class="ghi" style="margin:0">Không có quà nào đang chờ.</p>'}<p class="ghi" style="margin:8px 0 0">Mảnh ghép mở ${ten.toLowerCase()}: ${r.manh}</p></div>`;
+ // nhật ký
+ const nk=DS.filter(x=>dk(x.d)==chon&&x.loai!='Thời gian dùng app').reverse().slice(0,60);
+ h+=`<div class="the nk"><h2>Nhật ký ${ten.toLowerCase()}</h2>${nk.length?nk.map(x=>`<div class="dong"><span>${gio(x.d)}</span><span>${cau(x)}</span></div>`).join(''):'<p class="ghi" style="margin:0">Chưa có hoạt động.</p>'}</div>`;
+ h+=`<p class="ghi" style="text-align:center">Dữ liệu từ máy của bé gửi về khi máy có mạng. App tự cập nhật mỗi phút.</p>`;
+ app.innerHTML=h}
+app.addEventListener('click',e=>{const t=e.target.closest('button,[data-n]');if(!t)return;
+ if(t.id=='lui'||t.id=='toi'){const x=new Date(chon+'T12:00:00');x.setDate(x.getDate()+(t.id=='lui'?-1:1));chon=dk(x);ve();scrollTo(0,0)}
+ else if(t.dataset.n){chon=t.dataset.n;ve()}});
+$('#lammoi').onclick=()=>{chon=dk(new Date());tai()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tai()});
+setInterval(()=>{if(!document.hidden)tai()},60000);
+tai();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});
+</script></body></html>
