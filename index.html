@@ -410,7 +410,7 @@ cvthe:()=>{const c=CV[V.i];return`${dauTrang('Chữ '+c[0],1)}<button class="the
  <div class="nut2"><button data-a="cvlui" ${V.i?'':'disabled'} aria-label="Chữ trước" style="font-size:40px">◀</button><button data-a="lap" style="font-size:40px" aria-label="Nghe lại">🔊</button><button data-a="cvtoi" ${V.i<CV.length-1?'':'disabled'} aria-label="Chữ sau" style="font-size:40px">▶</button></div>`},
 hoi:()=>{const q=V.q;return`${dauTrang(V.tieude,1)}<div class="thanh"><i style="width:${V.k/V.n*100}%"></i></div><div class="the moi">${q.de}</div>
  <div class="chon">${q.pa.map((p,i)=>`<button data-a="tl" data-v="${i}" class="${V.da.includes(i)?(i==q.ok?'dung':'sai'):''}" ${V.xong?'disabled':''}>${p}</button>`).join('')}</div>`},
-het:()=>`${dauTrang(V.tieude,1)}<div class="chao"><div class="hinhsvg">${CHIBI(ngNay().hinh)}</div><div class="boi">${'⭐'.repeat(V.dung)}${'☆'.repeat(Math.max(0,V.n-V.dung))}<br>${V.ve?'🎟️ +1 vé chơi!':`Đúng ${S.can} câu là được vé 🎟️`}</div></div><div class="nut2">${V.ve?`<button data-a="khu" style="font-size:30px">🎪 Đi chơi</button>`:''}<button data-a="lai" style="font-size:30px">🔁 Chơi lại</button><button data-a="${V.lui}" style="background:var(--d);color:#fff;font-size:30px">✔ Xong</button></div>`,
+het:()=>`${dauTrang(V.tieude,1)}<div class="chao"><div class="hinhsvg">${CHIBI(ngNay().hinh)}</div><div class="boi">${'⭐'.repeat(V.dung)}${'☆'.repeat(Math.max(0,V.n-V.dung))}<br>${V.ve?'🎟️ +1 vé chơi!':V.dat?`🌟 Thêm ${(S.baiVe||1)-(S.tich||0)} bài nữa là được vé 🎟️`:`Đúng ${S.can} câu là vượt thử thách 🌟`}</div></div><div class="nut2">${V.ve?`<button data-a="khu" style="font-size:30px">🎪 Đi chơi</button>`:''}<button data-a="lai" style="font-size:30px">🔁 Chơi lại</button><button data-a="${V.lui}" style="background:var(--d);color:#fff;font-size:30px">✔ Xong</button></div>`,
 noi:()=>{const x=V.ds[V.k];return`${dauTrang('Nói theo',1)}<div class="thanh"><i style="width:${V.k/V.ds.length*100}%"></i></div><div class="the moi">${x.de}</div>
  <div class="nut2"><button class="mic ${V.nghe?'nghe':''}" data-a="mic" ${V.nghe?'disabled':''}>${V.nghe?'👂 Đang nghe…':'🎤 Con nói nhé'}</button></div>
  ${V.kq?`<p class="boi" style="text-align:center;margin-top:14px">${V.kq}</p>`:''}
@@ -434,6 +434,10 @@ bome:()=>{const ngay=Object.keys(S.nk).sort().reverse().slice(0,14),chua=S.kho.f
  <div class="nut2" style="justify-content:flex-start"><button data-a="gui" style="font-size:20px">📤 Gửi kết quả</button></div>
  <label>🎟️ Vé chơi</label><p style="margin:0;font-size:19px">Bé đang có <b>${S.ve||0}</b> vé${conGio()>0?`, đang chơi, còn ${dongHo()}`:''}. Đã vượt ${S.cap||0} thử thách.</p>
  <p class="ghi" style="margin:6px 0">Số câu đúng ngay (trên 6) để được 1 vé:</p><div class="chonnho">${[3,4,5,6].map(v=>`<button data-a="can" data-v="${v}" aria-pressed="${S.can==v}">${v} câu</button>`).join('')}</div>
+ <p class="ghi" style="margin:6px 0">Số bài phải vượt để được 1 vé:</p><div class="chonnho">${[1,2,3,4].map(v=>`<button data-a="baive" data-v="${v}" aria-pressed="${(S.baiVe||1)==v}">${v} bài</button>`).join('')}</div>
+ <p class="ghi" style="margin:6px 0">Tối đa chơi mỗi ngày:</p><div class="chonnho">${[15,30,45,60,0].map(v=>`<button data-a="choimax" data-v="${v}" aria-pressed="${(S.choiMax||0)==v}">${v?v+' phút':'Không giới hạn'}</button>`).join('')}</div>
+ <p class="ghi" style="margin:6px 0">Tổng thời gian dùng app mỗi ngày (cả học và chơi):</p><div class="chonnho">${[20,30,45,60,0].map(v=>`<button data-a="tongmax" data-v="${v}" aria-pressed="${(S.tongMax||0)==v}">${v?v+' phút':'Không giới hạn'}</button>`).join('')}</div>
+ <p class="ghi" style="margin:6px 0">Hôm nay bé đã dùng app ${Math.round(dungHomNay()/60)} phút.${S.khoaApp?' <b>App đang bị dừng.</b>':phaiNghi()?' <b>Đã hết giờ hôm nay.</b>':''}</p>${S.khoaApp||phaiNghi()?`<div class="chonnho"><button data-a="chodung">▶ Cho bé dùng tiếp hôm nay</button></div>`:`<div class="chonnho"><button data-a="dungapp">⏸ Dừng app ngay</button></div>`}
  <p class="ghi" style="margin:6px 0">Mỗi vé được chơi:</p><div class="chonnho">${[3,5,10,15].map(v=>`<button data-a="phut" data-v="${v}" aria-pressed="${S.phut==v}">${v} phút</button>`).join('')}<button data-a="tangve">🎁 Tặng bé 1 vé</button></div>
  <label for="link">📲 Báo kết quả về máy bố mẹ (Google Sheet)</label><input type="text" id="link" value="${esc(S.link||'')}" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" style="font-size:17px">
  <div class="chonnho" style="margin-top:8px"><button data-a="danlink">📋 Dán link</button><button data-a="luulink">Lưu và gửi thử</button></div>
@@ -469,9 +473,10 @@ function traLoi(i){const q=V.q;if(V.xong||V.da.includes(i))return;V.da.push(i);
    if(S.nguoi=='bo'&&V.k==3){hoiYeu(()=>{cauMoi();ve()});return}
    cauMoi();ve()})}
  else sai(q.chu)}
-function ketThuc(d,n,loai,tieude){const ok=d>=S.can;if(ok){S.ve=(S.ve||0)+1;S.cap=(S.cap||0)+1}luu();ghi('luot',{tro:tieude,dung:d,tong:n,ve:ok?1:0});
- V={m:'het',tieude,lui:'tv',loai,n,dung:d,ve:ok};ve();hieu('qua');bung(ok?70:30);
- docChuoi(ok?[[ngNay().xong],[`Con đã vượt qua thử thách! Con được một vé chơi!`],[`Mỗi lần vượt thử thách, con còn được mở thêm đồ mới trong trò chơi nữa đấy!`]]:[[ngNay().xong],[`Con đúng ${d} câu. Đúng ${S.can} câu là được vé chơi. Cố lên con nhé!`]])}
+function ketThuc(d,n,loai,tieude){const ok=d>=S.can;let duoc=false;if(ok){S.cap=(S.cap||0)+1;S.tich=(S.tich||0)+1;if(S.tich>=(S.baiVe||1)){S.tich=0;S.ve=(S.ve||0)+1;duoc=true}}luu();ghi('luot',{tro:tieude,dung:d,tong:n,ve:duoc?1:0,dat:ok?1:0});
+ V={m:'het',tieude,lui:'tv',loai,n,dung:d,ve:duoc,dat:ok};ve();hieu('qua');bung(ok?70:30);
+ const conBai=(S.baiVe||1)-(S.tich||0);
+ docChuoi(ok&&!duoc?[[ngNay().xong],[`Con đã vượt qua thử thách!`],[`Con vượt thêm ${conBai} bài nữa là được một vé chơi nhé!`]]:duoc?[[ngNay().xong],[`Con đã vượt qua thử thách! Con được một vé chơi!`],[`Mỗi lần vượt thử thách, con còn được mở thêm đồ mới trong trò chơi nữa đấy!`]]:[[ngNay().xong],[`Con đúng ${d} câu. Đúng ${S.can} câu là được vé chơi. Cố lên con nhé!`]])}
 function hoiYeu(tiep){const lop=$('#lop');const ai=[['bo',tenNg('bo')],['me',tenNg('me')],['chi',tenNg('chi')]];
  lop.innerHTML=`<div class="the moi"><h2>💗 Con yêu ai nhất?</h2><div class="ng" style="grid-template-columns:repeat(2,1fr)">${ai.map(([k,t])=>`<button data-l="${k}"><div class="hinhsvg" style="width:60%">${CHIBI(k)}</div>${esc(t)}</button>`).join('')}<button data-l="ca"><div style="font-size:70px;line-height:1.3">👨‍👩‍👧‍👧</div>Cả nhà</button></div></div>`;lop.hidden=false;
  doc('Bố hỏi con nhé: Con yêu ai nhất?');
@@ -542,6 +547,7 @@ const A={
 const conGio=()=>Math.max(0,(S.denGio||0)-Date.now());
 const dongHo=()=>{const g=Math.ceil(conGio()/1000);return`${Math.floor(g/60)}:${String(g%60).padStart(2,'0')}`};
 const CHOI=['thoitrang','nauan','bay','khu'];
+const homNay=()=>new Date().toDateString(),daChoi=()=>S.choiNgay&&S.choiNgay.d==homNay()?S.choiNgay.p:0,conPhep=()=>S.choiMax?Math.max(0,S.choiMax-daChoi()):999;
 let hetGioT;
 function kiemGio(){clearInterval(hetGioT);hetGioT=setInterval(()=>{if(!CHOI.includes(V.m)){clearInterval(hetGioT);return}
  const b=$('#dongho');if(b)b.textContent='⏱ '+dongHo();
@@ -576,7 +582,7 @@ const tenAi=k=>k=='be'?S.ten:tenNg(k);
 Object.assign(M,{
  khu:()=>`${dauTrang('Khu vui chơi')}<div class="chao" style="margin-bottom:14px"><div class="hinhsvg">${MEO}</div><div class="boi">${conGio()>0?`Con còn <b id="dongho">⏱ ${dongHo()}</b> để chơi!`:`Con có ${S.ve||0} vé chơi 🎟️`}</div></div>
  ${conGio()>0?`<div class="luoi"><button class="o" data-a="vaochoi" data-v="thoitrang"><span class="hinh">👗</span>Thời trang</button><button class="o" data-a="vaochoi" data-v="nauan"><span class="hinh">🍳</span>Nấu ăn</button><button class="o" data-a="vaochoi" data-v="bay"><span class="hinh">🐱</span>Mèo bay</button></div>`
- :`<div class="nut2"><button data-a="dungve" ${S.ve?'':'disabled'} style="font-size:34px;padding:16px 40px;background:var(--d);color:#fff">🎟️ ▶</button></div><p class="ghi" style="text-align:center">1 vé = ${S.phut} phút chơi. Học xong một bài, đúng ngay ${S.can}/6 câu là được 1 vé.</p>`}`,
+ :S.khoaChoi?`<p class="boi" style="text-align:center;font-size:24px">🔒 Bố mẹ đang tạm khóa khu vui chơi.</p>`:conPhep()<=0?`<p class="boi" style="text-align:center;font-size:24px">🌙 Hôm nay con chơi đủ rồi. Mai chơi tiếp nhé!</p>`:`<div class="nut2"><button data-a="dungve" ${S.ve?'':'disabled'} style="font-size:34px;padding:16px 40px;background:var(--d);color:#fff">🎟️ ▶</button></div><p class="ghi" style="text-align:center">1 vé = ${S.phut} phút chơi. Mỗi bài đúng ngay ${S.can}/6 câu là vượt thử thách. Vượt ${S.baiVe||1} bài được 1 vé.${S.choiMax?` Mỗi ngày chơi tối đa ${S.choiMax} phút.`:''}</p>`}`,
  thoitrang:()=>{const k=V.ai||'be',l=V.loai||'ao',t=ttCua(k);return`${dauChoi('Thời trang')}
  <div class="ng" style="grid-template-columns:repeat(4,1fr);margin-bottom:10px">${['be','bo','me','chi'].map(a=>`<button data-a="ttai" data-v="${a}" aria-pressed="${a==k}" style="padding:4px"><div class="hinhsvg" style="width:70%">${CHIBI(a)}</div><span style="font-size:17px">${esc(tenAi(a))}</span></button>`).join('')}</div>
  <div style="display:grid;grid-template-columns:minmax(150px,1fr) 1.4fr;gap:12px;align-items:start">
@@ -586,13 +592,13 @@ Object.assign(M,{
  </div>`},
 });
 const LAP2={
- khu:()=>conGio()>0?doc(`Con chọn trò chơi nhé: Thời trang, Nấu ăn, hay Mèo bay.`):S.ve?doc(`Con có ${S.ve} vé chơi. Chạm vào nút vé để chơi ${S.phut} phút nhé!`):doc(`Con chưa có vé chơi. Con học xong một bài, đúng ${S.can} câu là được một vé nhé!`),
+ khu:()=>conGio()>0?doc(`Con chọn trò chơi nhé: Thời trang, Nấu ăn, hay Mèo bay.`):S.khoaChoi?doc(`Bố mẹ đang tạm khóa khu vui chơi. Con học bài nhé!`):conPhep()<=0?doc(`Hôm nay con chơi đủ rồi. Mai con chơi tiếp nhé! Bây giờ con học thêm để dành vé nhé!`):S.ve?doc(`Con có ${S.ve} vé chơi. Chạm vào nút vé để chơi ${S.phut} phút nhé!`):doc(`Con chưa có vé chơi. Con vượt qua ${S.baiVe||1} bài học là được một vé nhé!`),
  thoitrang:()=>doc(`Con chọn người để thay đồ, rồi chọn áo, váy, mũ thật đẹp nhé!`),
 };
 Object.assign(LAP,LAP2);
 Object.assign(A,{
  khu:()=>{V={m:'khu'};kiemGio();setTimeout(LAP.khu,200)},
- dungve:()=>{if(!S.ve){LAP.khu();return 1}S.ve--;S.denGio=Date.now()+S.phut*60000;luu();ghi('choi',{phut:S.phut,veCon:S.ve});hieu('qua');bung(30);V={m:'khu'};kiemGio();setTimeout(()=>doc(`Hoan hô! Con được chơi ${S.phut} phút. Con chọn trò chơi nhé!`),200)},
+ dungve:()=>{if(!S.ve||S.khoaChoi||conPhep()<=0){LAP.khu();return 1}const p=Math.min(S.phut,conPhep());S.ve--;S.denGio=Date.now()+p*60000;S.choiNgay={d:homNay(),p:daChoi()+p};luu();ghi('choi',{phut:p,veCon:S.ve});hieu('qua');bung(30);V={m:'khu'};kiemGio();setTimeout(()=>doc(`Hoan hô! Con được chơi ${p} phút. Con chọn trò chơi nhé!`),200)},
  vaochoi:v=>{if(conGio()<=0){V={m:'khu'};LAP.khu();return}V={m:v,lui:'khu'};kiemGio();if(v=='bay'){V.chang=V.chang||'de';setTimeout(()=>{batDauBayMenu()},50)}else setTimeout(()=>LAP[v]&&LAP[v](),200)},
  ttai:v=>{V.ai=v;doc(v=='be'?`Thay đồ cho ${S.ten} nào!`:`Thay đồ cho ${tenNg(v)} nào!`)},
  ttloai:v=>{V.loai=v;const n=LOAI.find(x=>x[0]==v)[2];doc(`Chọn ${n.toLowerCase()}`,'vi',null,'meo')},
@@ -690,7 +696,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.link&&(S
 Object.assign(A,{
  luulink:()=>{const v=($('#link').value||'').trim();if(v&&!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(v)){alert('Link chưa đúng. Link phải có dạng https://script.google.com/macros/s/…/exec');return 1}S.link=v;luu();if(v){ghi('thu',{ghichu:'Gửi thử từ iPad'});guiDi().then(()=>{alert('Đã gửi thử. Bố mẹ mở Google Sheet xem có dòng "thu" chưa nhé.');ve()})}return 1},
  tangve:()=>{S.ve=(S.ve||0)+1;luu();ghi('tangve',{veCon:S.ve})},
- can:v=>{S.can=+v;luu()},phut:v=>{S.phut=+v;luu()},
+ can:v=>{S.can=+v;luu()},baive:v=>{S.baiVe=+v;luu()},tongmax:v=>{S.tongMax=+v;luu()},chodung:()=>{S.khoaApp=false;S.boQua=homNay();luu()},dungapp:()=>{S.khoaApp=true;luu();V={m:'nha'};ve();kiemNghi();return 1},choimax:v=>{S.choiMax=+v;luu()},phut:v=>{S.phut=+v;luu()},
 });
 
 // Đếm thời gian dùng app: mỗi 15 giây màn hình đang mở thì cộng vào "học" hoặc "chơi"; 5 phút hoặc khi thoát app thì ghi một dòng
@@ -699,7 +705,33 @@ function ghiTG(){const h=Math.round(tgHoc/60*10)/10,c=Math.round(tgChoi/60*10)/1
 setInterval(()=>{if(document.hidden||typeof V=='undefined')return;const m=V.m||'';if(/khu|bay|nau|thoi|tt/.test(m))tgChoi+=15;else if(!/^(nha|dau|bome|chonng)$/.test(m))tgHoc+=15;if(tgHoc+tgChoi>=300)ghiTG()},15000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)ghiTG()},true);
 
-function ve(){if(V.m!='bay'&&typeof dungBay=='function')dungBay();app.innerHTML=M[V.m]();}
+// Nhận cài đặt bố mẹ đổi từ app "Meomeo Bố mẹ" (qua cùng link Google Sheet)
+function apCD(c){if(!c||typeof c!='object')return;let doi=false,tang=0;const so=(v,a,b)=>{v=+v;return isFinite(v)&&v>=a&&v<=b};
+ if(c.sua&&c.sua>(S.cdSua||0)){if(so(c.can,1,6))S.can=+c.can;if(so(c.phut,1,60))S.phut=+c.phut;if(so(c.baiVe,1,5))S.baiVe=+c.baiVe;if(so(c.choiMax,0,240))S.choiMax=+c.choiMax;if(so(c.tongMax,0,300))S.tongMax=+c.tongMax;if(c.khoaApp!=null)S.khoaApp=!!c.khoaApp;if(c.choTiep){const n=new Date(),k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');if(c.choTiep==k)S.boQua=homNay()}
+  if(c.khoaChoi!=null){S.khoaChoi=!!c.khoaChoi;if(S.khoaChoi)S.denGio=0}S.cdSua=c.sua;doi=true}
+ S.daTang=S.daTang||[];(Array.isArray(c.tang)?c.tang:[]).forEach(t=>{if(t&&t.id&&!S.daTang.includes(t.id)&&Date.now()-t.id<3*86400000){S.daTang.push(t.id);const n=Math.min(Math.max(+t.n||1,1),5);S.ve=(S.ve||0)+n;tang+=n;doi=true}});
+ if(!doi)return;S.daTang=S.daTang.slice(-40);luu();ghi('nhancd',{sua:c.sua||0,veCon:S.ve});
+ kiemNghi();if(V.m=='nha'||V.m=='khu')ve();if(tang&&S.ten)setTimeout(()=>{hieu('qua');doc(`Bố mẹ vừa tặng con ${tang} vé chơi!`)},600)}
+async function layCD(){if(!S.link||navigator.onLine===false||document.hidden)return;try{const r=await fetch(S.link+'?cd=1&t='+Date.now(),{cache:'no-store'});apCD(await r.json())}catch(e){}}
+setInterval(layCD,60000);setTimeout(layCD,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(layCD,1500)});
+
+// Giới hạn dùng app: đếm thời gian mở app mỗi ngày; quá giới hạn hoặc bố mẹ bấm "Dừng app" thì hiện màn nghỉ
+const dungHomNay=()=>S.dung&&S.dung.d==homNay()?S.dung.s:0;
+const phaiNghi=()=>S.khoaApp?'khoa':(S.tongMax&&S.boQua!=homNay()&&dungHomNay()>=S.tongMax*60)?'het':'';
+let daNoiNghi='';
+function kiemNghi(){const ly=phaiNghi(),o=document.getElementById('nghi');
+ if(!ly||V.m=='bome'){if(o){o.remove();daNoiNghi=''}return}
+ if(o&&o.dataset.ly==ly)return;if(o)o.remove();
+ S.denGio=0;clearInterval(hetGioT);const lp=document.getElementById('lop');if(lp)lp.hidden=true;try{dungBay()}catch(e){}try{tatNhac()}catch(e){}luu();
+ const d=document.createElement('div');d.id='nghi';d.dataset.ly=ly;d.style.cssText='position:fixed;inset:0;z-index:998;background:#EAF2FF;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center';
+ const loi=ly=='khoa'?'Bố mẹ cho Meomeo nghỉ một lát rồi. Con đi chơi với bố mẹ nhé!':'Hôm nay con dùng Meomeo đủ rồi. Mắt con cần nghỉ ngơi. Mai mình học tiếp nhé!';
+ d.innerHTML=`<div style="width:min(60vw,320px)">${MEO}</div><p style="font-size:28px;font-weight:700;margin:16px 0 6px">😴 Meomeo đi ngủ rồi</p><p style="font-size:21px;max-width:560px;margin:0 0 20px">${loi}</p><button data-nghi="nghe" style="font-size:30px;border-radius:999px;border:3px solid #333;background:#fff;width:70px;height:70px">🔊</button><button data-nghi="bome" style="margin-top:28px;font-size:16px;border:2px solid #999;border-radius:14px;background:#fff;padding:8px 18px">⚙️ Bố mẹ</button>`;
+ d.addEventListener('click',e=>{const b=e.target.closest('[data-nghi]');if(!b)return;if(b.dataset.nghi=='nghe')doc(loi);else khoaBoMeNgoai()});
+ document.body.appendChild(d);if(daNoiNghi!=ly){daNoiNghi=ly;setTimeout(()=>doc(loi),400)}}
+setInterval(()=>{if(document.hidden)return;S.dung=S.dung&&S.dung.d==homNay()?S.dung:{d:homNay(),s:0};S.dung.s+=15;if(S.dung.s%60==0)luu();kiemNghi()},15000);
+setTimeout(kiemNghi,1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(kiemNghi,300)});
+
+function ve(){if(V.m!='bay'&&typeof dungBay=='function')dungBay();app.innerHTML=M[V.m]();if(typeof kiemNghi=='function')kiemNghi();}
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;if(!A[a]&&!M[a])return;ac();demGio();if(a!='tl'&&a!='bome')hieu('pop');
  const r=A[a]?A[a](b.dataset.v):(V={m:a});if(r!==1){ve();if(a!='tl'&&a!='mic'&&a!='chamd')scrollTo(0,0)}});
 // Android/Chrome: giữ tay sẽ hiện menu trình duyệt, chặn đi để nút Bố mẹ giữ 2 giây hoạt động
@@ -707,6 +739,7 @@ document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea
 // Giữ màn hình sáng khi đang mở app (máy tính bảng hay tự tắt màn hình)
 let thucKhoa=null;async function giuSang(){try{if(document.hidden||!('wakeLock'in navigator)||thucKhoa)return;thucKhoa=await navigator.wakeLock.request('screen');thucKhoa.addEventListener('release',()=>{thucKhoa=null})}catch(e){thucKhoa=null}}
 giuSang();document.addEventListener('visibilitychange',()=>{if(!document.hidden)giuSang()});['pointerdown','click'].forEach(k=>document.addEventListener(k,giuSang));
+window.khoaBoMeNgoai=()=>khoaBoMe();window.__meo={dangO:()=>V.m,S:()=>S,luu:()=>luu(),ve:()=>ve(),datV:v=>{V=v},layCD:()=>layCD(),ketThuc:(...a)=>ketThuc(...a)};
 function khoaBoMe(){if(document.getElementById('khoa'))return;const x=6+Math.floor(Math.random()*4),y=6+Math.floor(Math.random()*4),dap=x*y;
 let ds=[dap,dap+x,dap-y].sort(()=>Math.random()-.5);
 const d=document.createElement('div');d.id='khoa';d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:999';
@@ -720,6 +753,6 @@ const moKhoa=()=>{const a=ac();if(a){try{const b=a.createBuffer(1,1,22050),x=a.c
 ap();ve();
 }
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});navigator.storage?.persist?.();
-(()=>{const BAN='2d89ad2c';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}if(typeof V=='undefined'||V.m=='nha'||V.m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
+(()=>{const BAN='a37ef929';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__meo?__meo.dangO():'nha';if(m=='nha'||m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
 </script>
 </body></html>
