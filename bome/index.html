@@ -41,7 +41,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const dk=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const gio=d=>{const x=new Date(d);return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
 const THU=['CN','T2','T3','T4','T5','T6','T7'];
-const AI={be:'bé',bo:'Bố',me:'Mẹ',chi:'Chị Linh Chi'};const MA0={nhancd:'Máy bé nhận cài đặt'};const MA={cau:'Câu hỏi',luot:'Xong một bài',manh:'Mở mảnh ghép',qua:'Nhận quà',choi:'Dùng vé chơi',thoitrang:'Chơi thời trang',nauan:'Chơi nấu ăn',bay:'Chơi Mèo bay',thu:'Gửi thử',tangve:'Bố mẹ tặng vé',trao:'Bố mẹ đã trao quà',tg:'Thời gian dùng app',...MA0};
+const AI={be:'bé',bo:'Bố',me:'Mẹ',chi:'Chị Linh Chi',co:'Cô Hương',chu:'Chú Thắng',cau:'Cậu Trưởng',mo:'Mợ Dịu'};const MA0={nhancd:'Máy bé nhận cài đặt',nhakhoa:'Chơi nha khoa'};const MA={cau:'Câu hỏi',luot:'Xong một bài',manh:'Mở mảnh ghép',qua:'Nhận quà',choi:'Dùng vé chơi',thoitrang:'Chơi thời trang',nauan:'Chơi nấu ăn',bay:'Chơi Mèo bay',thu:'Gửi thử',tangve:'Bố mẹ tặng vé',trao:'Bố mẹ đã trao quà',tg:'Thời gian dùng app',...MA0};
 const ct=s=>{const o={};String(s||'').split('; ').forEach(p=>{const i=p.indexOf(': ');if(i>0)o[p.slice(0,i)]=p.slice(i+2)});return o};
 const phut=x=>{x=Math.round(x);return x<60?x+' phút':Math.floor(x/60)+' giờ '+(x%60?x%60+' phút':'')};
 let NDK=null;fetch('../noidung.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{NDK=j;ve()}).catch(()=>{});
@@ -62,7 +62,7 @@ function tomTat(ngay){const a=DS.filter(x=>dk(x.d)==ngay),r={hoc:0,choi:0,dung:0
   case 'Dùng vé chơi':r.veDung++;break;
   case 'Mở mảnh ghép':r.manh++;break;
   case 'Nhận quà':r.qua.push(x.hd);break;
-  case 'Chơi thời trang':case 'Chơi nấu ăn':case 'Chơi Mèo bay':{let k=x.loai.replace('Chơi ','');k=k[0].toUpperCase()+k.slice(1);const c=r.choiDs[k]||(r.choiDs[k]={n:0,diem:0});c.n++;if(o.diem)c.diem=Math.max(c.diem,+o.diem);break}}});
+  case 'Chơi thời trang':case 'Chơi nấu ăn':case 'Chơi Mèo bay':case 'Chơi nha khoa':{let k=x.loai.replace('Chơi ','');k=k[0].toUpperCase()+k.slice(1);const c=r.choiDs[k]||(r.choiDs[k]={n:0,diem:0});c.n++;if(o.diem)c.diem=Math.max(c.diem,+o.diem);break}}});
  return r}
 function cau(x){const o=x.o;switch(x.loai){
  case 'Câu hỏi':return (x.kq=='đúng'?'✅ ':'❌ ')+esc(x.hd)+(x.chu?` – chữ <b>${esc(x.chu)}</b>`:'')+(x.kq=='đúng'?(o.lanDau=='1'?'':' (làm lại mới đúng)'):' chưa đúng');
@@ -74,6 +74,7 @@ function cau(x){const o=x.o;switch(x.loai){
  case 'Chơi thời trang':return '👗 Chơi thời trang cho '+esc(AI[o.ai||x.hd]||x.hd);
  case 'Chơi nấu ăn':return '🍳 Nấu món '+esc(o.mon||x.hd);
  case 'Chơi Mèo bay':return '🐱 Mèo bay chặng '+esc(o.chang||x.hd)+': '+esc(o.diem)+' điểm'+(o.qua=='1'?' – qua chặng!':'');
+ case 'Chơi nha khoa':return '🦷 Khám răng cho '+esc(o.bn||'')+`: đúng ${esc(o.dung)}/${esc(o.tong)} lượt chọn`;
  case 'Bố mẹ tặng vé':return '🎟️ Bố mẹ tặng vé (bé có '+esc(o.veCon)+' vé)';
  case 'Thời gian dùng app':return `⏱️ Học ${esc(o.hoc)} phút, chơi ${esc(o.choi)} phút`;
  default:return esc(x.loai+' '+(x.hd||''))}}
