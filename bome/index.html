@@ -38,7 +38,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const dk=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const gio=d=>{const x=new Date(d);return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
 const THU=['CN','T2','T3','T4','T5','T6','T7'];
-const MA={cau:'Câu hỏi',luot:'Xong một bài',manh:'Mở mảnh ghép',qua:'Nhận quà',choi:'Dùng vé chơi',thoitrang:'Chơi thời trang',nauan:'Chơi nấu ăn',bay:'Chơi Mèo bay',thu:'Gửi thử',tangve:'Bố mẹ tặng vé',trao:'Bố mẹ đã trao quà',tg:'Thời gian dùng app'};
+const AI={be:'bé',bo:'Bố',me:'Mẹ',chi:'Chị Linh Chi'};const MA={cau:'Câu hỏi',luot:'Xong một bài',manh:'Mở mảnh ghép',qua:'Nhận quà',choi:'Dùng vé chơi',thoitrang:'Chơi thời trang',nauan:'Chơi nấu ăn',bay:'Chơi Mèo bay',thu:'Gửi thử',tangve:'Bố mẹ tặng vé',trao:'Bố mẹ đã trao quà',tg:'Thời gian dùng app'};
 const ct=s=>{const o={};String(s||'').split('; ').forEach(p=>{const i=p.indexOf(': ');if(i>0)o[p.slice(0,i)]=p.slice(i+2)});return o};
 const phut=x=>{x=Math.round(x);return x<60?x+' phút':Math.floor(x/60)+' giờ '+(x%60?x%60+' phút':'')};
 let DS=[],chon=dk(new Date()),luc=null,loi='';
@@ -60,13 +60,13 @@ function tomTat(ngay){const a=DS.filter(x=>dk(x.d)==ngay),r={hoc:0,choi:0,dung:0
 function cau(x){const o=x.o;switch(x.loai){
  case 'Câu hỏi':return (x.kq=='đúng'?'✅ ':'❌ ')+esc(x.hd)+(x.chu?` – chữ <b>${esc(x.chu)}</b>`:'')+(x.kq=='đúng'?(o.lanDau=='1'?'':' (làm lại mới đúng)'):' chưa đúng');
  case 'Xong một bài':return '📘 Xong bài '+esc(x.hd)+`: đúng ${esc(o.dung)}/${esc(o.tong)}`+(o.ve=='1'?' 🎟️ được 1 vé chơi':'');
- case 'Mở mảnh ghép':return '🧩 Mở mảnh ghép quà '+esc(x.hd)+' ('+esc(x.kq)+')';
+ case 'Mở mảnh ghép':return '🧩 Mở mảnh ghép quà '+esc(o.qua||x.hd)+(o.mo?' ('+esc(o.mo)+')':'');
  case 'Nhận quà':return '🎁 <b>Ghép xong quà: '+esc(x.hd)+'</b>';
  case 'Bố mẹ đã trao quà':return '💝 Bố mẹ đã trao quà '+esc(x.hd);
  case 'Dùng vé chơi':return `🎟️ Dùng 1 vé vào khu vui chơi (${esc(o.phut)} phút, còn ${esc(o.veCon)} vé)`;
- case 'Chơi thời trang':return '👗 Chơi thời trang cho '+esc(x.hd);
- case 'Chơi nấu ăn':return '🍳 Nấu món '+esc(x.hd);
- case 'Chơi Mèo bay':return '🐱 Mèo bay chặng '+esc(x.hd)+': '+esc(o.diem)+' điểm'+(o.qua=='1'?' – qua chặng!':'');
+ case 'Chơi thời trang':return '👗 Chơi thời trang cho '+esc(AI[o.ai||x.hd]||x.hd);
+ case 'Chơi nấu ăn':return '🍳 Nấu món '+esc(o.mon||x.hd);
+ case 'Chơi Mèo bay':return '🐱 Mèo bay chặng '+esc(o.chang||x.hd)+': '+esc(o.diem)+' điểm'+(o.qua=='1'?' – qua chặng!':'');
  case 'Bố mẹ tặng vé':return '🎟️ Bố mẹ tặng vé (bé có '+esc(o.veCon)+' vé)';
  case 'Thời gian dùng app':return `⏱️ Học ${esc(o.hoc)} phút, chơi ${esc(o.choi)} phút`;
  default:return esc(x.loai+' '+(x.hd||''))}}
