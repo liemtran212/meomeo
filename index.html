@@ -8,7 +8,7 @@
 :root{--c:#FFD6E5;--d:#E86A92;--ink:#3B2A20;--nen:#FFF9F4}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
-body{font-family:'Baloo 2',system-ui,sans-serif;color:var(--ink);background:linear-gradient(var(--nen),var(--c));min-height:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow-x:hidden}
+body{font-family:'Baloo 2',system-ui,sans-serif;color:var(--ink);background:linear-gradient(var(--nen),var(--c));min-height:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;overflow-x:hidden}
 main{max-width:940px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) 16px 40px}
 button{font:inherit;color:inherit;cursor:pointer;border:4px solid var(--ink);border-radius:26px;background:#fff;box-shadow:0 6px 0 var(--ink);padding:10px 14px;font-weight:700;touch-action:manipulation}
 button:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
@@ -695,6 +695,8 @@ Object.assign(A,{
 function ve(){if(V.m!='bay'&&typeof dungBay=='function')dungBay();app.innerHTML=M[V.m]();}
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;if(!A[a]&&!M[a])return;ac();demGio();if(a!='tl'&&a!='bome')hieu('pop');
  const r=A[a]?A[a](b.dataset.v):(V={m:a});if(r!==1){ve();if(a!='tl'&&a!='mic'&&a!='chamd')scrollTo(0,0)}});
+// Android/Chrome: giữ tay sẽ hiện menu trình duyệt, chặn đi để nút Bố mẹ giữ 2 giây hoạt động
+document.addEventListener('contextmenu',e=>e.preventDefault());
 let giu;app.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-a=bome]');if(!b)return;giu=setTimeout(()=>{hieu('dung');V={m:'bome',lui:'nha'};ve();scrollTo(0,0)},1800)});
 ['pointerup','pointerleave','pointercancel'].forEach(k=>app.addEventListener(k,()=>clearTimeout(giu)));
 document.addEventListener('visibilitychange',()=>{if(document.hidden){tatNhac();clearTimeout(hen1);clearTimeout(hen2);TTS&&TTS.cancel()}else if(S.nhac&&V.m!='dau')batNhac()});
