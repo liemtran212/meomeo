@@ -41,7 +41,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const dk=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const gio=d=>{const x=new Date(d);return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
 const THU=['CN','T2','T3','T4','T5','T6','T7'];
-const AI={be:'bé',bo:'Bố',me:'Mẹ',chi:'Chị Linh Chi',co:'Cô Hương',chu:'Chú Thắng',cau:'Cậu Trưởng',mo:'Mợ Dịu'};const MA0={nhancd:'Máy bé nhận cài đặt',nhakhoa:'Chơi nha khoa'};const MA={cau:'Câu hỏi',luot:'Xong một bài',manh:'Mở mảnh ghép',qua:'Nhận quà',choi:'Dùng vé chơi',thoitrang:'Chơi thời trang',nauan:'Chơi nấu ăn',bay:'Chơi Mèo bay',thu:'Gửi thử',tangve:'Bố mẹ tặng vé',trao:'Bố mẹ đã trao quà',tg:'Thời gian dùng app',on:'Ôn hôm nay',lt:'Học chữ',tche:'Truyện chế',chuoi:'Chuỗi ngày học',cdo:'Câu đố hôm nay',bai:'Xong một bài',thi:'Thi thử',ve:'Được vé',...MA0};
+const AI={be:'bé',bo:'Bố',me:'Mẹ',chi:'Chị Linh Chi',co:'Cô Hương',chu:'Chú Thắng',cau:'Cậu Trưởng',mo:'Mợ Dịu'};const MA0={nhancd:'Máy bé nhận cài đặt',nhakhoa:'Chơi nha khoa'};const MA={cau:'Câu hỏi',luot:'Xong một bài',manh:'Mở mảnh ghép',qua:'Nhận quà',choi:'Dùng vé chơi',thoitrang:'Chơi thời trang',nauan:'Chơi nấu ăn',bay:'Chơi Mèo bay',thu:'Gửi thử',tangve:'Bố mẹ tặng vé',trao:'Bố mẹ đã trao quà',tg:'Thời gian dùng app',on:'Ôn hôm nay',lt:'Học chữ',tche:'Truyện chế',tm:'Học Toán',chuoi:'Chuỗi ngày học',cdo:'Câu đố hôm nay',bai:'Xong một bài',thi:'Thi thử',ve:'Được vé',...MA0};
 const ct=s=>{const o={};String(s||'').split('; ').forEach(p=>{const i=p.indexOf(': ');if(i>0)o[p.slice(0,i)]=p.slice(i+2)});return o};
 const phut=x=>{x=Math.round(x);return x<60?x+' phút':Math.floor(x/60)+' giờ '+(x%60?x%60+' phút':'')};
 let NDK=null;fetch('../noidung.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{NDK=j;ve()}).catch(()=>{});
@@ -104,7 +104,7 @@ function veCD(){const c=NHAP,g=(k,ds,nhan)=>`<div class="chon">${ds.map(v=>`<but
  <p style="margin:0">3. Mỗi vé được chơi:</p>${g('phut',gt?[5,10,15,20]:[3,5,10,15],v=>v+' phút')}
  <p style="margin:0">4. Tổng thời gian chơi mỗi ngày tối đa:</p>${g('choiMax',[15,30,45,60,0],v=>v?v+' phút':'Không giới hạn')}
  ${gt?`<p style="margin:0">5. Môn ưu tiên tuần này (nút "Học tiếp" của con sẽ gợi ý môn này trước):</p>${g('uuTien',['','toan','tv','ta','tin','kh','ls'],v=>({'':'Tự xoay vòng',toan:'Toán',tv:'Tiếng Việt',ta:'Tiếng Anh',tin:'Tin học',kh:'Khoa học',ls:'Lịch sử – Địa lí'})[v])}`:''}
- ${gt?'':`<p style="margin:0">5. Khu vui chơi:</p>${g('khoaChoi',[0,1],v=>v?'🔒 Tạm khóa':'🎪 Mở')}<p style="margin:0">6. Con đường học chữ – mỗi ngày mở tối đa bao nhiêu <b>bài mới</b> (bài cũ ôn lúc nào cũng được):</p>${g('ltMoi',[1,2,3,5,0],v=>v?v+' bài':'Không giới hạn')}<p style="margin:0">7. Sang chặng mới (vần, âm ghép, truyện):</p>${g('ltCong',[1,0],v=>v?'Phải biết 80% chặng trước':'Mở luôn, không cần chờ')}`}
+ ${gt?'':`<p style="margin:0">5. Khu vui chơi:</p>${g('khoaChoi',[0,1],v=>v?'🔒 Tạm khóa':'🎪 Mở')}<p style="margin:0">6. Con đường học chữ – mỗi ngày mở tối đa bao nhiêu <b>bài mới</b> (bài cũ ôn lúc nào cũng được):</p>${g('ltMoi',[1,2,3,5,0],v=>v?v+' bài':'Không giới hạn')}<p style="margin:0">7. Sang chặng mới (vần, âm ghép, truyện):</p>${g('ltCong',[1,0],v=>v?'Phải biết 80% chặng trước':'Mở luôn, không cần chờ')}<p style="margin:0">8. Con đường Toán – mỗi ngày mở tối đa bao nhiêu <b>bài mới</b>:</p>${g('tmMoi',[1,2,3,5,0],v=>v?v+' bài':'Không giới hạn')}<p style="margin:0">9. Mèo bay – mỗi vé chơi được bao nhiêu <b>lượt bay</b> (va vào cột là mất 1 lượt):</p>${g('luotVe',[2,3,5,8],v=>v+' lượt')}`}
  <div class="luat">👉 Bé học <b>${c.baiVe} bài</b> (mỗi bài đúng ${gt?Math.round(c.ty*100)+'% số câu':c.can+'/6 câu'}) thì được chơi <b>${c.phut} phút</b>; ${tongPhut}.${c.khoaChoi?' <b>Khu vui chơi đang khóa</b>, bé chỉ học được.':''} ${gt?'':`Một bài thường mất 2–3 phút, tức học khoảng <b>${c.baiVe*2}–${c.baiVe*3} phút</b> để chơi ${c.phut} phút. Con đường học chữ: mở <b>${(c.ltMoi==null?3:+c.ltMoi)?(c.ltMoi==null?3:c.ltMoi)+' bài mới/ngày':'không giới hạn bài mới'}</b>${c.ltCong!=null&&!+c.ltCong?', sang chặng mới không cần chờ':''}.`}</div>
  <button class="nut" id="luucd">Lưu và gửi sang máy bé</button>
  ${baoCD?`<p class="ghi" style="margin:10px 0 0">${baoCD}</p>`:''}
@@ -148,6 +148,7 @@ function ve(){
   <div class="dong"><span>🔁 Ôn câu từng sai</span><span>${on.length?`${on.length} lần, đúng ${onD}/${onT}${roi?' · '+roi+' câu rời sổ':''}`:'chưa có'}</span></div>
   ${conSo!=null?`<div class="dong"><span>📒 Còn trong sổ ôn</span><span>${esc(String(conSo))} ${gt?'câu':'chữ'}</span></div>`:''}
   ${ch?`<div class="dong"><span>🔥 Chuỗi ngày học</span><span>${esc(String(ch.o.ngay))} ngày</span></div>`:''}
+  ${!gt&&A7.some(x=>x.loai=='Học Toán')?(()=>{const L=A7.filter(x=>x.loai=='Học Toán'),z=L[L.length-1].o;return`<div class="dong"><span>🧮 Con đường Toán</span><span>${L.length} bài tuần này · đã học ${esc(String(z.daHoc||''))}/36 bài</span></div><div class="dong"><span>Bài Toán mới nhất</span><span>${esc(String(z.bai||''))}: đúng ${esc(String(z.dung||0))}/${esc(String(z.tong||0))} câu</span></div>`})():''}
   ${!gt&&A7.some(x=>x.loai=='Học chữ')?(()=>{const L=A7.filter(x=>x.loai=='Học chữ'),z=L[L.length-1].o;return`<div class="dong"><span>🛤️ Con đường học chữ</span><span>${L.length} bài tuần này · đã học ${esc(String(z.daHoc||''))} bài · biết ${esc(String(z.biet||0))} âm/dấu/vần</span></div><div class="dong"><span>Bài mới nhất</span><span>${esc(String(z.bai||''))} (chặng ${esc(String(z.chang||''))})</span></div>`})():''}
   ${gt&&A7.some(x=>x.loai=='Truyện chế')?(()=>{const L=A7.filter(x=>x.loai=='Truyện chế');return`<div class="dong"><span>📚 Truyện chế đã đọc</span><span>${L.length} truyện · đúng ${L.reduce((a,x)=>a+(+x.o.dung||0),0)}/${L.length*3} câu</span></div>`})():''}
   ${gt&&cdo.length?`<div class="dong"><span>🧠 Câu đố của Cậu Trưởng</span><span>giải đúng ${cdoD}/${cdo.length}</span></div>`:''}
@@ -188,7 +189,7 @@ async function guiCD(goi){baoCD='Đang gửi…';ve();const goc=goi;if(CON=='gt'
 app.addEventListener('click',e=>{const t=e.target.closest('button,[data-n]');if(!t)return;
  if(t.dataset.con){CON=t.dataset.con;try{localStorage.setItem(KHO+'-con',CON)}catch(_){}locCon();xem='ngay';ve();return}
  if(t.dataset.cd){NHAP[t.dataset.cd]=t.dataset.cd=='uuTien'?t.dataset.v:+t.dataset.v;baoCD='';if(t.dataset.cd=='tongMax'){guiCD({tongMax:NHAP.tongMax});return}ve();return}
- if(t.id=='luucd'){guiCD({ltMoi:NHAP.ltMoi,ltCong:NHAP.ltCong,ty:NHAP.ty,can:NHAP.can,baiVe:NHAP.baiVe,phut:NHAP.phut,choiMax:NHAP.choiMax,khoaChoi:!!NHAP.khoaChoi,tongMax:NHAP.tongMax,uuTien:NHAP.uuTien});return}
+ if(t.id=='luucd'){guiCD({ltMoi:NHAP.ltMoi,ltCong:NHAP.ltCong,tmMoi:NHAP.tmMoi,luotVe:NHAP.luotVe,ty:NHAP.ty,can:NHAP.can,baiVe:NHAP.baiVe,phut:NHAP.phut,choiMax:NHAP.choiMax,khoaChoi:!!NHAP.khoaChoi,tongMax:NHAP.tongMax,uuTien:NHAP.uuTien});return}
  if(t.id=='dungapp'){if(confirm('Dừng app của bé ngay bây giờ?'))guiCD({khoaApp:true});return}
  if(t.id=='mokhoa'){guiCD({khoaApp:false});return}
  if(t.id=='chotiep'){guiCD({khoaApp:false,choTiep:dk(new Date())});return}
@@ -200,7 +201,7 @@ app.addEventListener('click',e=>{const t=e.target.closest('button,[data-n]');if(
  if(t.id=='lui'||t.id=='toi'){const x=new Date(chon+'T12:00:00');x.setDate(x.getDate()+(t.id=='lui'?-1:1));chon=dk(x);ve();scrollTo(0,0)}
  else if(t.dataset.n){chon=t.dataset.n;ve()}});
 $('#lammoi').onclick=()=>{chon=dk(new Date());tai()};
-$('#caidat').onclick=async()=>{if(!CFG.s)return;xem='cd';baoCD='';await taiCD();const c=cdCon(),G=CON=='gt';NHAP={ty:c.ty||0.7,can:c.can||4,baiVe:c.baiVe||1,phut:c.phut||(G?10:5),choiMax:c.choiMax!=null?c.choiMax:(G?30:0),khoaChoi:c.khoaChoi?1:0,tongMax:c.tongMax!=null?c.tongMax:0,uuTien:c.uuTien||'',ltMoi:c.ltMoi!=null?c.ltMoi:3,ltCong:c.ltCong!=null?(+c.ltCong?1:0):1};ve();scrollTo(0,0)};
+$('#caidat').onclick=async()=>{if(!CFG.s)return;xem='cd';baoCD='';await taiCD();const c=cdCon(),G=CON=='gt';NHAP={ty:c.ty||0.7,can:c.can||4,baiVe:c.baiVe||1,phut:c.phut||(G?10:5),choiMax:c.choiMax!=null?c.choiMax:(G?30:0),khoaChoi:c.khoaChoi?1:0,tongMax:c.tongMax!=null?c.tongMax:0,uuTien:c.uuTien||'',ltMoi:c.ltMoi!=null?c.ltMoi:3,ltCong:c.ltCong!=null?(+c.ltCong?1:0):1,tmMoi:c.tmMoi!=null?+c.tmMoi:2,luotVe:c.luotVe!=null?+c.luotVe:3};ve();scrollTo(0,0)};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tai()});
 setInterval(()=>{if(!document.hidden)tai()},60000);
 tai();
