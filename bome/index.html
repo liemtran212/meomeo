@@ -85,6 +85,7 @@ function cau(x){const o=x.o;switch(x.loai){
  case 'Bố mẹ tặng vé':return '🎟️ Bố mẹ tặng vé (bé có '+esc(o.veCon)+' vé)';
  case 'Thời gian dùng app':return `⏱️ Học ${esc(o.hoc)} phút, chơi ${esc(o.choi)} phút`;
  default:return esc(x.loai+' '+(x.hd||''))}}
+let baoLinkCon='';const linkCon=()=>`https://liemtran212.github.io/${CON=='gt'?'gau-tuyet':'meomeo'}/#bao=${URL_()}`;
 function veCD(){const c=NHAP,g=(k,ds,nhan)=>`<div class="chon">${ds.map(v=>`<button data-cd="${k}" data-v="${v}" aria-pressed="${c[k]==v}">${nhan(v)}</button>`).join('')}</div>`;
  const C0=cdCon(),gt=CON=='gt',nhan=DS.filter(x=>x.loai=='Máy bé nhận cài đặt').pop(),daNhan=nhan&&C0.sua&&+nhan.o.sua>=C0.sua;
  const tongPhut=c.choiMax?`tối đa <b>${c.choiMax} phút</b> mỗi ngày`:'không giới hạn số phút mỗi ngày';
@@ -107,6 +108,8 @@ function veCD(){const c=NHAP,g=(k,ds,nhan)=>`<div class="chon">${ds.map(v=>`<but
  <button class="nut" id="luucd">Lưu và gửi sang máy bé</button>
  ${baoCD?`<p class="ghi" style="margin:10px 0 0">${baoCD}</p>`:''}
  <p class="ghi" style="margin:10px 0 0">${C0.sua?(daNhan?`✅ Máy của bé đã nhận cài đặt mới nhất lúc ${gio(nhan.d)}.`:'⏳ Máy của bé chưa nhận cài đặt mới nhất. Máy bé sẽ nhận trong khoảng 1 phút khi bé đang mở app và có mạng.'):'Chưa gửi cài đặt nào từ app này. Máy bé đang dùng cài đặt riêng của nó.'}</p></div>
+ <div class="the"><h2>🔗 Kết nối app của ${gt?'Linh Chi':'bé'}</h2><p class="ghi" style="margin:0 0 8px">Mở link này <b>trên máy của ${gt?'Linh Chi':'bé'}</b> một lần (gửi qua Zalo rồi bấm vào, hoặc mở thẳng nếu đang cầm máy đó). App ${gt?'Gấu Tuyết':'Meomeo'} sẽ tự lưu và bắt đầu báo kết quả, nhận cài đặt từ đây. Link này chỉ để máy con gửi kết quả về, không xem được dữ liệu.</p>
+ <div class="chon"><button id="molinkcon">📲 Mở app ${gt?'Gấu Tuyết':'Meomeo'}</button><button id="cheplinkcon">📋 Sao chép link</button></div>${baoLinkCon?`<p class="ghi" style="margin:8px 0 0;word-break:break-all">${esc(baoLinkCon)}</p>`:''}</div>
  <div class="the"><h2>Tặng vé ngay</h2><p class="ghi" style="margin:0 0 8px">Thưởng thêm vé khi bé ngoan. ${gt?'Máy của bé sẽ báo: "Bố mẹ vừa tặng vé chơi!"':'Bé sẽ nghe: "Bố mẹ vừa tặng con vé chơi!"'}</p><div class="chon">${[1,2,3].map(n=>`<button data-tang="${n}">🎟️ +${n} vé</button>`).join('')}</div></div>`}
 function ve(){
  if(xem=='cd'&&CFG.s){veCD();return}
@@ -151,9 +154,9 @@ function ve(){
  const cd=Object.entries(r.choiDs);
  h+=`<div class="the"><h2>Bé đã chơi</h2><div class="dong"><span>Vé đã dùng</span><span>${r.veDung} vé</span></div>${cd.map(([k,v])=>`<div class="dong"><span>${esc(k)}</span><span>${v.n} lần${v.diem?` · cao nhất ${v.diem} điểm`:''}</span></div>`).join('')}</div>`;
  // quà
- if(!gt){ const nhan=DS.filter(x=>x.loai=='Nhận quà'),trao=DS.filter(x=>x.loai=='Bố mẹ đã trao quà').map(x=>x.hd),cho=[];
+ { const nhan=DS.filter(x=>x.loai=='Nhận quà'),trao=DS.filter(x=>x.loai=='Bố mẹ đã trao quà').map(x=>x.hd),cho=[];
  nhan.forEach(x=>{const i=trao.indexOf(x.hd);if(i>=0)trao.splice(i,1);else cho.push(x)});
- h+=`<div class="the"><h2>Quà bé ghép xong, chưa trao (14 ngày)</h2>${cho.length?cho.map(x=>`<div class="qua"><span>🎁 <b>${esc(x.hd)}</b></span><span class="ghi">${x.d.getDate()}/${x.d.getMonth()+1} lúc ${gio(x.d)}</span></div>`).join('')+'<p class="ghi" style="margin:8px 0 0">Trao quà xong, bố mẹ vào app của bé → ⚙️ Bố mẹ → bấm "Đánh dấu đã trao".</p>':'<p class="ghi" style="margin:0">Không có quà nào đang chờ.</p>'}<p class="ghi" style="margin:8px 0 0">Mảnh ghép mở ${ten.toLowerCase()}: ${r.manh}</p></div>`;
+ h+=`<div class="the"><h2>Quà bé ghép xong, chưa trao (14 ngày)</h2>${cho.length?cho.map(x=>`<div class="qua"><span>🎁 <b>${esc(x.hd)}</b> <span class="ghi">${x.d.getDate()}/${x.d.getMonth()+1} lúc ${gio(x.d)}</span></span><button data-trao="${esc(x.hd)}" style="min-height:0;padding:4px 10px">✅ Đã trao</button></div>`).join('')+'<p class="ghi" style="margin:8px 0 0">Trao quà thật cho con xong thì bấm "✅ Đã trao" để gạch khỏi danh sách.</p>':'<p class="ghi" style="margin:0">Không có quà nào đang chờ.</p>'}<p class="ghi" style="margin:8px 0 0">Mảnh ghép mở ${ten.toLowerCase()}: ${r.manh}</p></div>`;
 }
  // nhật ký
  const nk=DS.filter(x=>dk(x.d)==chon&&x.loai!='Thời gian dùng app'&&x.loai!='Máy bé nhận cài đặt').reverse().slice(0,60);
@@ -172,6 +175,9 @@ app.addEventListener('click',e=>{const t=e.target.closest('button,[data-n]');if(
  if(t.id=='mokhoa'){guiCD({khoaApp:false});return}
  if(t.id=='chotiep'){guiCD({khoaApp:false,choTiep:dk(new Date())});return}
  if(t.dataset.tang){if(confirm(`Tặng bé ${t.dataset.tang} vé chơi?`))guiCD({tang:+t.dataset.tang});return}
+ if(t.dataset&&t.dataset.trao!=null){const q=t.dataset.trao;t.disabled=true;t.textContent='Đang lưu…';const be=(DS.filter(x=>x.loai=='Nhận quà'&&x.hd==q).pop()||{}).be||'';fetch(URL_(),{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({be,ds:[Object.assign({t:new Date().toISOString(),loai:'trao',qua:q,ghichu:'Trao từ app Bố mẹ'},CON=='gt'?{app:'gt'}:{})]})}).then(()=>setTimeout(tai,2000)).catch(()=>{t.textContent='Lỗi mạng, thử lại'});return}
+ if(t.id=='molinkcon'){location.href=linkCon();return}
+ if(t.id=='cheplinkcon'){const l=linkCon();(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>{baoLinkCon='✅ Đã sao chép. Dán vào Zalo gửi sang máy của con, rồi mở link trên máy đó.';veCD()}).catch(()=>{baoLinkCon='Không sao chép tự động được. Bấm giữ để chọn và sao chép link này: '+l;veCD()});return}
  if(t.id=='vengay'){xem='ngay';ve();scrollTo(0,0);return}
  if(t.id=='lui'||t.id=='toi'){const x=new Date(chon+'T12:00:00');x.setDate(x.getDate()+(t.id=='lui'?-1:1));chon=dk(x);ve();scrollTo(0,0)}
  else if(t.dataset.n){chon=t.dataset.n;ve()}});
