@@ -41,7 +41,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const dk=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const gio=d=>{const x=new Date(d);return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
 const THU=['CN','T2','T3','T4','T5','T6','T7'];
-const AI={be:'bé',bo:'Bố',me:'Mẹ',chi:'Chị Linh Chi',co:'Cô Hương',chu:'Chú Thắng',cau:'Cậu Trưởng',mo:'Mợ Dịu'};const MA0={nhancd:'Máy bé nhận cài đặt',nhakhoa:'Chơi nha khoa'};const MA={cau:'Câu hỏi',luot:'Xong một bài',manh:'Mở mảnh ghép',qua:'Nhận quà',choi:'Dùng vé chơi',thoitrang:'Chơi thời trang',nauan:'Chơi nấu ăn',bay:'Chơi Mèo bay',thu:'Gửi thử',tangve:'Bố mẹ tặng vé',trao:'Bố mẹ đã trao quà',tg:'Thời gian dùng app',bai:'Xong một bài',thi:'Thi thử',ve:'Được vé',...MA0};
+const AI={be:'bé',bo:'Bố',me:'Mẹ',chi:'Chị Linh Chi',co:'Cô Hương',chu:'Chú Thắng',cau:'Cậu Trưởng',mo:'Mợ Dịu'};const MA0={nhancd:'Máy bé nhận cài đặt',nhakhoa:'Chơi nha khoa'};const MA={cau:'Câu hỏi',luot:'Xong một bài',manh:'Mở mảnh ghép',qua:'Nhận quà',choi:'Dùng vé chơi',thoitrang:'Chơi thời trang',nauan:'Chơi nấu ăn',bay:'Chơi Mèo bay',thu:'Gửi thử',tangve:'Bố mẹ tặng vé',trao:'Bố mẹ đã trao quà',tg:'Thời gian dùng app',on:'Ôn hôm nay',chuoi:'Chuỗi ngày học',cdo:'Câu đố hôm nay',bai:'Xong một bài',thi:'Thi thử',ve:'Được vé',...MA0};
 const ct=s=>{const o={};String(s||'').split('; ').forEach(p=>{const i=p.indexOf(': ');if(i>0)o[p.slice(0,i)]=p.slice(i+2)});return o};
 const phut=x=>{x=Math.round(x);return x<60?x+' phút':Math.floor(x/60)+' giờ '+(x%60?x%60+' phút':'')};
 let NDK=null;fetch('../noidung.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{NDK=j;ve()}).catch(()=>{});
@@ -103,6 +103,7 @@ function veCD(){const c=NHAP,g=(k,ds,nhan)=>`<div class="chon">${ds.map(v=>`<but
  <p style="margin:0">2. Vượt được bao nhiêu bài thì có <b>1 vé chơi</b>:</p>${g('baiVe',[1,2,3,4],v=>v+' bài')}
  <p style="margin:0">3. Mỗi vé được chơi:</p>${g('phut',gt?[5,10,15,20]:[3,5,10,15],v=>v+' phút')}
  <p style="margin:0">4. Tổng thời gian chơi mỗi ngày tối đa:</p>${g('choiMax',[15,30,45,60,0],v=>v?v+' phút':'Không giới hạn')}
+ ${gt?`<p style="margin:0">5. Môn ưu tiên tuần này (nút "Học tiếp" của con sẽ gợi ý môn này trước):</p>${g('uuTien',['','toan','tv','ta','tin','kh','ls'],v=>({'':'Tự xoay vòng',toan:'Toán',tv:'Tiếng Việt',ta:'Tiếng Anh',tin:'Tin học',kh:'Khoa học',ls:'Lịch sử – Địa lí'})[v])}`:''}
  ${gt?'':`<p style="margin:0">5. Khu vui chơi:</p>${g('khoaChoi',[0,1],v=>v?'🔒 Tạm khóa':'🎪 Mở')}`}
  <div class="luat">👉 Bé học <b>${c.baiVe} bài</b> (mỗi bài đúng ${gt?Math.round(c.ty*100)+'% số câu':c.can+'/6 câu'}) thì được chơi <b>${c.phut} phút</b>; ${tongPhut}.${c.khoaChoi?' <b>Khu vui chơi đang khóa</b>, bé chỉ học được.':''} ${gt?'':`Một bài thường mất 2–3 phút, tức học khoảng <b>${c.baiVe*2}–${c.baiVe*3} phút</b> để chơi ${c.phut} phút.`}</div>
  <button class="nut" id="luucd">Lưu và gửi sang máy bé</button>
@@ -135,6 +136,19 @@ function ve(){
   const tenDo=n?(n.do[0]=='mau'?`Màu mới cho áo, váy, giày: ${n.do[2]}`:(n.do[0]=='mu'?'Mũ/kẹp tóc: ':n.do[0]=='phu'?'Đồ cầm tay: ':'Hoa văn áo: ')+n.do[1].slice(2)+' '+n.do[2]):'';
   h+=`<div class="the"><h2>Nội dung mới ${ten.toLowerCase()}</h2>${n?`<div class="dong"><span>👗 Thời trang</span><span>${esc(tenDo)}</span></div><div class="dong"><span>🍳 Nấu ăn</span><span>${esc(n.mon.e+' '+n.mon.ten)}</span></div>`:'<p class="ghi" style="margin:0 0 6px">Không có đồ hay món mới ngày này.</p>'}<div class="dong"><span>🐱 Mèo bay</span><span>${esc(th.vat+' '+th.ten)}</span></div>
   ${chon==hn?`<p class="ghi" style="margin:8px 0 0">${con>7?`Kho nội dung còn ${con} ngày.`:con>0?`⚠️ Kho nội dung chỉ còn ${con} ngày, nhắn Claude để soạn thêm.`:'⚠️ Kho nội dung đã hết, nhắn Claude để soạn thêm.'}</p>`:''}</div>`}
+ // Báo cáo tuần
+ {const tu=[];for(let i=6;i>=0;i--){const x=new Date(d);x.setDate(x.getDate()-i);tu.push(dk(x))}const T=tu.map(n=>tomTat(n)),A7=DS.filter(x=>tu.includes(dk(x.d))),
+  ngayHoc=tu.filter((n,i)=>T[i].bai||T[i].hoc>0||T[i].dung||A7.some(x=>dk(x.d)==n&&['Ôn hôm nay','Chuỗi ngày học','Thi thử'].includes(x.loai))).length,phut=T.reduce((a,r)=>a+r.hoc,0),bai=T.reduce((a,r)=>a+r.bai,0),dB=T.reduce((a,r)=>a+(gt?r.dungB:r.dung),0),tB=T.reduce((a,r)=>a+(gt?r.tongB:r.dung+r.sai),0),
+  on=A7.filter(x=>x.loai=='Ôn hôm nay'),onD=on.reduce((a,x)=>a+(+x.o.dung||0),0),onT=on.reduce((a,x)=>a+(+x.o.tong||0),0),roi=on.reduce((a,x)=>a+(+x.o.roi||0),0),conSo=on.length?on[on.length-1].o.con:null,
+  ch=A7.filter(x=>x.loai=='Chuỗi ngày học').pop(),cdo=A7.filter(x=>x.loai=='Câu đố hôm nay'),cdoD=cdo.filter(x=>x.o.dung=='1').length;
+  h+=`<div class="the"><h2>Báo cáo 7 ngày</h2><div class="dong"><span>📅 Số ngày có học</span><span><b>${ngayHoc}/7 ngày</b>${ngayHoc>=5?' 👍':''}</span></div>
+  <div class="dong"><span>⏱ Thời gian học</span><span>${Math.round(phut)} phút</span></div><div class="dong"><span>📚 Bài đã làm</span><span>${bai} bài</span></div>
+  <div class="dong"><span>✅ Tỉ lệ đúng</span><span>${tB?Math.round(dB/tB*100)+'% ('+dB+'/'+tB+' câu)':'chưa có'}</span></div>
+  <div class="dong"><span>🔁 Ôn câu từng sai</span><span>${on.length?`${on.length} lần, đúng ${onD}/${onT}${roi?' · '+roi+' câu rời sổ':''}`:'chưa có'}</span></div>
+  ${conSo!=null?`<div class="dong"><span>📒 Còn trong sổ ôn</span><span>${esc(String(conSo))} ${gt?'câu':'chữ'}</span></div>`:''}
+  ${ch?`<div class="dong"><span>🔥 Chuỗi ngày học</span><span>${esc(String(ch.o.ngay))} ngày</span></div>`:''}
+  ${gt&&cdo.length?`<div class="dong"><span>🧠 Câu đố của Cậu Trưởng</span><span>giải đúng ${cdoD}/${cdo.length}</span></div>`:''}
+  <p class="ghi" style="margin:8px 0 0">${ngayHoc>=5?'Con học đều, rất tốt. Bố mẹ khen con cụ thể về sự chăm chỉ nhé.':ngayHoc>=3?'Con học khá đều. Bố mẹ nhắc con học vào một giờ cố định mỗi ngày.':'Tuần này con học ít. Bố mẹ ngồi cùng con 10 phút mỗi tối để tạo thói quen.'}</p></div>`}
  // 7 ngày
  const ngays=[];for(let i=6;i>=0;i--){const x=new Date(d);x.setDate(x.getDate()-i);ngays.push(dk(x))}
  const t7=ngays.map(n=>({n,r:tomTat(n)})),max=Math.max(5,...t7.map(x=>x.r.dung));
@@ -163,14 +177,14 @@ function ve(){
  h+=`<div class="the nk"><h2>Nhật ký ${ten.toLowerCase()}</h2>${nk.length?nk.map(x=>`<div class="dong"><span>${gio(x.d)}</span><span>${cau(x)}</span></div>`).join(''):'<p class="ghi" style="margin:0">Chưa có hoạt động.</p>'}</div>`;
  h+=`<p class="ghi" style="text-align:center">Dữ liệu từ máy của bé gửi về khi máy có mạng. App tự cập nhật mỗi phút.</p>`;
  app.innerHTML=h}
-async function guiCD(goi){baoCD='Đang gửi…';ve();const goc=goi;if(CON=='gt'){await taiCD();const g=Object.assign({},(CD||{}).gt||{});for(const k of ['ty','baiVe','phut','choiMax','tongMax','khoaApp','choTiep'])if(goc[k]!==undefined)g[k]=goc[k];if(goc.tang)g.tang=(g.tang||[]).concat([{id:Date.now(),n:Math.min(5,Math.max(1,+goc.tang))}]).slice(-20);g.sua=Date.now();goi={gt:g}}
+async function guiCD(goi){baoCD='Đang gửi…';ve();const goc=goi;if(CON=='gt'){await taiCD();const g=Object.assign({},(CD||{}).gt||{});for(const k of ['ty','baiVe','phut','choiMax','tongMax','khoaApp','choTiep','uuTien'])if(goc[k]!==undefined)g[k]=goc[k];if(goc.tang)g.tang=(g.tang||[]).concat([{id:Date.now(),n:Math.min(5,Math.max(1,+goc.tang))}]).slice(-20);g.sua=Date.now();goi={gt:g}}
  try{await fetch(URL_(),{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:CFG.k,caidat:goi})});await new Promise(r=>setTimeout(r,1500));await taiCD();
   baoCD=goc.tang?`Đã tặng ${goc.tang} vé. Bé sẽ nhận trong khoảng 1 phút.`:goc.khoaApp===true?'Đã gửi lệnh dừng. Máy bé sẽ dừng trong khoảng 1 phút.':goc.khoaApp===false?'Đã cho bé dùng lại. Máy bé sẽ mở trong khoảng 1 phút.':'Đã lưu. Máy bé sẽ đổi theo trong khoảng 1 phút.'}
  catch(e){baoCD='⚠️ Chưa gửi được (điện thoại đang mất mạng?). Anh thử lại nhé.'}ve()}
 app.addEventListener('click',e=>{const t=e.target.closest('button,[data-n]');if(!t)return;
  if(t.dataset.con){CON=t.dataset.con;try{localStorage.setItem(KHO+'-con',CON)}catch(_){}locCon();xem='ngay';ve();return}
- if(t.dataset.cd){NHAP[t.dataset.cd]=+t.dataset.v;baoCD='';if(t.dataset.cd=='tongMax'){guiCD({tongMax:NHAP.tongMax});return}ve();return}
- if(t.id=='luucd'){guiCD({ty:NHAP.ty,can:NHAP.can,baiVe:NHAP.baiVe,phut:NHAP.phut,choiMax:NHAP.choiMax,khoaChoi:!!NHAP.khoaChoi,tongMax:NHAP.tongMax});return}
+ if(t.dataset.cd){NHAP[t.dataset.cd]=t.dataset.cd=='uuTien'?t.dataset.v:+t.dataset.v;baoCD='';if(t.dataset.cd=='tongMax'){guiCD({tongMax:NHAP.tongMax});return}ve();return}
+ if(t.id=='luucd'){guiCD({ty:NHAP.ty,can:NHAP.can,baiVe:NHAP.baiVe,phut:NHAP.phut,choiMax:NHAP.choiMax,khoaChoi:!!NHAP.khoaChoi,tongMax:NHAP.tongMax,uuTien:NHAP.uuTien});return}
  if(t.id=='dungapp'){if(confirm('Dừng app của bé ngay bây giờ?'))guiCD({khoaApp:true});return}
  if(t.id=='mokhoa'){guiCD({khoaApp:false});return}
  if(t.id=='chotiep'){guiCD({khoaApp:false,choTiep:dk(new Date())});return}
@@ -182,7 +196,7 @@ app.addEventListener('click',e=>{const t=e.target.closest('button,[data-n]');if(
  if(t.id=='lui'||t.id=='toi'){const x=new Date(chon+'T12:00:00');x.setDate(x.getDate()+(t.id=='lui'?-1:1));chon=dk(x);ve();scrollTo(0,0)}
  else if(t.dataset.n){chon=t.dataset.n;ve()}});
 $('#lammoi').onclick=()=>{chon=dk(new Date());tai()};
-$('#caidat').onclick=async()=>{if(!CFG.s)return;xem='cd';baoCD='';await taiCD();const c=cdCon(),G=CON=='gt';NHAP={ty:c.ty||0.7,can:c.can||4,baiVe:c.baiVe||1,phut:c.phut||(G?10:5),choiMax:c.choiMax!=null?c.choiMax:(G?30:0),khoaChoi:c.khoaChoi?1:0,tongMax:c.tongMax!=null?c.tongMax:0};ve();scrollTo(0,0)};
+$('#caidat').onclick=async()=>{if(!CFG.s)return;xem='cd';baoCD='';await taiCD();const c=cdCon(),G=CON=='gt';NHAP={ty:c.ty||0.7,can:c.can||4,baiVe:c.baiVe||1,phut:c.phut||(G?10:5),choiMax:c.choiMax!=null?c.choiMax:(G?30:0),khoaChoi:c.khoaChoi?1:0,tongMax:c.tongMax!=null?c.tongMax:0,uuTien:c.uuTien||''};ve();scrollTo(0,0)};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tai()});
 setInterval(()=>{if(!document.hidden)tai()},60000);
 tai();
