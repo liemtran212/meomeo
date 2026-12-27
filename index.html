@@ -176,7 +176,10 @@ const CHIBI=(k,o={})=>{
   chu:{ao:'#3E6B3A',duoi:{kieu:'quan',mau:'#2F4F2C'},sau:'',mu:'haiquan',
       truoc:`<path d="M36 100 Q32 56 58 40 Q100 22 142 40 Q168 56 164 100 L156 80 Q130 66 100 66 Q70 66 44 80 Z" fill="${toc}"/>`,
       mat:'bo',mieng:'cuoi',them:`<rect x="44" y="172" width="22" height="8" rx="3" fill="#E8C547" stroke-width="2"/><rect x="134" y="172" width="22" height="8" rx="3" fill="#E8C547" stroke-width="2"/><circle cx="122" cy="196" r="7" fill="#E8C547" stroke-width="2"/><path d="M100 166 V220" stroke="#2F4F2C" stroke-width="3"/>`},
-  cau:{ao:'#3B6FD6',duoi:{kieu:'quan',mau:'#2B3A55'},sau:'',beo:1,kinh:'tron',mu:'baove',
+  cau:{ao:'#F2F5FA',duoi:{kieu:'quan',mau:'#3A4A66'},sau:'',beo:1,kinh:'tron',
+      truoc:`<path d="M34 104 Q30 50 60 34 Q100 16 140 34 Q170 50 166 104 L158 84 L150 92 L142 74 L130 88 L118 70 L106 86 L94 68 L82 86 L70 72 L60 90 L48 80 Z" fill="${toc}"/>`,
+      mat:'bo',mieng:'toe',them:`<path d="M84 164 L100 180 L116 164" fill="#fff" stroke-width="3"/><path d="M100 180 L94 214 L100 222 L106 214 Z" fill="#2E6BD6" stroke-width="2.5"/><rect x="120" y="186" width="20" height="14" rx="2" fill="#9FD3F5" stroke-width="2"/>`},
+  caubv:{ao:'#3B6FD6',duoi:{kieu:'quan',mau:'#2B3A55'},sau:'',beo:1,kinh:'tron',mu:'baove',
       truoc:`<path d="M34 104 Q30 50 60 34 Q100 16 140 34 Q170 50 166 104 L158 84 L150 92 L142 74 L130 88 L118 70 L106 86 L94 68 L82 86 L70 72 L60 90 L48 80 Z" fill="${toc}"/>`,
       mat:'bo',mieng:'toe',them:`<rect x="112" y="182" width="34" height="16" rx="3" fill="#FFD23F" stroke-width="2"/><text x="129" y="194" font-size="9" font-weight="700" text-anchor="middle" stroke="none" fill="#2B3A55">BẢO VỆ</text>`},
   mo:{ao:'#FFFFFF',duoi:{kieu:'vay',mau:'#7FB3E8'},sau:`<path d="M28 100 Q26 22 100 22 Q174 22 172 100 L168 128 Q160 80 100 72 Q40 80 32 128 Z" fill="${toc}"/><circle cx="100" cy="16" r="20" fill="${toc}"/>`,
@@ -281,14 +284,14 @@ const NG={
   khen:['Chính xác! Nhiệm vụ hoàn thành!','Giỏi! Chú cho cháu qua cửa!','Đúng rồi! Mắt cháu tinh như chú Hải quan!','Tuyệt! Chú đóng dấu “Đạt” cho cháu!','Đúng! Cháu kiểm tra kỹ lắm!','Hoan hô! Cháu là cán bộ nhí giỏi nhất!','Chuẩn! Không sai một li!','Xuất sắc! Chú khen!'],
   vien:['Chưa đúng, cháu kiểm tra lại nhé!','Hàng này chưa khớp rồi, mình xem lại nào!','Không sao, chú Hải quan cũng phải kiểm tra nhiều lần đấy!','Cố lên cháu, nhìn kỹ lại nhé!','Sai rồi, chú giải thích cho cháu nghe nhé!'],
   xong:['Nhiệm vụ hoàn thành! Chú tự hào về cháu!','Xong bài! Chú đóng dấu “Xuất sắc”!','Cháu làm xong rồi! Chào cán bộ nhí!','Giỏi lắm! Nghỉ ngơi một chút rồi làm nhiệm vụ tiếp nhé!']},
- cau:{hinh:'cau',cao:0.7,toc:0.92,
-  gioi:'Chào cháu! Cậu Trưởng đây, cậu làm ở Misa, buổi tối cậu làm bảo vệ ở phòng khám của Mợ Dịu. Học với cậu vui lắm nhé!',
-  moi:'Cháu chạm vào Tiếng Việt để học nhé. Học giỏi cậu mở cửa khu vui chơi cho!',
-  chao:['Cậu Trưởng đây! Bụng cậu to nhưng tim cậu còn to hơn! Học thôi cháu!','Chào cháu! Cậu vừa ăn no xong, giờ học cùng cháu nhé!','Cậu đến rồi! Cháu có nhớ cậu không?','Ô la la! Cháu của cậu đây rồi! Gét gô!','Hôm nay cậu kể chuyện cười, nhưng phải học xong đã nhé!','Cậu Trưởng có mặt! Mình học nào!'],
-  hoi:['Cháu có biết vì sao cậu béo không? Vì cậu ăn nhiều cơm mợ nấu ngon quá!','Ở Misa cậu làm việc với máy tính cả ngày đấy, cháu có thích máy tính không?','Cháu đánh răng chưa? Không đánh là Mợ Dịu bắt đi khám đấy!','Cháu thích ăn gì nhất? Cậu thích ăn tất cả!','Tối nay cậu gác cửa phòng khám, cháu có muốn làm bảo vệ nhí với cậu không?'],
-  khen:['Giỏi quá! Cậu vui đến rung cả bụng!','Đúng rồi! Cậu cho cháu một tràng pháo tay!','Ôi, cháu giỏi hơn cả cậu rồi!','Chuẩn luôn! Cậu phải gọi Mợ Dịu ra khen cháu!','Đỉnh quá cháu ơi!','Ha ha, đúng rồi! Cháu thông minh ghê!','Siêu nhân nhí của cậu đây rồi!','Đúng rồi, cậu thưởng cháu cái ôm bụng bự!'],
-  vien:['Ối, chưa đúng rồi! Không sao, cậu cũng hay nhầm lắm!','Thử lại đi cháu, cậu chờ!','Gần đúng rồi, cố lên nào!','Ha ha, nhầm rồi! Nghe cậu giải thích nhé!','Bình tĩnh, cháu làm lại là được!'],
-  xong:['Xong rồi! Cậu vui quá, bụng cậu nhảy múa luôn!','Hết bài rồi! Cháu giỏi lắm!','Xong bài! Cậu mở cửa khu vui chơi cho cháu nhé!','Giỏi quá, cậu tự hào về cháu!']},
+ cau:{hinh:'cau',cao:0.7,toc:0.95,
+  gioi:'Chào cháu! Cậu Trưởng đây, cậu làm ở công ty Misa. Hồi đi học cậu học giỏi lắm đấy! Giờ cậu dạy cháu học nhé!',
+  moi:'Cháu chạm vào Tiếng Việt để học với cậu nhé. Học giỏi thì được vé vào khu vui chơi!',
+  chao:['Cậu Trưởng đây! Hôm nay cậu cháu mình học thật giỏi nhé!','Chào cháu! Cậu vừa làm việc xong ở Misa, giờ học cùng cháu nào!','Cậu đến rồi! Cháu có nhớ cậu không?','Ô la la! Cháu của cậu đây rồi! Gét gô!','Cậu có bí kíp học giỏi, hôm nay cậu chỉ cho cháu nhé!','Học với cậu là vừa vui vừa giỏi! Mình bắt đầu thôi!','Chào học trò nhỏ của cậu!'],
+  hoi:['Cháu có biết bí kíp học giỏi của cậu không? Học một chút mỗi ngày, không bỏ ngày nào!','Ở công ty Misa cậu làm việc với máy tính, giúp các cô chú tính toán sổ sách đấy!','Hồi bé cậu thích nhất là giải câu đố. Cháu có thích câu đố không?','Cháu biết đếm từ một đến mười chưa? Cậu đếm cùng cháu nhé!','Cháu thích ăn gì nhất? Cậu thích ăn tất cả, nên bụng cậu mới tròn thế này!','Muốn học giỏi thì phải ngủ đủ giấc. Tối qua cháu ngủ ngon không?'],
+  khen:['Giỏi quá! Cháu thông minh giống cậu rồi!','Đúng rồi! Cậu cho cháu một tràng pháo tay!','Ôi, cháu nhanh hơn cả máy tính của cậu!','Chuẩn luôn! Học giỏi thế này sau làm kỹ sư như cậu nhé!','Đỉnh quá cháu ơi!','Ha ha, đúng rồi! Cháu thông minh ghê!','Siêu nhân nhí của cậu đây rồi!','Chính xác một trăm phần trăm!','Đúng rồi, cậu thưởng cháu một cái ôm thật to!','Mười điểm không có nhưng!'],
+  vien:['Ối, chưa đúng rồi! Không sao, sai thì mình học được thêm!','Thử lại đi cháu, cậu chờ!','Gần đúng rồi, cố lên nào!','Nghe cậu giải thích nhé, rồi cháu làm lại là đúng!','Bình tĩnh, nhìn kỹ lại nào. Người giỏi cũng phải thử nhiều lần đấy!'],
+  xong:['Xong rồi! Cháu học giỏi quá, cậu tự hào lắm!','Hết bài rồi! Cháu giỏi y như cậu hồi bé!','Xong bài! Học xong thì đi chơi thôi!','Giỏi quá, đập tay với cậu nào!']},
  mo:{hinh:'mo',cao:1.1,toc:1.0,
   gioi:'Chào cháu! Mợ Dịu đây, mợ là bác sĩ nha khoa. Học chăm và đánh răng chăm thì răng đẹp, đầu óc lại thông minh nhé!',
   moi:'Cháu chạm vào Tiếng Việt để học với mợ nhé. Học xong mời cháu đến phòng khám nha khoa của mợ chơi!',
@@ -863,14 +866,14 @@ const NK_HOI=[
  {h:'Bàn chải đánh răng của em bé nên có lông thế nào?',pa:[['🪶','Lông mềm'],['🪨','Lông thật cứng']],ok:0,vi:'Lợi của các bạn nhỏ còn non. Lông bàn chải mềm sẽ chải sạch mà không làm đau lợi.'},
  {h:'Đánh răng xong rồi lại ăn bánh trước khi ngủ. Đúng hay sai?',pa:D_S,ok:1,vi:'Đánh răng xong là răng đã sạch để đi ngủ. Ăn tiếp thì thức ăn lại dính vào răng suốt đêm.'},
 ];
-const NK_TIEP=[['Cậu Trưởng bảo vệ đây! Hôm nay có {b} đến khám răng. Cháu vào giúp Mợ Dịu nhé!','Xin chào! Cậu Trưởng gác cửa phòng khám đây. {b} đang chờ cháu ở trong kia!','Ô la la! {b} bị đau răng, chạy đến phòng khám rồi! Cháu vào làm trợ lý cho mợ nhé!']];
+const NK_TIEP=[['Hôm nay Cậu Trưởng đứng gác cửa giúp Mợ Dịu đây! Có {b} đến khám răng. Cháu vào giúp mợ nhé!','Xin chào! Hôm nay cậu làm bảo vệ phòng khám một lúc. {b} đang chờ cháu ở trong kia!','Ô la la! {b} bị đau răng, chạy đến phòng khám rồi! Cháu vào làm trợ lý cho Mợ Dịu nhé!']];
 function nkMoi(){const bn=mot(BN),sau=tron([0,1,2,3,4,5,6,7,8,9,10,11]).slice(0,4);V={m:'nhakhoa',lui:'khu',bn,b:-1,ban:Object.fromEntries(sau.map(x=>[x,3])),hoi:tron(NK_HOI.slice()).slice(0,2),dung:0,tong:0,da:[],noi:''}}
 const nkNoi=(t,ai='mo',cb)=>{V.noi=t;V.ai=ai;const b=$('#nkboi');if(b)b.textContent=t;doc(t,'vi',cb,ai)};
 function nkMieng(){const tr=[0,1,2,3,4,5],du=[6,7,8,9,10,11],w=34,g=4,x0=200-(6*w+5*g)/2;
  const rang=(i,x,y)=>{const b=V.ban[i]||0;return`<g data-a="nkrang" data-v="${i}" style="cursor:pointer"><rect x="${x}" y="${y}" width="${w}" height="44" rx="12" fill="#fff" stroke="#3B2A20" stroke-width="3"/>${b?`<circle cx="${x+w/2}" cy="${y+22}" r="${6+b*2.5}" fill="#8B5A2B" opacity="${0.25+b*0.22}" stroke="none"/>`:(V.b>=2?`<text x="${x+w/2}" y="${y+28}" font-size="16" text-anchor="middle">✨</text>`:'')}</g>`};
  return`<svg viewBox="0 0 400 220" style="width:100%;max-width:520px;display:block;margin:0 auto"><ellipse cx="200" cy="112" rx="190" ry="104" fill="#E8505B" stroke="#3B2A20" stroke-width="5"/><ellipse cx="200" cy="150" rx="110" ry="40" fill="#FF8FA3" stroke="none"/>
   ${tr.map((i,j)=>rang(i,x0+j*(w+g),22)).join('')}${du.map((i,j)=>rang(i,x0+j*(w+g),150)).join('')}</svg>`}
-Object.assign(M,{nhakhoa:()=>{const st=NK_BUOC[V.b]||['cua'],ai=V.b<0||st[0]=='xong'&&V.ai=='cau'?'cau':'mo';let giua='';
+Object.assign(M,{nhakhoa:()=>{const st=NK_BUOC[V.b]||['cua'],ai=V.b<0?'caubv':'mo';let giua='';
  if(V.b<0)giua=`<div class="nut2"><button data-a="nkvao" style="font-size:30px">🚪 Vào phòng khám</button></div>`;
  else if(st[0]=='lam')giua=`<p class="boi" style="text-align:center;margin:0 0 6px">🪥 Chạm vào chiếc răng bẩn để chải sạch!</p>`;
  else if(st[0]=='hoi'){const q=V.cau;giua=`<div class="chon" style="grid-template-columns:repeat(${q.pa.length},1fr)">${q.pa.map(([e,t],i)=>`<button data-a="nktl" data-v="${i}" class="${V.da.includes(i)?(i==q.ok?'dung':'sai'):''}" style="font-size:22px;min-height:140px"><span style="font-size:60px;display:block">${e}</span>${esc(t)}</button>`).join('')}</div>`}
@@ -884,7 +887,7 @@ function nkBuoc(){V.da=[];const st=NK_BUOC[V.b];
  if(st[0]=='lam'){ve();nkNoi(`Cháu cầm bàn chải, chạm vào từng chiếc răng có vết bẩn để chải sạch cho ${V.bn[0]} nhé!`);return}
  if(st[0]=='hoi'){V.cau=V.hoi.shift();ve();nkNoi('Mợ hỏi cháu nhé: '+V.cau.h);return}
  if(st[0]=='xong'){V.tong=V.tong||1;S.nhakhoa=(S.nhakhoa||0)+1;luu();ghi('nhakhoa',{bn:V.bn[0],dung:V.dung,tong:V.tong});hieu('qua');bung(60);V.noi=`Xong rồi! Răng ${V.bn[0]} trắng sáng rồi! Cảm ơn trợ lý nhí của mợ!`;ve();
-  docChuoi([[`Xong rồi! Răng ${V.bn[0]} trắng sáng rồi! Cảm ơn trợ lý nhí của mợ!`,'vi','mo'],[`${V.bn[0][0].toUpperCase()+V.bn[0].slice(1)} cười tươi chưa kìa! Cháu đã khám cho ${S.nhakhoa} bệnh nhân rồi đấy. Giỏi quá!`,'vi','cau']]);return}
+  docChuoi([[`Xong rồi! Răng ${V.bn[0]} trắng sáng rồi! Cảm ơn trợ lý nhí của mợ!`,'vi','mo'],[`${V.bn[0][0].toUpperCase()+V.bn[0].slice(1)} cười tươi chưa kìa! Cháu đã khám cho ${S.nhakhoa} bệnh nhân rồi đấy. Giỏi quá!`,'vi','mo']]);return}
  const khac=tron(Object.keys(DC).filter(k=>k!=st[0])).slice(0,3);V.pa=tron([st[0],...khac]);ve();nkNoi(st[1])}
 Object.assign(LAP,{nhakhoa:()=>{if(V.b<0){const t=mot(NK_TIEP[0]).replace(/(^|[.!?] )\{b\}/,(m,a)=>a+V.bn[0][0].toUpperCase()+V.bn[0].slice(1)).replace('{b}',V.bn[0]);nkNoi(t,'cau')}else if(V.noi)nkNoi(V.noi,V.ai)}});
 Object.assign(A,{
@@ -923,6 +926,6 @@ const moKhoa=()=>{const a=ac();if(a){try{const b=a.createBuffer(1,1,22050),x=a.c
 ap();ve();
 }
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});navigator.storage?.persist?.();
-(()=>{const BAN='0e6ba599';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__meo?__meo.dangO():'nha';if(m=='nha'||m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
+(()=>{const BAN='1a255063';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__meo?__meo.dangO():'nha';if(m=='nha'||m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
 </script>
 </body></html>
