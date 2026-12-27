@@ -78,7 +78,7 @@ function cau(x){const o=x.o;switch(x.loai){
  case 'Dùng vé chơi':return `🎟️ Dùng 1 vé vào khu vui chơi (${esc(o.phut)} phút, còn ${esc(o.veCon)} vé)`;
  case 'Chơi thời trang':return '👗 Chơi thời trang cho '+esc(AI[o.ai||x.hd]||x.hd);
  case 'Chơi nấu ăn':return '🍳 Nấu món '+esc(o.mon||x.hd);
- case 'Chơi Mèo bay':return '🐱 Mèo bay chặng '+esc(o.chang||x.hd)+': '+esc(o.diem)+' điểm'+(o.qua=='1'?' – qua chặng!':'');
+ case 'Chơi Mèo bay':{const na=String(o.chang||'').startsWith('Nấc');return '🐱 Mèo bay '+(na?'':'chặng ')+esc(o.chang||x.hd)+': '+esc(o.diem)+(na?' cột':' điểm')+(o.qua=='1'?(na?' – lên nấc mới!':' – qua chặng!'):'')}
  case 'Chơi nha khoa':return '🦷 Khám răng cho '+esc(o.bn||'')+`: đúng ${esc(o.dung)}/${esc(o.tong)} lượt chọn`;
  case 'Thi thử':return `📝 Thi thử ${esc(o.mon||'')}: <b>${esc(String(o.diem||'').replace('.',','))} điểm</b> (đúng ${esc(o.dung)}/${esc(o.tong)})`;
  case 'Được vé':return `🎟️ Được 1 vé vào khu vui chơi (có ${esc(o.veCon)} vé)`;
