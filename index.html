@@ -110,7 +110,7 @@ th{background:var(--c)}
 <div class="bao" id="bao" role="alert" hidden></div>
 <script>
 {
-const $=s=>document.querySelector(s),app=$('#app'),KEY='meomeo-v1';
+const $=s=>document.querySelector(s),app=$('#app'),GT=window.CHE||null,KEY=GT?'gt-choi-v1':'meomeo-v1';
 const MEO=`<svg viewBox="0 0 240 220" stroke="#3B2A20" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="Mèo con Meomeo đang đọc sách"> <!-- đệm -->
  <ellipse cx="120" cy="196" rx="100" ry="18" fill="var(--c,#FFD6E5)"/>
  <!-- đuôi -->
@@ -233,7 +233,10 @@ const MOI={ten:'Tuệ Minh',mau:'hong',nguoi:'',tenNg:{bo:'Bố Liêm',me:'Mẹ 
 let S=JSON.parse(JSON.stringify(MOI));
 try{const c=JSON.parse(localStorage.getItem(KEY)||'{}');Object.assign(S,c);S.qua=Object.assign({dang:'banh',dem:0,mo:{}},c.qua||{});S.tenNg=Object.assign({},MOI.tenNg,c.tenNg||{});['cv','chu','nk','tat','tt','nau'].forEach(k=>{if(typeof S[k]!='object'||!S[k])S[k]={}});if(!Array.isArray(S.kho))S.kho=[];if(!Array.isArray(S.hang))S.hang=[];if(!S.bay||typeof S.bay!='object')S.bay={mo:1,de:0,vua:0,kho:0};if(c.ten&&!c.nguoi&&c.v!=3){S.nguoi=''}}catch(e){}
 S.v=3;
-const luu=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// Chế độ Gấu Tuyết: vé, giờ chơi và luật lấy chung từ dữ liệu của app Gấu Tuyết
+const docGT=()=>{try{return JSON.parse(localStorage.getItem(GT.khoa)||'{}')}catch(e){return{}}};
+if(GT){const g=docGT(),l=Object.assign({ty:0.7,baiVe:1,phut:10,choiMax:30},g.luat||{});S.ten=g.ten||S.ten||'con';S.cap=g.cap||0;S.ve=g.ve||0;S.denGio=g.denGio||0;S.choiNgay=g.choiNgay;S.baiVe=l.baiVe;S.phut=l.phut;S.choiMax=l.choiMax;S.nguoi=S.nguoi||'bo';S.link='';S.khoaApp=false;S.tongMax=0}
+const luu=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));if(GT){const g=docGT();g.ve=S.ve;g.denGio=S.denGio;g.choiNgay=S.choiNgay;localStorage.setItem(GT.khoa,JSON.stringify(g))}}catch(e){}};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const tron=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const mot=a=>a[Math.random()*a.length|0];
@@ -454,7 +457,7 @@ const khop=(ds,dich,lang)=>{const n=x=>(lang=='vi'?x:x).toLowerCase().replace(/[
 
 /* ===== MÀN HÌNH ===== */
 let coLuu=false;try{coLuu=!!localStorage.getItem(KEY)}catch(e){}
-let V={m:!coLuu?'dau':S.nguoi?'nha':'chonng'};
+let V={m:GT?'khu':!coLuu?'dau':S.nguoi?'nha':'chonng'};
 const amVach=()=>`<span class="am" aria-hidden="true">${[0.4,0.7,1].map((v,i)=>`<i class="${S.giong>=v?'co':''}" style="height:${12+i*9}px"></i>`).join('')}</span>`;
 const dauTrang=(t,lap)=>`<div class="hang" style="margin-bottom:14px"><button class="tron" data-a="${V.lui||'nha'}" aria-label="Quay lại">🏠</button><h2 class="gian" style="margin:0">${t}</h2>${lap?`<button class="tron" data-a="lap" aria-label="Nghe lại">🔊</button>`:''}<span class="sao">⭐ ${S.sao}</span></div>`;
 const M={
@@ -670,13 +673,14 @@ const daMoDo=(k,v)=>{const j=DOMOI[k+':'+v];return j!=null?j<soNgayMo():MO_DO.in
 const doChuaToi=(k,v)=>{const j=DOMOI[k+':'+v];return j!=null&&j>=soNgayMo()};const doMoiNay=(k,v)=>DOMOI[k+':'+v]===ngayThu();
 const ttCua=k=>{S.tt=S.tt||{};return S.tt[k]||(S.tt[k]={})};
 const ttVe=k=>{const t=ttCua(k);const o={full:1};if(t.ao)o.ao=t.ao;if(t.hoa&&t.hoa!='tron')o.hoa=t.hoa;if(t.duoi||t.mauduoi){const mac={be:['vayxoe','#FFC9D6'],chi:['quan','#C8CBD2'],me:['vaydai','#2B2B3A'],bo:['quan','#4A5568'],co:['vay','#8E6CCF'],chu:['quan','#1F1B3A'],cau:['quan','#2B3A55'],mo:['vay','#7FB3E8']}[k];o.duoi={kieu:t.duoi||mac[0],mau:t.mauduoi||mac[1]}}if(t.mu)o.mu=t.mu;if(t.kinh)o.kinh=t.kinh;if(t.giay)o.giay=t.giay;if(t.phu)o.phu=t.phu;return CHIBI(k,o)};
-const tenAi=k=>k=='be'?S.ten:tenNg(k);
+const tenAi=k=>GT?(k=='chi'?S.ten:k=='be'?'Em Tuệ Minh':tenNg(k)):(k=='be'?S.ten:tenNg(k));
+const DS_TT=()=>GT?['chi','be','bo','me','co','chu','cau','mo']:['be','bo','me','chi','co','chu','cau','mo'];
 Object.assign(M,{
  khu:()=>`${dauTrang('Khu vui chơi')}<div class="chao" style="margin-bottom:14px"><div class="hinhsvg">${MEO}</div><div class="boi">${conGio()>0?`Con còn <b id="dongho">⏱ ${dongHo()}</b> để chơi!`:`Con có ${S.ve||0} vé chơi 🎟️`}</div></div>
  ${conGio()>0?`<div class="luoi"><button class="o" data-a="vaochoi" data-v="thoitrang"><span class="hinh">👗</span>Thời trang</button><button class="o" data-a="vaochoi" data-v="nauan"><span class="hinh">🍳</span>Nấu ăn</button><button class="o" data-a="vaochoi" data-v="bay"><span class="hinh">🐱</span>Mèo bay</button><button class="o" data-a="vaochoi" data-v="nhakhoa"><span class="hinh">🦷</span>Nha khoa</button></div>`
- :S.khoaChoi?`<p class="boi" style="text-align:center;font-size:24px">🔒 Bố mẹ đang tạm khóa khu vui chơi.</p>`:conPhep()<=0?`<p class="boi" style="text-align:center;font-size:24px">🌙 Hôm nay con chơi đủ rồi. Mai chơi tiếp nhé!</p>`:`<div class="nut2"><button data-a="dungve" ${S.ve?'':'disabled'} style="font-size:34px;padding:16px 40px;background:var(--d);color:#fff">🎟️ ▶</button></div><p class="ghi" style="text-align:center">1 vé = ${S.phut} phút chơi. Mỗi bài đúng ngay ${S.can}/6 câu là vượt thử thách. Vượt ${S.baiVe||1} bài được 1 vé.${S.choiMax?` Mỗi ngày chơi tối đa ${S.choiMax} phút.`:''}</p>`}`,
- thoitrang:()=>{const k=V.ai||'be',l=V.loai||'ao',t=ttCua(k);return`${dauChoi('Thời trang')}
- <div class="ng" style="grid-template-columns:repeat(4,1fr);margin-bottom:10px">${['be','bo','me','chi','co','chu','cau','mo'].map(a=>`<button data-a="ttai" data-v="${a}" aria-pressed="${a==k}" style="padding:4px"><div class="hinhsvg" style="width:70%">${CHIBI(a)}</div><span style="font-size:17px">${esc(tenAi(a))}</span></button>`).join('')}</div>
+ :S.khoaChoi?`<p class="boi" style="text-align:center;font-size:24px">🔒 Bố mẹ đang tạm khóa khu vui chơi.</p>`:conPhep()<=0?`<p class="boi" style="text-align:center;font-size:24px">🌙 Hôm nay con chơi đủ rồi. Mai chơi tiếp nhé!</p>`:`<div class="nut2"><button data-a="dungve" ${S.ve?'':'disabled'} style="font-size:34px;padding:16px 40px;background:var(--d);color:#fff">🎟️ ▶</button></div><p class="ghi" style="text-align:center">1 vé = ${S.phut} phút chơi. ${GT?`Học bài trong Gấu Tuyết đúng từ ${Math.round(((docGT().luat||{}).ty||0.7)*100)}% số câu là vượt thử thách.`:`Mỗi bài đúng ngay ${S.can}/6 câu là vượt thử thách.`} Vượt ${S.baiVe||1} bài được 1 vé.${S.choiMax?` Mỗi ngày chơi tối đa ${S.choiMax} phút.`:''}</p>`}`,
+ thoitrang:()=>{const k=V.ai||(GT?'chi':'be'),l=V.loai||'ao',t=ttCua(k);return`${dauChoi('Thời trang')}
+ <div class="ng" style="grid-template-columns:repeat(4,1fr);margin-bottom:10px">${DS_TT().map(a=>`<button data-a="ttai" data-v="${a}" aria-pressed="${a==k}" style="padding:4px"><div class="hinhsvg" style="width:70%">${CHIBI(a)}</div><span style="font-size:17px">${esc(tenAi(a))}</span></button>`).join('')}</div>
  <div style="display:grid;grid-template-columns:minmax(150px,1fr) 1.4fr;gap:12px;align-items:start">
   <div class="the" style="padding:6px"><div class="hinhsvg moi" style="max-width:260px;margin:0 auto">${ttVe(k)}</div><button data-a="khoe" style="font-size:24px;margin-top:6px">📸 Khoe</button></div>
   <div><div class="chonnho" style="margin-bottom:10px">${LOAI.map(([v,h,n])=>`<button data-a="ttloai" data-v="${v}" aria-pressed="${v==l}" aria-label="${n}" style="font-size:30px;padding:4px 10px">${h}</button>`).join('')}</div>
@@ -692,10 +696,10 @@ Object.assign(A,{
  khu:()=>{V={m:'khu'};kiemGio();setTimeout(LAP.khu,200)},
  dungve:()=>{if(!S.ve||S.khoaChoi||conPhep()<=0){LAP.khu();return 1}const p=Math.min(S.phut,conPhep());S.ve--;S.denGio=Date.now()+p*60000;S.choiNgay={d:homNay(),p:daChoi()+p};luu();ghi('choi',{phut:p,veCon:S.ve});hieu('qua');bung(30);V={m:'khu'};kiemGio();setTimeout(()=>doc(`Hoan hô! Con được chơi ${p} phút. Con chọn trò chơi nhé!`),200)},
  vaochoi:v=>{if(conGio()<=0){V={m:'khu'};LAP.khu();return}V={m:v,lui:'khu'};if(v=='thoitrang'&&homNayND()&&S.xemMoi!=ngayThu()){V.loai=loaiMoi(homNayND().do[0]);S.xemMoi=ngayThu();luu()}kiemGio();if(v=='nhakhoa'){nkMoi();setTimeout(()=>LAP.nhakhoa(),200)}else if(v=='bay'){V.chang=V.chang||'de';setTimeout(()=>{batDauBayMenu()},50)}else setTimeout(()=>LAP[v]&&LAP[v](),200)},
- ttai:v=>{V.ai=v;doc(v=='be'?`Thay đồ cho ${S.ten} nào!`:`Thay đồ cho ${tenNg(v)} nào!`)},
+ ttai:v=>{V.ai=v;doc(`Thay đồ cho ${tenAi(v)} nào!`)},
  ttloai:v=>{V.loai=v;const n=LOAI.find(x=>x[0]==v)[2];doc(`Chọn ${n.toLowerCase()}`,'vi',null,'meo')},
- ttdo:i=>{const l=V.loai||'ao',[v,,n]=DO[l][+i];if(!daMoDo(l,v)){doc('Món này còn khóa. Con học thêm để mở nhé!');return 1}const t=ttCua(V.ai||'be');t[l]=v;luu();hieu('dung');doc(n,'vi',null,'meo')},
- khoe:()=>{const k=V.ai||'be';bung(30);hieu('qua');const t=mot([`Ôi, ${tenAi(k)} mặc đẹp quá!`,`Xinh quá đi! ${S.ten} là nhà thiết kế giỏi nhất!`,`Bộ đồ tuyệt vời! Cả nhà thích lắm!`]);bong(t);doc(t);ghi('thoitrang',{ai:k});return 1},
+ ttdo:i=>{const l=V.loai||'ao',[v,,n]=DO[l][+i];if(!daMoDo(l,v)){doc('Món này còn khóa. Con học thêm để mở nhé!');return 1}const t=ttCua(V.ai||(GT?'chi':'be'));t[l]=v;luu();hieu('dung');doc(n,'vi',null,'meo')},
+ khoe:()=>{const k=V.ai||(GT?'chi':'be');bung(30);hieu('qua');const t=mot([`Ôi, ${tenAi(k)} mặc đẹp quá!`,`Xinh quá đi! ${S.ten} là nhà thiết kế giỏi nhất!`,`Bộ đồ tuyệt vời! Cả nhà thích lắm!`]);bong(t);doc(t);ghi('thoitrang',{ai:k});return 1},
 });
 
 /* ---------- NẤU ĂN ---------- */
@@ -912,7 +916,8 @@ document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea
 // Giữ màn hình sáng khi đang mở app (máy tính bảng hay tự tắt màn hình)
 let thucKhoa=null;async function giuSang(){try{if(document.hidden||!('wakeLock'in navigator)||thucKhoa)return;thucKhoa=await navigator.wakeLock.request('screen');thucKhoa.addEventListener('release',()=>{thucKhoa=null})}catch(e){thucKhoa=null}}
 giuSang();document.addEventListener('visibilitychange',()=>{if(!document.hidden)giuSang()});['pointerdown','click'].forEach(k=>document.addEventListener(k,giuSang));
-window.khoaBoMeNgoai=()=>khoaBoMe();window.__meo={dangO:()=>V.m,S:()=>S,luu:()=>luu(),ve:()=>ve(),datV:v=>{V=v},layCD:()=>layCD(),ketThuc:(...a)=>ketThuc(...a)};
+window.khoaBoMeNgoai=()=>khoaBoMe();
+if(GT){const veGT=()=>{luu();location.href=GT.ve};A.nha=()=>{veGT();return 1};M.nha=()=>{setTimeout(veGT,10);return''};M.dau=M.nha;M.chonng=M.nha}window.__meo={dangO:()=>V.m,S:()=>S,luu:()=>luu(),ve:()=>ve(),datV:v=>{V=v},layCD:()=>layCD(),ketThuc:(...a)=>ketThuc(...a)};
 function khoaBoMe(){if(document.getElementById('khoa'))return;const x=6+Math.floor(Math.random()*4),y=6+Math.floor(Math.random()*4),dap=x*y;
 let ds=[dap,dap+x,dap-y].sort(()=>Math.random()-.5);
 const d=document.createElement('div');d.id='khoa';d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:999';
@@ -926,6 +931,6 @@ const moKhoa=()=>{const a=ac();if(a){try{const b=a.createBuffer(1,1,22050),x=a.c
 ap();ve();
 }
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});navigator.storage?.persist?.();
-(()=>{const BAN='2a2d8d98';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__meo?__meo.dangO():'nha';if(m=='nha'||m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
+(()=>{const BAN='810d09bc';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__meo?__meo.dangO():'nha';if(m=='nha'||m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
 </script>
 </body></html>
