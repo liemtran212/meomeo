@@ -41,7 +41,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const dk=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const gio=d=>{const x=new Date(d);return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
 const THU=['CN','T2','T3','T4','T5','T6','T7'];
-const AI={be:'bé',bo:'Bố',me:'Mẹ',chi:'Chị Linh Chi',co:'Cô Hương',chu:'Chú Thắng',cau:'Cậu Trưởng',mo:'Mợ Dịu'};const MA0={nhancd:'Máy bé nhận cài đặt',nhakhoa:'Chơi nha khoa'};const MA={cau:'Câu hỏi',luot:'Xong một bài',manh:'Mở mảnh ghép',qua:'Nhận quà',choi:'Dùng vé chơi',thoitrang:'Chơi thời trang',nauan:'Chơi nấu ăn',bay:'Chơi Mèo bay',thu:'Gửi thử',tangve:'Bố mẹ tặng vé',trao:'Bố mẹ đã trao quà',tg:'Thời gian dùng app',on:'Ôn hôm nay',chuoi:'Chuỗi ngày học',cdo:'Câu đố hôm nay',bai:'Xong một bài',thi:'Thi thử',ve:'Được vé',...MA0};
+const AI={be:'bé',bo:'Bố',me:'Mẹ',chi:'Chị Linh Chi',co:'Cô Hương',chu:'Chú Thắng',cau:'Cậu Trưởng',mo:'Mợ Dịu'};const MA0={nhancd:'Máy bé nhận cài đặt',nhakhoa:'Chơi nha khoa'};const MA={cau:'Câu hỏi',luot:'Xong một bài',manh:'Mở mảnh ghép',qua:'Nhận quà',choi:'Dùng vé chơi',thoitrang:'Chơi thời trang',nauan:'Chơi nấu ăn',bay:'Chơi Mèo bay',thu:'Gửi thử',tangve:'Bố mẹ tặng vé',trao:'Bố mẹ đã trao quà',tg:'Thời gian dùng app',on:'Ôn hôm nay',lt:'Học chữ',tchế:'Truyện chế',chuoi:'Chuỗi ngày học',cdo:'Câu đố hôm nay',bai:'Xong một bài',thi:'Thi thử',ve:'Được vé',...MA0};
 const ct=s=>{const o={};String(s||'').split('; ').forEach(p=>{const i=p.indexOf(': ');if(i>0)o[p.slice(0,i)]=p.slice(i+2)});return o};
 const phut=x=>{x=Math.round(x);return x<60?x+' phút':Math.floor(x/60)+' giờ '+(x%60?x%60+' phút':'')};
 let NDK=null;fetch('../noidung.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{NDK=j;ve()}).catch(()=>{});
@@ -147,6 +147,7 @@ function ve(){
   <div class="dong"><span>🔁 Ôn câu từng sai</span><span>${on.length?`${on.length} lần, đúng ${onD}/${onT}${roi?' · '+roi+' câu rời sổ':''}`:'chưa có'}</span></div>
   ${conSo!=null?`<div class="dong"><span>📒 Còn trong sổ ôn</span><span>${esc(String(conSo))} ${gt?'câu':'chữ'}</span></div>`:''}
   ${ch?`<div class="dong"><span>🔥 Chuỗi ngày học</span><span>${esc(String(ch.o.ngay))} ngày</span></div>`:''}
+  ${!gt&&A7.some(x=>x.loai=='Học chữ')?(()=>{const L=A7.filter(x=>x.loai=='Học chữ'),z=L[L.length-1].o;return`<div class="dong"><span>🛤️ Con đường học chữ</span><span>${L.length} bài tuần này · đã học ${esc(String(z.daHoc||''))} bài · biết ${esc(String(z.biet||0))} âm/dấu/vần</span></div><div class="dong"><span>Bài mới nhất</span><span>${esc(String(z.bai||''))} (chặng ${esc(String(z.chang||''))})</span></div>`})():''}
   ${gt&&cdo.length?`<div class="dong"><span>🧠 Câu đố của Cậu Trưởng</span><span>giải đúng ${cdoD}/${cdo.length}</span></div>`:''}
   <p class="ghi" style="margin:8px 0 0">${ngayHoc>=5?'Con học đều, rất tốt. Bố mẹ khen con cụ thể về sự chăm chỉ nhé.':ngayHoc>=3?'Con học khá đều. Bố mẹ nhắc con học vào một giờ cố định mỗi ngày.':'Tuần này con học ít. Bố mẹ ngồi cùng con 10 phút mỗi tối để tạo thói quen.'}</p></div>`}
  // 7 ngày
