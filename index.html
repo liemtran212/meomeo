@@ -173,9 +173,9 @@ const CHIBI=(k,o={})=>{
   co:{ao:'#FF9FB8',duoi:{kieu:'vay',mau:'#8E6CCF'},sau:`<path d="M24 100 Q22 18 100 18 Q178 18 176 100 Q182 150 170 200 Q150 214 136 196 L136 150 L64 150 L64 196 Q50 214 30 200 Q18 150 24 100 Z" fill="#5A3A2A"/>`,
       truoc:`<path d="M34 100 Q30 28 100 26 Q170 28 166 100 Q150 56 104 50 Q120 70 112 94 Q96 58 60 66 Q44 80 34 100 Z" fill="#5A3A2A"/><text x="146" y="58" font-size="26" text-anchor="middle" stroke="none">💗</text>`,
       mat:'be',mieng:'toe',them:`<text x="100" y="200" font-size="18" text-anchor="middle" stroke="none">💗</text>`},
-  chu:{ao:'#3E6B3A',duoi:{kieu:'quan',mau:'#2F4F2C'},sau:'',mu:'haiquan',
+  chu:{ao:'#2E2A4F',duoi:{kieu:'quan',mau:'#1F1B3A'},sau:'',mu:'haiquan',
       truoc:`<path d="M36 100 Q32 56 58 40 Q100 22 142 40 Q168 56 164 100 L156 80 Q130 66 100 66 Q70 66 44 80 Z" fill="${toc}"/>`,
-      mat:'bo',mieng:'cuoi',them:`<rect x="44" y="172" width="22" height="8" rx="3" fill="#E8C547" stroke-width="2"/><rect x="134" y="172" width="22" height="8" rx="3" fill="#E8C547" stroke-width="2"/><circle cx="122" cy="196" r="7" fill="#E8C547" stroke-width="2"/><path d="M100 166 V220" stroke="#2F4F2C" stroke-width="3"/>`},
+      mat:'bo',mieng:'cuoi',them:`<rect x="44" y="172" width="22" height="8" rx="3" fill="#E8C547" stroke-width="2"/><rect x="134" y="172" width="22" height="8" rx="3" fill="#E8C547" stroke-width="2"/><circle cx="122" cy="196" r="7" fill="#E8C547" stroke-width="2"/><path d="M100 166 V220" stroke="#16132B" stroke-width="3"/>`},
   cau:{ao:'#F2F5FA',duoi:{kieu:'quan',mau:'#3A4A66'},sau:'',beo:1,kinh:'tron',
       truoc:`<path d="M34 104 Q30 50 60 34 Q100 16 140 34 Q170 50 166 104 L158 84 L150 92 L142 74 L130 88 L118 70 L106 86 L94 68 L82 86 L70 72 L60 90 L48 80 Z" fill="${toc}"/>`,
       mat:'bo',mieng:'toe',them:`<path d="M84 164 L100 180 L116 164" fill="#fff" stroke-width="3"/><path d="M100 180 L94 214 L100 222 L106 214 Z" fill="#2E6BD6" stroke-width="2.5"/><rect x="120" y="186" width="20" height="14" rx="2" fill="#9FD3F5" stroke-width="2"/>`},
@@ -193,7 +193,7 @@ const CHIBI=(k,o={})=>{
   soc:`<g stroke="#fff" stroke-width="6" opacity=".8"><path d="M50 192 H150M48 210 H152M46 228 H154"/></g>`,
   sao:`<g font-size="20" text-anchor="middle"><text x="78" y="205" stroke="none">⭐</text><text x="122" y="222" stroke="none">⭐</text></g>`,
   tim:`<g font-size="20" text-anchor="middle"><text x="80" y="208" stroke="none">💖</text><text x="120" y="226" stroke="none">💖</text></g>`}[o.hoa]||(String(o.hoa||'').startsWith('e:')?`<g font-size="20" text-anchor="middle"><text x="78" y="205" stroke="none">${o.hoa.slice(2)}</text><text x="122" y="222" stroke="none">${o.hoa.slice(2)}</text><text x="100" y="190" stroke="none" font-size="14">${o.hoa.slice(2)}</text></g>`:'');
- const mu={haiquan:`<path d="M40 58 Q40 14 100 12 Q160 14 160 58 Z" fill="#3E6B3A"/><path d="M30 60 Q100 44 170 60 Q172 72 150 70 Q100 62 50 70 Q28 72 30 60 Z" fill="#1F3A1C"/><rect x="42" y="46" width="116" height="10" fill="#E8C547" stroke-width="2"/><circle cx="100" cy="32" r="10" fill="#E8C547" stroke-width="2"/><text x="100" y="37" font-size="12" text-anchor="middle" stroke="none">⭐</text>`,
+ const mu={haiquan:`<path d="M40 58 Q40 14 100 12 Q160 14 160 58 Z" fill="#2E2A4F"/><path d="M30 60 Q100 44 170 60 Q172 72 150 70 Q100 62 50 70 Q28 72 30 60 Z" fill="#16132B"/><rect x="42" y="46" width="116" height="10" fill="#E8C547" stroke-width="2"/><circle cx="100" cy="32" r="10" fill="#E8C547" stroke-width="2"/><text x="100" y="37" font-size="12" text-anchor="middle" stroke="none">⭐</text>`,
   baove:`<path d="M42 60 Q42 18 100 16 Q158 18 158 60 Z" fill="#2B3A55"/><path d="M36 62 Q100 50 164 62 Q166 72 146 70 Q100 64 54 70 Q34 72 36 62 Z" fill="#1B2640"/><rect x="86" y="30" width="28" height="16" rx="3" fill="#FFD23F" stroke-width="2"/>`,
   no:`<path d="M126 34 L150 20 L148 48 Z M126 34 L104 22 L104 46 Z" fill="#FF6FA3"/><circle cx="126" cy="34" r="7" fill="#FF6FA3"/>`,
   vuong:`<path d="M58 40 L66 6 L84 30 L100 0 L116 30 L134 6 L142 40 Z" fill="#FFD23F"/><circle cx="100" cy="24" r="5" fill="#E8414A"/>`,
@@ -669,7 +669,7 @@ const soMo=()=>17+2*(S.cap||0);
 const daMoDo=(k,v)=>{const j=DOMOI[k+':'+v];return j!=null?j<soNgayMo():MO_DO.indexOf(k+':'+v)<soMo()};
 const doChuaToi=(k,v)=>{const j=DOMOI[k+':'+v];return j!=null&&j>=soNgayMo()};const doMoiNay=(k,v)=>DOMOI[k+':'+v]===ngayThu();
 const ttCua=k=>{S.tt=S.tt||{};return S.tt[k]||(S.tt[k]={})};
-const ttVe=k=>{const t=ttCua(k);const o={full:1};if(t.ao)o.ao=t.ao;if(t.hoa&&t.hoa!='tron')o.hoa=t.hoa;if(t.duoi||t.mauduoi){const mac={be:['vayxoe','#FFC9D6'],chi:['quan','#C8CBD2'],me:['vaydai','#2B2B3A'],bo:['quan','#4A5568'],co:['vay','#8E6CCF'],chu:['quan','#2F4F2C'],cau:['quan','#2B3A55'],mo:['vay','#7FB3E8']}[k];o.duoi={kieu:t.duoi||mac[0],mau:t.mauduoi||mac[1]}}if(t.mu)o.mu=t.mu;if(t.kinh)o.kinh=t.kinh;if(t.giay)o.giay=t.giay;if(t.phu)o.phu=t.phu;return CHIBI(k,o)};
+const ttVe=k=>{const t=ttCua(k);const o={full:1};if(t.ao)o.ao=t.ao;if(t.hoa&&t.hoa!='tron')o.hoa=t.hoa;if(t.duoi||t.mauduoi){const mac={be:['vayxoe','#FFC9D6'],chi:['quan','#C8CBD2'],me:['vaydai','#2B2B3A'],bo:['quan','#4A5568'],co:['vay','#8E6CCF'],chu:['quan','#1F1B3A'],cau:['quan','#2B3A55'],mo:['vay','#7FB3E8']}[k];o.duoi={kieu:t.duoi||mac[0],mau:t.mauduoi||mac[1]}}if(t.mu)o.mu=t.mu;if(t.kinh)o.kinh=t.kinh;if(t.giay)o.giay=t.giay;if(t.phu)o.phu=t.phu;return CHIBI(k,o)};
 const tenAi=k=>k=='be'?S.ten:tenNg(k);
 Object.assign(M,{
  khu:()=>`${dauTrang('Khu vui chơi')}<div class="chao" style="margin-bottom:14px"><div class="hinhsvg">${MEO}</div><div class="boi">${conGio()>0?`Con còn <b id="dongho">⏱ ${dongHo()}</b> để chơi!`:`Con có ${S.ve||0} vé chơi 🎟️`}</div></div>
@@ -926,6 +926,6 @@ const moKhoa=()=>{const a=ac();if(a){try{const b=a.createBuffer(1,1,22050),x=a.c
 ap();ve();
 }
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});navigator.storage?.persist?.();
-(()=>{const BAN='1a255063';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__meo?__meo.dangO():'nha';if(m=='nha'||m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
+(()=>{const BAN='2a2d8d98';let dang=0;async function kt(){if(dang||!navigator.onLine||!location.protocol.startsWith('http'))return;dang=1;try{const t=(await (await fetch('ban.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(t)&&t!=BAN){try{const r=await navigator.serviceWorker?.getRegistration();r&&await r.update()}catch(e){}const m=window.__meo?__meo.dangO():'nha';if(m=='nha'||m=='dau'||document.hidden)location.reload()}}catch(e){}dang=0}document.addEventListener('visibilitychange',()=>{if(!document.hidden)kt()});setInterval(kt,120000);setTimeout(kt,2500)})();
 </script>
 </body></html>
