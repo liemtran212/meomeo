@@ -41,7 +41,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const dk=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const gio=d=>{const x=new Date(d);return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
 const THU=['CN','T2','T3','T4','T5','T6','T7'];
-const AI={be:'bé',bo:'Bố',me:'Mẹ',chi:'Chị Linh Chi',co:'Cô Hương',chu:'Chú Thắng',cau:'Cậu Trưởng',mo:'Mợ Dịu'};const MA0={nhancd:'Máy bé nhận cài đặt',nhakhoa:'Chơi nha khoa'};const MA={cau:'Câu hỏi',luot:'Xong một bài',manh:'Mở mảnh ghép',qua:'Nhận quà',choi:'Dùng vé chơi',thoitrang:'Chơi thời trang',nauan:'Chơi nấu ăn',bay:'Chơi Mèo bay',thu:'Gửi thử',tangve:'Bố mẹ tặng vé',trao:'Bố mẹ đã trao quà',tg:'Thời gian dùng app',on:'Ôn hôm nay',lt:'Học chữ',tche:'Truyện chế',tm:'Học Toán',chuoi:'Chuỗi ngày học',cdo:'Câu đố hôm nay',bai:'Xong một bài',thi:'Thi thử',ve:'Được vé',...MA0};
+const AI={be:'bé',bo:'Bố',me:'Mẹ',chi:'Chị Linh Chi',co:'Cô Hương',chu:'Chú Thắng',cau:'Cậu Trưởng',mo:'Mợ Dịu'};const MA0={nhancd:'Máy bé nhận cài đặt',nhakhoa:'Chơi nha khoa'};const MA={cau:'Câu hỏi',luot:'Xong một bài',manh:'Mở mảnh ghép',qua:'Nhận quà',choi:'Dùng vé chơi',thoitrang:'Chơi thời trang',nauan:'Chơi nấu ăn',bay:'Chơi Mèo bay',thu:'Gửi thử',tangve:'Bố mẹ tặng vé',trao:'Bố mẹ đã trao quà',tg:'Thời gian dùng app',on:'Ôn hôm nay',lt:'Học chữ',tche:'Truyện chế',tm:'Học Toán',cegiao:'Bài chị giao',cechung:'Nhiệm vụ chị em',cegv:'Em làm bài chị giao',chuoi:'Chuỗi ngày học',cdo:'Câu đố hôm nay',bai:'Xong một bài',thi:'Thi thử',ve:'Được vé',...MA0};
 const ct=s=>{const o={};String(s||'').split('; ').forEach(p=>{const i=p.indexOf(': ');if(i>0)o[p.slice(0,i)]=p.slice(i+2)});return o};
 const phut=x=>{x=Math.round(x);return x<60?x+' phút':Math.floor(x/60)+' giờ '+(x%60?x%60+' phút':'')};
 let NDK=null;fetch('../noidung.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{NDK=j;ve()}).catch(()=>{});
@@ -49,10 +49,12 @@ let DSA=[],CON=(()=>{try{return localStorage.getItem(KHO+'-con')||'meo'}catch(e)
 const cdCon=()=>CON=='gt'?((CD||{}).gt||{}):(CD||{});
 let DS=[],chon=dk(new Date()),luc=null,loi='',xem='ngay',CD=null,NHAP=null,baoCD='';
 const URL_=()=>`https://script.google.com/macros/s/${encodeURIComponent(CFG.s)}/exec`;
+let CEDS=[];async function taiCE(){try{const r=await fetch(URL_()+'?ce=1&t='+Date.now(),{cache:'no-store'});const j=await r.json();CEDS=(j&&j.ds)||[]}catch(e){}}
 async function taiCD(){try{const r=await fetch(URL_()+'?cd=1&t='+Date.now(),{cache:'no-store'});CD=await r.json()}catch(e){}}
 
 async function tai(){if(!CFG.s||!CFG.k){ve();return}
  $('#capnhat').textContent='Đang cập nhật…';
+ taiCE().then(()=>{try{ve()}catch(e){}});
  try{const r=await fetch(`https://script.google.com/macros/s/${encodeURIComponent(CFG.s)}/exec?k=${encodeURIComponent(CFG.k)}&ngay=14&t=${Date.now()}`,{cache:'no-store'});const j=await r.json();DS=(j.ds||[]).map(x=>({...x,loai:MA[x.loai]||x.loai,d:new Date(x.t),o:ct(x.ct)})).filter(x=>x.loai!='Gửi thử');DS.sort((a,b)=>a.d-b.d);DSA=DS;locCon();luc=new Date();loi='';try{localStorage.setItem(KHO+'-ds',JSON.stringify(j))}catch(e){}}
  catch(e){loi='Chưa tải được dữ liệu mới (máy đang mất mạng?). Đang hiện dữ liệu lần trước.';if(!DSA.length){try{const j=JSON.parse(localStorage.getItem(KHO+'-ds')||'{}');DSA=(j.ds||[]).map(x=>({...x,loai:MA[x.loai]||x.loai,d:new Date(x.t),o:ct(x.ct)})).filter(x=>x.loai!='Gửi thử');DSA.sort((a,b)=>a.d-b.d);locCon()}catch(_){}}}
  ve()}
@@ -142,6 +144,7 @@ function ve(){
   ngayHoc=tu.filter((n,i)=>T[i].bai||T[i].hoc>0||T[i].dung||A7.some(x=>dk(x.d)==n&&['Ôn hôm nay','Chuỗi ngày học','Thi thử'].includes(x.loai))).length,phut=T.reduce((a,r)=>a+r.hoc,0),bai=T.reduce((a,r)=>a+r.bai,0),dB=T.reduce((a,r)=>a+(gt?r.dungB:r.dung),0),tB=T.reduce((a,r)=>a+(gt?r.tongB:r.dung+r.sai),0),
   on=A7.filter(x=>x.loai=='Ôn hôm nay'),onD=on.reduce((a,x)=>a+(+x.o.dung||0),0),onT=on.reduce((a,x)=>a+(+x.o.tong||0),0),roi=on.reduce((a,x)=>a+(+x.o.roi||0),0),conSo=on.length?on[on.length-1].o.con:null,
   ch=A7.filter(x=>x.loai=='Chuỗi ngày học').pop(),cdo=A7.filter(x=>x.loai=='Câu đố hôm nay'),cdoD=cdo.filter(x=>x.o.dung=='1').length;
+  if(CEDS.length){const L=CEDS.slice(-10).reverse(),mo=p=>(p.ds||[]).map(x=>typeof x=='string'?x:`${x.a}${x.o}${x.b}`).join(', ');h+=`<div class="the"><h2>👭 Thư chị em</h2>${L.map(x=>`<div class="dong"><span>${x.tu=='chi'?'Chị Chi':'Em Tuệ Minh'} · ${new Date(x.t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})}</span><span>${x.k=='loi'?esc((x.e||'')+' '+(x.x||'')):x.k=='giao'?'giao bài '+esc(mo(x))+(x.x?' – “'+esc(x.x)+'”':''):x.k=='xong'?`✅ làm xong bài chị giao: đúng ${+x.dung||0}/${+x.tong||0}`:x.k=='du'?'🎯 học đủ bài hôm nay':''}</span></div>`).join('')}</div>`}
   h+=`<div class="the"><h2>Báo cáo 7 ngày</h2><div class="dong"><span>📅 Số ngày có học</span><span><b>${ngayHoc}/7 ngày</b>${ngayHoc>=5?' 👍':''}</span></div>
   <div class="dong"><span>⏱ Thời gian học</span><span>${Math.round(phut)} phút</span></div><div class="dong"><span>📚 Bài đã làm</span><span>${bai} bài</span></div>
   <div class="dong"><span>✅ Tỉ lệ đúng</span><span>${tB?Math.round(dB/tB*100)+'% ('+dB+'/'+tB+' câu)':'chưa có'}</span></div>
