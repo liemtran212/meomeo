@@ -36,7 +36,7 @@ main{max-width:720px;margin:0 auto;padding:12px 14px 40px}
 .canh{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--vien)}.canh:first-of-type{border-top:0}.canh .e{font-size:22px}.canh .t{flex:1;font-size:15px}.canh button{border:1.5px solid var(--xanh);color:var(--xanh);background:#fff;border-radius:10px;padding:8px 10px;font-size:14px;white-space:nowrap;min-height:40px}
 .ok{margin:0;color:var(--luc);font-weight:600}
 .o3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.o3 div{background:var(--nen);border-radius:12px;padding:8px 10px}.o3 b{display:block;font-size:20px}.o3 span{font-size:12.5px;color:var(--phu)}
-.nh{margin:0}.hero .o4{grid-template-columns:repeat(4,1fr);gap:6px}.hero .so{padding:8px 6px}.hero .so b{font-size:19px}.hero .so span{font-size:12px}
+.nh{margin:0}.tt .dong{justify-content:flex-start;gap:10px}.tt .dong span:last-child{text-align:left;flex:1}.tt{padding:10px 0;border-top:1px solid var(--vien)}#ngaynay h2+.tt{border-top:0;padding-top:2px}.tt1{display:flex;align-items:center;justify-content:space-between;gap:8px}.tt1 b{font-size:16px}.ttmo{margin:6px 0 0;font-size:16px;font-weight:600}.chip{font-size:13px;border-radius:99px;padding:3px 10px;white-space:nowrap}.chip.tat{background:#EEF0F4;color:#667}.chip.choi{background:#FFE7C2;color:#8A4B00}.chip.hoc{background:#DDF3E4;color:#17663A}.chip.bat{background:#E3EEFF;color:#1F4FA0}.hero .o4{grid-template-columns:repeat(4,1fr);gap:6px}.hero .so{padding:8px 6px}.hero .so b{font-size:19px}.hero .so span{font-size:12px}
 .muc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.muc button{border:1px solid var(--vien);background:#fff;border-radius:99px;padding:7px 12px;font-size:14px;color:var(--chu)}
 details{border-top:1px solid var(--vien)}.chitiet h2+details{border-top:0}summary{padding:13px 0;font-size:16px;font-weight:600;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}summary::-webkit-details-marker{display:none}summary::after{content:'▸';margin-left:auto;color:var(--phu);font-size:18px}details[open] summary::after{content:'▾'}.dem{background:var(--nen);border-radius:99px;padding:1px 9px;font-size:13px;color:var(--phu);font-weight:500}.bd{padding:0 0 10px}
 </style></head><body>
@@ -59,12 +59,28 @@ let DSA=[],CON=(()=>{try{return localStorage.getItem(KHO+'-con')||'meo'}catch(e)
 const cdCon=()=>CON=='gt'?((CD||{}).gt||{}):(CD||{});
 let DS=[],chon=dk(new Date()),luc=null,loi='',xem='ngay',CD=null,NHAP=null,baoCD='';
 const URL_=()=>`https://script.google.com/macros/s/${encodeURIComponent(CFG.s)}/exec`;
-let CEDS=[];async function taiCE(){try{const r=await fetch(URL_()+'?ce=1&t='+Date.now(),{cache:'no-store'});const j=await r.json();CEDS=(j&&j.ds)||[]}catch(e){}}
+let CEDS=[];let TT=null;
+async function taiTT(){if(!CFG.s||!CFG.k)return;try{const r=await fetch(URL_()+'?tt=1&k='+encodeURIComponent(CFG.k)+'&t='+Date.now(),{cache:'no-store'});const x=await r.text();let j=null;try{j=JSON.parse(x)}catch(e){}TT=j&&('meo' in j||'gt' in j)?j:{cu:1}}catch(e){if(!TT)TT={loi:1}}}
+function htmlTT(){const H='<h2>🟢 Ngay lúc này</h2>';if(!TT)return H+'<p class="ghi" style="margin:0">Đang kiểm tra…</p>';
+ if(TT.cu)return H+'<p class="ghi" style="margin:0">Để xem trực tiếp con đang làm gì, cần dán bản mã Apps Script mới nhất và triển khai "Phiên bản mới".</p>';
+ if(TT.loi)return H+'<p class="ghi" style="margin:0">Chưa kết nối được. Kiểm tra mạng của điện thoại.</p>';
+ const now=TT.now||Date.now(),ph=ms=>{const m=Math.max(0,Math.round(ms/60000));return m<1?'vừa xong':m<60?m+' phút':Math.floor(m/60)+' giờ '+(m%60?m%60+' phút':'')},gg=t=>{const d=new Date(t);return gio(d)+(dk(d)==dk(new Date())?'':' ngày '+d.getDate()+'/'+(d.getMonth()+1))};
+ return H+['meo','gt'].map(k=>{const x=TT[k],e=k=='gt'?'🐻':'🐱',tn=esc(tenConF(k));
+  if(!x||!x.t)return`<div class="tt"><div class="tt1"><b>${e} ${tn}</b><span class="chip tat">⚪ Chưa có tín hiệu</span></div><p class="ghi" style="margin:4px 0 0">Máy của con cần mở bản app mới (có mạng) một lần.</p></div>`;
+  const mo=x.k!='tat'&&now-x.t<100000,L=(x.lich||[]).filter(y=>y.k!='tat');
+  const chip=!mo?'<span class="chip tat">⚪ Không mở app</span>':x.k=='choi'?'<span class="chip choi">🎮 Đang chơi</span>':x.k=='hoc'?'<span class="chip hoc">📚 Đang học</span>':'<span class="chip bat">🟢 Đang mở app</span>';
+  const cuoi=L[L.length-1];
+  const chinh=mo?`<p class="ttmo">${esc(x.mo)}</p><p class="ghi" style="margin:2px 0 0">Từ ${gio(new Date(x.tu))} (${ph(now-x.tu)})${x.ng>=3?` · ⚠️ ${x.ng} phút con chưa chạm màn hình`:''}</p>`
+   :`<p class="ghi" style="margin:4px 0 0">Lần cuối dùng app lúc ${gg(x.t)} (${ph(now-x.t)} trước)${cuoi?': '+esc(cuoi.mo):''}.</p>`;
+  const vua=L.slice(mo?-6:-5,mo?-1:undefined).reverse();
+  return`<div class="tt"><div class="tt1"><b>${e} ${tn}</b>${chip}</div>${chinh}${vua.length?`<details data-mo="tt${k}" ${MO['tt'+k]?'open':''}><summary style="padding:8px 0;font-size:14px">Vừa rồi con đã làm</summary><div class="bd">${vua.map(y=>`<div class="dong"><span>${gio(new Date(y.t))}</span><span>${esc(y.mo)}</span></div>`).join('')}</div></details>`:''}</div>`}).join('')}
+function veTT(){const e=document.getElementById('ngaynay');if(e)e.innerHTML=htmlTT()}
+async function taiCE(){try{const r=await fetch(URL_()+'?ce=1&t='+Date.now(),{cache:'no-store'});const j=await r.json();CEDS=(j&&j.ds)||[]}catch(e){}}
 async function taiCD(){try{const r=await fetch(URL_()+'?cd=1&t='+Date.now(),{cache:'no-store'});CD=await r.json()}catch(e){}}
 
 async function tai(){if(!CFG.s||!CFG.k){ve();return}
  $('#capnhat').textContent='Đang cập nhật…';
- taiCE().then(()=>{try{ve()}catch(e){}});taiCD().then(()=>{try{ve()}catch(e){}});
+ taiCE().then(()=>{try{ve()}catch(e){}});taiTT().then(veTT);taiCD().then(()=>{try{ve()}catch(e){}});
  try{const r=await fetch(`https://script.google.com/macros/s/${encodeURIComponent(CFG.s)}/exec?k=${encodeURIComponent(CFG.k)}&ngay=14&t=${Date.now()}`,{cache:'no-store'});const j=await r.json();DS=(j.ds||[]).map(x=>({...x,loai:MA[x.loai]||x.loai,d:new Date(x.t),o:ct(x.ct)})).filter(x=>x.loai!='Gửi thử');DS.sort((a,b)=>a.d-b.d);DSA=DS;locCon();luc=new Date();loi='';try{localStorage.setItem(KHO+'-ds',JSON.stringify(j))}catch(e){}}
  catch(e){loi='Chưa tải được dữ liệu mới (máy đang mất mạng?). Đang hiện dữ liệu lần trước.';if(!DSA.length){try{const j=JSON.parse(localStorage.getItem(KHO+'-ds')||'{}');DSA=(j.ds||[]).map(x=>({...x,loai:MA[x.loai]||x.loai,d:new Date(x.t),o:ct(x.ct)})).filter(x=>x.loai!='Gửi thử');DSA.sort((a,b)=>a.d-b.d);locCon()}catch(_){}}}
  ve()}
@@ -159,6 +175,7 @@ function ve(){
  const cu=new Date(Date.now()-13*86400000);
  let h=khung();
  if(loi)h+=`<div class="the ghi">⚠️ ${loi}</div>`;
+ h+=`<div class="the" id="ngaynay">${htmlTT()}</div>`;
  // số liệu 7 ngày
  const tu=[];for(let i=6;i>=0;i--){const x=new Date(d);x.setDate(x.getDate()-i);tu.push(dk(x))}
  const T=tu.map(n=>tomTat(n)),A7=DS.filter(x=>tu.includes(dk(x.d)));
@@ -240,7 +257,7 @@ $('#lammoi').onclick=()=>{chon=dk(new Date());tai()};
 async function moCD(den){if(!CFG.s)return;xem='cd';baoCD='';NHAP=MD(cdCon(),CON=='gt');ve();scrollTo(0,0);await taiCD();NHAP=MD(cdCon(),CON=='gt');ve();if(den){const e=document.getElementById(den);e&&e.scrollIntoView({behavior:'smooth'})}}
 app.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.mo;if(k&&e.target.tagName=='DETAILS')MO[k]=e.target.open},true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tai()});
-setInterval(()=>{if(!document.hidden)tai()},60000);
+setInterval(()=>{if(!document.hidden)tai()},60000);setInterval(()=>{if(!document.hidden&&xem!='cd')taiTT().then(veTT)},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)taiTT().then(veTT)});
 tai();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});
 </script></body></html>
