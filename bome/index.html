@@ -41,7 +41,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const dk=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const gio=d=>{const x=new Date(d);return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
 const THU=['CN','T2','T3','T4','T5','T6','T7'];
-const AI={be:'bé',bo:'Bố',me:'Mẹ',chi:'Chị Linh Chi',co:'Cô Hương',chu:'Chú Thắng',cau:'Cậu Trưởng',mo:'Mợ Dịu'};const MA0={nhancd:'Máy bé nhận cài đặt',nhakhoa:'Chơi nha khoa'};const MA={cau:'Câu hỏi',luot:'Xong một bài',manh:'Mở mảnh ghép',qua:'Nhận quà',choi:'Dùng vé chơi',thoitrang:'Chơi thời trang',nauan:'Chơi nấu ăn',bay:'Chơi Mèo bay',thu:'Gửi thử',tangve:'Bố mẹ tặng vé',trao:'Bố mẹ đã trao quà',tg:'Thời gian dùng app',on:'Ôn hôm nay',lt:'Học chữ',tche:'Truyện chế',tm:'Học Toán',cegiao:'Bài chị giao',cechung:'Nhiệm vụ chị em',cegv:'Em làm bài chị giao',chuoi:'Chuỗi ngày học',cdo:'Câu đố hôm nay',bai:'Xong một bài',thi:'Thi thử',ve:'Được vé',...MA0};
+const AI={be:'bé',bo:'Bố',me:'Mẹ',chi:'Chị Linh Chi',co:'Cô Hương',chu:'Chú Thắng',cau:'Cậu Trưởng',mo:'Mợ Dịu'};const MA0={nhancd:'Máy bé nhận cài đặt',nhakhoa:'Chơi nha khoa'};const MA={cau:'Câu hỏi',luot:'Xong một bài',manh:'Mở mảnh ghép',qua:'Nhận quà',choi:'Dùng vé chơi',thoitrang:'Chơi thời trang',nhacon:'Việc nhà',nauan:'Chơi nấu ăn',bay:'Chơi Mèo bay',thu:'Gửi thử',tangve:'Bố mẹ tặng vé',trao:'Bố mẹ đã trao quà',tg:'Thời gian dùng app',on:'Ôn hôm nay',lt:'Học chữ',tche:'Truyện chế',tm:'Học Toán',cegiao:'Bài chị giao',cechung:'Nhiệm vụ chị em',cegv:'Em làm bài chị giao',chuoi:'Chuỗi ngày học',cdo:'Câu đố hôm nay',bai:'Xong một bài',thi:'Thi thử',ve:'Được vé',...MA0};
 const ct=s=>{const o={};String(s||'').split('; ').forEach(p=>{const i=p.indexOf(': ');if(i>0)o[p.slice(0,i)]=p.slice(i+2)});return o};
 const phut=x=>{x=Math.round(x);return x<60?x+' phút':Math.floor(x/60)+' giờ '+(x%60?x%60+' phút':'')};
 let NDK=null;fetch('../noidung.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{NDK=j;ve()}).catch(()=>{});
@@ -68,7 +68,8 @@ function tomTat(ngay){const a=DS.filter(x=>dk(x.d)==ngay),r={hoc:0,choi:0,dung:0
   case 'Dùng vé chơi':r.veDung++;break;
   case 'Mở mảnh ghép':r.manh++;break;
   case 'Nhận quà':r.qua.push(x.hd);break;
-  case 'Chơi thời trang':case 'Chơi nấu ăn':case 'Chơi Mèo bay':case 'Chơi nha khoa':{let k=x.loai.replace('Chơi ','');k=k[0].toUpperCase()+k.slice(1);const c=r.choiDs[k]||(r.choiDs[k]={n:0,diem:0});c.n++;if(o.diem)c.diem=Math.max(c.diem,+o.diem);break}}});
+  case 'Chơi thời trang':case 'Chơi nấu ăn':case 'Chơi Mèo bay':case 'Chơi nha khoa':{let k=x.loai.replace('Chơi ','');k=k[0].toUpperCase()+k.slice(1);const c=r.choiDs[k]||(r.choiDs[k]={n:0,diem:0,sao:0});c.n++;if(o.diem)c.diem=Math.max(c.diem,+o.diem);if(o.sao)c.sao=Math.max(c.sao||0,+o.sao);break}
+  case 'Việc nhà':{r.viec=r.viec||{};const v=r.viec[o.viec||'Việc nhà']||(r.viec[o.viec||'Việc nhà']={n:0,sao:0});v.n++;v.sao=Math.max(v.sao,+o.sao||0);break}}});
  if(CON=='gt'){r.dung=r.dungB;r.sai=r.tongB-r.dungB}
  return r}
 function cau(x){const o=x.o;switch(x.loai){
@@ -78,8 +79,9 @@ function cau(x){const o=x.o;switch(x.loai){
  case 'Nhận quà':return '🎁 <b>Ghép xong quà: '+esc(x.hd)+'</b>';
  case 'Bố mẹ đã trao quà':return '💝 Bố mẹ đã trao quà '+esc(x.hd);
  case 'Dùng vé chơi':return `🎟️ Dùng 1 vé vào khu vui chơi (${esc(o.phut)} phút, còn ${esc(o.veCon)} vé)`;
- case 'Chơi thời trang':return '👗 Chơi thời trang cho '+esc(AI[o.ai||x.hd]||x.hd);
- case 'Chơi nấu ăn':return '🍳 Nấu món '+esc(o.mon||x.hd);
+ case 'Chơi thời trang':return '👗 Thiết kế đồ cho '+esc(AI[o.ai||x.hd]||x.hd)+(o.dip?' đi '+esc(String(o.dip).replace(/^đi /,'')):'')+(o.sao?' · '+'⭐'.repeat(+o.sao):'');
+ case 'Chơi nấu ăn':return '🍳 Nấu món '+esc(o.mon||x.hd)+(o.sao?' · '+'⭐'.repeat(+o.sao):'');
+ case 'Việc nhà':return '🏠 Làm việc nhà: '+esc(o.viec||'')+(o.sao?' · '+'⭐'.repeat(+o.sao):'');
  case 'Chơi Mèo bay':{const na=String(o.chang||'').startsWith('Nấc');return '🐱 Mèo bay '+(na?'':'chặng ')+esc(o.chang||x.hd)+': '+esc(o.diem)+(na?' cột':' điểm')+(o.qua=='1'?(na?' – lên nấc mới!':' – qua chặng!'):'')}
  case 'Chơi nha khoa':return '🦷 Khám răng cho '+esc(o.bn||'')+`: đúng ${esc(o.dung)}/${esc(o.tong)} lượt chọn`;
  case 'Thi thử':return `📝 Thi thử ${esc(o.mon||'')}: <b>${esc(String(o.diem||'').replace('.',','))} điểm</b> (đúng ${esc(o.dung)}/${esc(o.tong)})`;
@@ -124,7 +126,7 @@ function ve(){
  const hn=dk(new Date()),d=new Date(chon+'T12:00:00'),r=tomTat(chon);
  const ten=chon==hn?'Hôm nay':THU[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1);
  const cu=new Date(Date.now()-13*86400000);
- let h=`<div class="chon" style="margin:0 0 10px">${[['meo','🐱'],['gt','🐻']].map(([k,e])=>`<button data-con="${k}" aria-pressed="${CON==k}" style="flex:1">${e} ${esc(tenCon(k))} <small style="color:var(--phu)">${k=='gt'?'Gấu Tuyết':'Meomeo'}</small></button>`).join('')}</div><div class="ngay"><button id="lui" ${d<=cu?'disabled':''} aria-label="Ngày trước">◀</button><b>${ten}</b><button id="toi" ${chon>=hn?'disabled':''} aria-label="Ngày sau">▶</button></div>`;
+ let h=`<div class="chon" style="margin:0 0 10px">${[['meo','🐱'],['gt','🐻']].map(([k,e])=>`<button data-con="${k}" aria-pressed="${CON==k}" style="flex:1">${e} ${esc(tenCon(k))}${tenCon(k)!=(k=='gt'?'Gấu Tuyết':'Meomeo')?` <small style="color:var(--phu)">${k=='gt'?'Gấu Tuyết':'Meomeo'}</small>`:''}</button>`).join('')}</div><div class="ngay"><button id="lui" ${d<=cu?'disabled':''} aria-label="Ngày trước">◀</button><b>${ten}</b><button id="toi" ${chon>=hn?'disabled':''} aria-label="Ngày sau">▶</button></div>`;
  if(loi)h+=`<div class="the ghi">⚠️ ${loi}</div>`;
  const tongCau=r.dung+r.sai;
  h+=`<div class="the"><h2>Tóm tắt ${ten.toLowerCase()}</h2><div class="o4">
@@ -134,9 +136,9 @@ function ve(){
  <div class="so"><b>${r.bai}</b><span>bài xong${gt?` · ${r.dat} bài đạt`:''} · ${r.ve} vé được</span></div></div>
  ${r.n?'':'<p class="ghi" style="margin:10px 0 0">Ngày này bé chưa dùng app (hoặc máy của bé chưa gửi dữ liệu về).</p>'}</div>`;
  // nội dung mới trong ngày
- if(NDK){const[y,m,dd]=NDK.bat.split('-').map(Number),a=new Date(y,m-1,dd),i=Math.round((new Date(chon+'T00:00:00')-a)/864e5),n=NDK.ngay[i],th=NDK.canh[((i%NDK.canh.length)+NDK.canh.length)%NDK.canh.length],con=NDK.ngay.length-1-Math.round((new Date(hn+'T00:00:00')-a)/864e5);
+ if(NDK&&!1){const[y,m,dd]=NDK.bat.split('-').map(Number),a=new Date(y,m-1,dd),i=Math.round((new Date(chon+'T00:00:00')-a)/864e5),n=NDK.ngay[i],th=NDK.canh[((i%NDK.canh.length)+NDK.canh.length)%NDK.canh.length],con=NDK.ngay.length-1-Math.round((new Date(hn+'T00:00:00')-a)/864e5);
   const tenDo=n?(n.do[0]=='mau'?`Màu mới cho áo, váy, giày: ${n.do[2]}`:(n.do[0]=='mu'?'Mũ/kẹp tóc: ':n.do[0]=='phu'?'Đồ cầm tay: ':'Hoa văn áo: ')+n.do[1].slice(2)+' '+n.do[2]):'';
-  h+=`<div class="the"><h2>Nội dung mới ${ten.toLowerCase()}</h2>${n?`<div class="dong"><span>👗 Thời trang</span><span>${esc(tenDo)}</span></div><div class="dong"><span>🍳 Nấu ăn</span><span>${esc(n.mon.e+' '+n.mon.ten)}</span></div>`:'<p class="ghi" style="margin:0 0 6px">Không có đồ hay món mới ngày này.</p>'}<div class="dong"><span>🐱 Mèo bay</span><span>${esc(th.vat+' '+th.ten)}</span></div>
+  h+=`<div class="the"><h2>Cảnh Mèo bay ${ten.toLowerCase()}</h2><div class="dong"><span>🐱 Mèo bay</span><span>${esc(th.vat+' '+th.ten)}</span></div>
   ${chon==hn?`<p class="ghi" style="margin:8px 0 0">${con>7?`Kho nội dung còn ${con} ngày.`:con>0?`⚠️ Kho nội dung chỉ còn ${con} ngày, nhắn Claude để soạn thêm.`:'⚠️ Kho nội dung đã hết, nhắn Claude để soạn thêm.'}</p>`:''}</div>`}
  {const cuoi=DS.length?DS[DS.length-1].d:null;h+=`<p class="ghi" style="margin:0 0 8px">📡 ${cuoi?`Dữ liệu mới nhất từ máy ${gt?'Linh Chi':'bé'}: <b>${cuoi.getDate()}/${cuoi.getMonth()+1} lúc ${gio(cuoi)}</b>`:`<b>Chưa nhận được dữ liệu nào từ máy ${gt?'Linh Chi':'bé'}.</b> Vào ⚙️ → Kết nối app của con để kết nối.`}</p>`}
  // Báo cáo tuần
@@ -173,7 +175,7 @@ function ve(){
 }
  // chơi
  const cd=Object.entries(r.choiDs);
- h+=`<div class="the"><h2>Bé đã chơi</h2><div class="dong"><span>Vé đã dùng</span><span>${r.veDung} vé</span></div>${cd.map(([k,v])=>`<div class="dong"><span>${esc(k)}</span><span>${v.n} lần${v.diem?` · cao nhất ${v.diem} điểm`:''}</span></div>`).join('')}</div>`;
+ h+=`<div class="the"><h2>Bé đã chơi</h2><div class="dong"><span>Vé đã dùng</span><span>${r.veDung} vé</span></div>${cd.map(([k,v])=>`<div class="dong"><span>${esc(k)}</span><span>${v.n} lần${v.sao?` · ${'⭐'.repeat(v.sao)}`:v.diem?` · cao nhất ${v.diem} điểm`:''}</span></div>`).join('')}${r.viec?`<h3 style="margin:12px 0 4px;font-size:16px">🏠 Việc nhà con đã làm</h3>${Object.entries(r.viec).map(([k,v])=>`<div class="dong"><span>${esc(k)}</span><span>${v.n} lần · ${'⭐'.repeat(v.sao)||'chưa có sao'}</span></div>`).join('')}`:''}</div>`;
  // quà
  if(gt){const vv=DS.filter(x=>x.loai=='Truyện chế'&&x.o.viet).slice(-6).reverse();h+=`<div class="the"><h2>✍️ Đoạn kết con tự viết</h2>${vv.length?vv.map(x=>`<div style="margin:8px 0"><b>${esc(x.o.truyen||x.hd||'')}</b> <span class="ghi">${x.d.getDate()}/${x.d.getMonth()+1}</span><p style="margin:4px 0 0">${esc(x.o.viet)}</p></div>`).join(''):'<p class="ghi" style="margin:0">Chưa có đoạn kết nào. Khi con tự viết đoạn kết truyện chế, bài viết sẽ hiện ở đây.</p>'}</div>`}
  { const nhan=DS.filter(x=>x.loai=='Nhận quà'),trao=DS.filter(x=>x.loai=='Bố mẹ đã trao quà').map(x=>x.hd),cho=[];
