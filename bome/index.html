@@ -36,7 +36,7 @@ main{max-width:720px;margin:0 auto;padding:12px 14px 40px}
 .canh{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--vien)}.canh:first-of-type{border-top:0}.canh .e{font-size:22px}.canh .t{flex:1;font-size:15px}.canh button{border:1.5px solid var(--xanh);color:var(--xanh);background:#fff;border-radius:10px;padding:8px 10px;font-size:14px;white-space:nowrap;min-height:40px}
 .ok{margin:0;color:var(--luc);font-weight:600}
 .o3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.o3 div{background:var(--nen);border-radius:12px;padding:8px 10px}.o3 b{display:block;font-size:20px}.o3 span{font-size:12.5px;color:var(--phu)}
-.nh{margin:0}.tt .dong{justify-content:flex-start;gap:10px}.tt .dong span:last-child{text-align:left;flex:1}.tt{padding:10px 0;border-top:1px solid var(--vien)}#ngaynay h2+.tt{border-top:0;padding-top:2px}.tt1{display:flex;align-items:center;justify-content:space-between;gap:8px}.tt1 b{font-size:16px}.ttmo{margin:6px 0 0;font-size:16px;font-weight:600}.chip{font-size:13px;border-radius:99px;padding:3px 10px;white-space:nowrap}.chip.tat{background:#EEF0F4;color:#667}.chip.choi{background:#FFE7C2;color:#8A4B00}.chip.hoc{background:#DDF3E4;color:#17663A}.chip.bat{background:#E3EEFF;color:#1F4FA0}.hero .o4{grid-template-columns:repeat(4,1fr);gap:6px}.hero .so{padding:8px 6px}.hero .so b{font-size:19px}.hero .so span{font-size:12px}
+.nh{margin:0}.kt{padding:9px 0;border-top:1px solid var(--vien)}.the h2+.kt{border-top:0}.kt1{display:flex;justify-content:space-between;align-items:center;gap:10px}.kt .diem{font-size:26px;min-width:54px;text-align:right}.tt .dong{justify-content:flex-start;gap:10px}.tt .dong span:last-child{text-align:left;flex:1}.tt{padding:10px 0;border-top:1px solid var(--vien)}#ngaynay h2+.tt{border-top:0;padding-top:2px}.tt1{display:flex;align-items:center;justify-content:space-between;gap:8px}.tt1 b{font-size:16px}.ttmo{margin:6px 0 0;font-size:16px;font-weight:600}.chip{font-size:13px;border-radius:99px;padding:3px 10px;white-space:nowrap}.chip.tat{background:#EEF0F4;color:#667}.chip.choi{background:#FFE7C2;color:#8A4B00}.chip.hoc{background:#DDF3E4;color:#17663A}.chip.bat{background:#E3EEFF;color:#1F4FA0}.hero .o4{grid-template-columns:repeat(4,1fr);gap:6px}.hero .so{padding:8px 6px}.hero .so b{font-size:19px}.hero .so span{font-size:12px}
 .muc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.muc button{border:1px solid var(--vien);background:#fff;border-radius:99px;padding:7px 12px;font-size:14px;color:var(--chu)}
 details{border-top:1px solid var(--vien)}.chitiet h2+details{border-top:0}summary{padding:13px 0;font-size:16px;font-weight:600;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}summary::-webkit-details-marker{display:none}summary::after{content:'▸';margin-left:auto;color:var(--phu);font-size:18px}details[open] summary::after{content:'▾'}.dem{background:var(--nen);border-radius:99px;padding:1px 9px;font-size:13px;color:var(--phu);font-weight:500}.bd{padding:0 0 10px}
 </style></head><body>
@@ -89,7 +89,7 @@ function tomTat(ngay){const a=DS.filter(x=>dk(x.d)==ngay),r={hoc:0,choi:0,dung:0
   case 'Thời gian dùng app':r.hoc+=+o.hoc||0;r.choi+=+o.choi||0;break;
   case 'Câu hỏi':if(x.kq=='đúng'){r.dung++;if(o.lanDau=='1')r.dauDung++}else r.sai++;break;
   case 'Được vé':r.ve++;break;
-  case 'Thi thử':r.dungB+=+o.dung||0;r.tongB+=+o.tong||0;r.thi.push({mon:o.mon,diem:o.diem,t:x.d});break;
+  case 'Thi thử':r.dungB+=+o.dung||0;r.tongB+=+o.tong||0;r.bai++;r.hocThi=(r.hocThi||0)+(+o.giay||0)/60;r.thi.push({mon:o.mon,diem:o.diem,t:x.d,tro:o.tro,od:o.od,dung:o.dung,tong:o.tong,giay:o.giay,cauSai:o.cauSai});break;
   case 'Xong một bài':{r.bai++;if(o.ve=='1')r.ve++;r.dungB+=+o.dung||0;r.tongB+=+o.tong||0;if(o.dat=='1')r.dat++;const kk=(o.mon?o.mon+' – ':'')+x.hd,t=r.tro[kk]||(r.tro[kk]={n:0,d:0,t:0});t.n++;t.d+=+o.dung||0;t.t+=+o.tong||0;break}
   case 'Dùng vé chơi':r.veDung++;break;
   case 'Mở mảnh ghép':r.manh++;break;
@@ -97,6 +97,7 @@ function tomTat(ngay){const a=DS.filter(x=>dk(x.d)==ngay),r={hoc:0,choi:0,dung:0
   case 'Chơi thời trang':case 'Chơi nấu ăn':case 'Chơi Mèo bay':case 'Chơi nha khoa':{let k=x.loai.replace('Chơi ','');k=k[0].toUpperCase()+k.slice(1);const c=r.choiDs[k]||(r.choiDs[k]={n:0,diem:0,sao:0});c.n++;if(o.diem)c.diem=Math.max(c.diem,+o.diem);if(o.sao)c.sao=Math.max(c.sao||0,+o.sao);break}
   case 'Việc nhà':{r.viec=r.viec||{};const v=r.viec[o.viec||'Việc nhà']||(r.viec[o.viec||'Việc nhà']={n:0,sao:0});v.n++;v.sao=Math.max(v.sao,+o.sao||0);break}}});
  if(CON=='gt'){r.dung=r.dungB;r.sai=r.tongB-r.dungB}
+ if(r.hocThi&&r.hocThi>r.hoc)r.hoc=Math.round(r.hocThi);
  return r}
 function cau(x){const o=x.o;switch(x.loai){
  case 'Câu hỏi':return (x.kq=='đúng'?'✅ ':'❌ ')+esc(x.hd)+(x.chu?` – chữ <b>${esc(x.chu)}</b>`:'')+(x.kq=='đúng'?(o.lanDau=='1'?'':' (làm lại mới đúng)'):' chưa đúng');
@@ -110,7 +111,7 @@ function cau(x){const o=x.o;switch(x.loai){
  case 'Việc nhà':return '🏠 Làm việc nhà: '+esc(o.viec||'')+(o.sao?' · '+'⭐'.repeat(+o.sao):'');
  case 'Chơi Mèo bay':{const na=String(o.chang||'').startsWith('Nấc');return '🐱 Mèo bay '+(na?'':'chặng ')+esc(o.chang||x.hd)+': '+esc(o.diem)+(na?' cột':' điểm')+(o.qua=='1'?(na?' – lên nấc mới!':' – qua chặng!'):'')}
  case 'Chơi nha khoa':return '🦷 Khám răng cho '+esc(o.bn||'')+`: đúng ${esc(o.dung)}/${esc(o.tong)} lượt chọn`;
- case 'Thi thử':return `📝 Thi thử ${esc(o.mon||'')}: <b>${esc(String(o.diem||'').replace('.',','))} điểm</b> (đúng ${esc(o.dung)}/${esc(o.tong)})`;
+ case 'Thi thử':return `📝 ${esc(o.tro||('Thi thử '+(o.mon||'')))}: <b>${esc(String(o.diem||'').replace('.',','))} điểm</b> (đúng ${esc(o.dung)}/${esc(o.tong)})`;
  case 'Được vé':return `🎟️ Được 1 vé vào khu vui chơi (có ${esc(o.veCon)} vé)`;
  case 'Bố mẹ tặng vé':return '🎟️ Bố mẹ tặng vé (bé có '+esc(o.veCon)+' vé)';
  case 'Thời gian dùng app':return `⏱️ Học ${esc(o.hoc)} phút, chơi ${esc(o.choi)} phút`;
@@ -183,14 +184,19 @@ function ve(){
   p7=T.reduce((a,r)=>a+r.hoc,0),dB=T.reduce((a,r)=>a+(gt?r.dungB:r.dung),0),tB=T.reduce((a,r)=>a+(gt?r.tongB:r.dung+r.sai),0);
  const on=A7.filter(x=>x.loai=='Ôn hôm nay'),ch=A7.filter(x=>x.loai=='Chuỗi ngày học').pop(),cdo=A7.filter(x=>x.loai=='Câu đố hôm nay');
  // HÔM NAY
- const tong=r.dung+r.sai,pct=tong?Math.round(r.dung/tong*100):null;
+ const tong=gt?r.tongB:r.dung+r.sai,dungN=gt?r.dungB:r.dung,pct=tong?Math.round(dungN/tong*100):null;
  const nx=!r.n?(chon==hn?`${be} chưa học hôm nay.`:`Ngày này ${be} không dùng app.`):`${be} học <b>${phut(r.hoc)}</b>, xong <b>${r.bai} bài</b>${pct!=null?`, đúng <b>${pct}%</b>`:''}. `+(pct==null?'':pct>=85?'Rất tốt! 🌟':pct>=65?'Khá tốt 👍':'Con còn sai nhiều, nên ôn lại cùng con.');
  h+=`<div class="the hero"><div class="ngay"><button id="lui" ${d<=cu?'disabled':''} aria-label="Ngày trước">◀</button><b>${ten}</b><button id="toi" ${chon>=hn?'disabled':''} aria-label="Ngày sau">▶</button></div>
  <p class="nx">${nx}</p><div class="o4">
  <div class="so"><b>${phut(r.hoc)}</b><span>học</span></div><div class="so"><b>${phut(r.choi)}</b><span>chơi</span></div>
- <div class="so"><b>${r.dung}<small style="font-size:15px;color:var(--phu)">/${tong}</small></b><span>câu đúng</span></div>
+ <div class="so"><b>${dungN}<small style="font-size:15px;color:var(--phu)">/${tong}</small></b><span>câu đúng</span></div>
  <div class="so"><b>${r.bai}</b><span>bài xong${gt?` · ${r.dat} đạt`:''}</span></div></div>
  ${chon==hn?`<div class="nhanh">${C0.khoaApp?'<button id="mokhoa">▶ Cho con dùng lại</button>':'<button id="dungapp">⏸ Dừng app</button>'}<button data-tang="1">🎟️ Tặng 1 vé</button></div>${baoCD?`<p class="ghi" style="margin:8px 0 0">${baoCD}</p>`:''}`:''}</div>`;
+
+ // BÀI KIỂM TRA (Gấu Tuyết)
+ if(gt){const TH=A7.filter(x=>x.loai=='Thi thử').slice(-8).reverse();if(TH.length){const mau=d=>d>=8?'#17663A':d>=5?'#8A5A00':'#B42318';
+  h+=`<div class="the"><h2>📝 Bài kiểm tra, thi thử 7 ngày qua</h2>${TH.map(x=>{const o=x.o,dd=+String(o.diem).replace(',','.'),tg=+o.giay?Math.max(1,Math.round(o.giay/60))+' phút':'';
+   return`<div class="kt"><div class="kt1"><span><b>${esc(o.tro||('Thi thử '+(o.mon||'')))}</b><br><small class="ghi">${dk(x.d)==hn?'Hôm nay':x.d.getDate()+'/'+(x.d.getMonth()+1)} lúc ${gio(x.d)}${tg?' · làm '+tg:''} · đúng ${esc(o.dung)}/${esc(o.tong)}</small></span><b class="diem" style="color:${mau(dd)}">${esc(String(o.diem).replace('.',','))}</b></div>${o.cauSai?`<p class="ghi" style="margin:4px 0 0">Sai hoặc chưa làm: ${esc(o.cauSai)}</p>`:(o.cauSai===''?'<p class="ghi" style="margin:4px 0 0">✅ Đúng hết</p>':'')}</div>`}).join('')}</div>`}}
  // CẦN ĐỂ Ý
  const canh=[],cuoiD=DS.length?DS[DS.length-1].d:null;
  if(!cuoiD)canh.push(['📡',`Chưa nhận được dữ liệu nào từ máy của ${be}.`,'<button data-tab="cd" data-den="ketnoi">Kết nối</button>']);
@@ -222,7 +228,7 @@ function ve(){
  const det=(k,tieu,n,body)=>`<details id="d-${k}" data-mo="${k}" ${MO[k]?'open':''}><summary>${tieu}${n!=null?` <span class="dem">${n}</span>`:''}</summary><div class="bd">${body}</div></details>`;
  const tro=Object.entries(r.tro),cd=Object.entries(r.choiDs);
  const nk=DS.filter(x=>dk(x.d)==chon&&x.loai!='Thời gian dùng app'&&x.loai!='Máy bé nhận cài đặt').reverse().slice(0,80);
- const bHoc=(tro.length?tro.map(([k,v])=>`<div class="dong"><span>${esc(k)}</span><span>${v.n} bài · đúng ${v.d}/${v.t}</span></div>`).join(''):'<p class="ghi" style="margin:0">Chưa làm xong bài nào.</p>')+(gt&&r.thi.length?r.thi.map(t=>`<div class="dong"><span>📝 Thi thử ${esc(t.mon||'')}</span><span><b>${esc(String(t.diem).replace('.',','))} điểm</b> · ${gio(t.t)}</span></div>`).join(''):'');
+ const bHoc=(tro.length?tro.map(([k,v])=>`<div class="dong"><span>${esc(k)}</span><span>${v.n} bài · đúng ${v.d}/${v.t}</span></div>`).join(''):'<p class="ghi" style="margin:0">Chưa làm xong bài nào.</p>')+(gt&&r.thi.length?r.thi.map(t=>`<div class="dong"><span>📝 ${esc(t.tro||('Thi thử '+(t.mon||'')))}</span><span><b>${esc(String(t.diem).replace('.',','))} điểm</b> · ${gio(t.t)}</span></div>`).join(''):'');
  const bChoi=`<div class="dong"><span>🎟️ Vé đã dùng</span><span>${r.veDung} vé</span></div>`+cd.map(([k,v])=>`<div class="dong"><span>${esc(k)}</span><span>${v.n} lần${v.sao?` · ${'⭐'.repeat(v.sao)}`:v.diem?` · cao nhất ${v.diem} điểm`:''}</span></div>`).join('')+(r.viec?Object.entries(r.viec).map(([k,v])=>`<div class="dong"><span>🏠 ${esc(k)}</span><span>${v.n} lần · ${'⭐'.repeat(v.sao)||'chưa có sao'}</span></div>`).join(''):'')+`<div class="dong"><span>🧩 Mảnh ghép mở</span><span>${r.manh}</span></div>`;
  const mo=p=>(p.ds||[]).map(x=>typeof x=='string'?x:`${x.a}${x.o}${x.b}`).join(', ');
  h+=`<div class="the chitiet"><h2>Chi tiết ${tl}</h2>`+det('hoc','📚 Con đã học',r.bai,bHoc)+det('choi','🎪 Con đã chơi',r.veDung+Object.values(r.viec||{}).reduce((a,v)=>a+v.n,0)||null,bChoi)
