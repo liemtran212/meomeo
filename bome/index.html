@@ -45,7 +45,7 @@ details{border-top:1px solid var(--vien)}.chitiet h2+details{border-top:0}summar
 <script>
 const KHO='meomeo-bome';
 let CFG={};try{CFG=JSON.parse(localStorage.getItem(KHO)||'{}')}catch(e){}
-if(location.hash.length>2){const h=new URLSearchParams(location.hash.slice(1));if(h.get('s')&&h.get('k')){CFG={s:h.get('s'),k:h.get('k')};try{localStorage.setItem(KHO,JSON.stringify(CFG))}catch(e){}}history.replaceState(null,'',location.pathname)}
+if(location.hash.length>2){const h=new URLSearchParams(location.hash.slice(1));if(h.get('n')&&h.get('k')){CFG={n:h.get('n'),k:h.get('k')};try{localStorage.setItem(KHO,JSON.stringify(CFG))}catch(e){}}else if(h.get('s')&&h.get('k')){CFG={s:h.get('s'),k:h.get('k')};try{localStorage.setItem(KHO,JSON.stringify(CFG))}catch(e){}}history.replaceState(null,'',location.pathname)}
 const $=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dk=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
@@ -58,17 +58,24 @@ let NDK=null;fetch('../noidung.json?t='+Date.now(),{cache:'no-store'}).then(r=>r
 let DSA=[],CON=(()=>{try{return localStorage.getItem(KHO+'-con')||'meo'}catch(e){return'meo'}})();const laGT=x=>x.o&&x.o.app=='gt';const locCon=()=>{DS=DSA.filter(x=>CON=='gt'?laGT(x):!laGT(x))};
 const cdCon=()=>CON=='gt'?((CD||{}).gt||{}):(CD||{});
 let DS=[],chon=dk(new Date()),luc=null,loi='',xem='ngay',CD=null,NHAP=null,baoCD='';
-const URL_=()=>`https://script.google.com/macros/s/${encodeURIComponent(CFG.s)}/exec`;
-let CEDS=[];let TT=null,MAG=null;
-async function taoMa(){try{const d=(await (await fetch('../ghep.json?t='+Date.now(),{cache:'no-store'})).json()).url;if(!d){MAG={loi:'Cách kết nối bằng mã chưa được bật. Dùng cách gửi link ở dưới.'};ve();return}
- const r=await (await fetch(d+'?tao=1&url='+encodeURIComponent(URL_())+'&t='+Date.now(),{cache:'no-store'})).json();if(!r.ma){MAG={loi:'Không tạo được mã: '+(r.loi||'lỗi')};ve();return}
+let API='';async function layAPI(){if(CFG.api)return CFG.api;if(API)return API;try{API=(await (await fetch('../ghep.json?t='+Date.now(),{cache:'no-store'})).json()).api||''}catch(e){}if(API&&CFG.n){CFG.api=API;try{localStorage.setItem(KHO,JSON.stringify(CFG))}catch(e){}}return API}
+const coKhoa=()=>!!((CFG.n||CFG.s)&&CFG.k);
+const URL_=()=>CFG.n?`${CFG.api||API}/n/${CFG.n}/${CFG.k}`:`https://script.google.com/macros/s/${encodeURIComponent(CFG.s)}/exec`;
+const linkBM=()=>location.origin+location.pathname+'#n='+CFG.n+'&k='+CFG.k;
+let CEDS=[];let TT=null,MAG=null,baoNha='',baoBM='';
+async function taoNha(){baoNha='⏳ Đang tạo…';ve();const a=await layAPI();if(!a){baoNha='Máy chủ chưa được bật. Bố mẹ chờ cập nhật nhé.';ve();return}
+ try{const r=await (await fetch(a+'/nha',{method:'POST',headers:{'Content-Type':'text/plain'},body:'{}'})).json();if(!r.nha){baoNha='Không tạo được: '+(r.loi||'lỗi');ve();return}
+  CFG={n:r.nha,k:r.khoa,api:a};try{localStorage.setItem(KHO,JSON.stringify(CFG))}catch(e){}baoNha='';MOI=1;tai();moCD('ketnoi')}catch(e){baoNha='Chưa có mạng. Thử lại sau.';ve()}}
+let MOI=0;
+async function taoMa(){try{if(!CFG.n){MAG={loi:'Nhà mình đang dùng Google Sheet cũ. Muốn dùng mã 6 số, vào Cài đặt → Kết nối → "Chuyển sang máy chủ mới".'};ve();return}const d=URL_();
+ const r=await (await fetch(d+'?taoma=1&t='+Date.now(),{cache:'no-store'})).json();if(!r.ma){MAG={loi:'Không tạo được mã: '+(r.loi||'lỗi')};ve();return}
  MAG={ma:r.ma,het:Date.now()+(r.giay||600)*1000,d};ve();clearInterval(MAG.tk);MAG.tk=setInterval(async()=>{if(!MAG||!MAG.ma)return;const e=document.getElementById('magd');
   if(Date.now()>MAG.het){clearInterval(MAG.tk);MAG={loi:'Mã đã hết hạn. Bấm tạo mã mới.'};ve();return}
   if(e){const g=Math.ceil((MAG.het-Date.now())/1000);e.textContent='Còn '+Math.floor(g/60)+':'+String(g%60).padStart(2,'0')}
-  if(!MAG.dem||Date.now()-MAG.dem>4000){MAG.dem=Date.now();try{const x=await (await fetch(MAG.d+'?xem='+MAG.ma+'&t='+Date.now(),{cache:'no-store'})).json();if(x.xong){clearInterval(MAG.tk);MAG={xong:1};ve();setTimeout(()=>tai(),4000)}}catch(e){}}},1000)}catch(e){MAG={loi:'Chưa có mạng. Thử lại sau.'};ve()}}
+  if(!MAG.dem||Date.now()-MAG.dem>4000){MAG.dem=Date.now();try{const x=await (await fetch(MAG.d+'?xemma='+MAG.ma+'&t='+Date.now(),{cache:'no-store'})).json();if(x.xong){clearInterval(MAG.tk);MAG={xong:1};ve();setTimeout(()=>tai(),4000)}}catch(e){}}},1000)}catch(e){MAG={loi:'Chưa có mạng. Thử lại sau.'};ve()}}
 function htmlMa(){const be=esc(tenConF(CON));if(MAG&&MAG.ma)return`<div class="mag"><div class="ghi">Trên máy của ${be}, gõ mã này:</div><div class="maso">${MAG.ma.slice(0,3)} ${MAG.ma.slice(3)}</div><div class="ghi" id="magd">Còn 10:00</div><p class="ghi" style="margin:6px 0 0">Mỗi mã dùng 1 lần. Hai con dùng chung một cách kết nối, nên tạo mã riêng cho từng máy.</p></div>`;
  return`${MAG&&MAG.xong?`<div class="luat">✅ <b>Máy của con đã nhận mã và kết nối xong.</b> Vài phút nữa kết quả sẽ hiện ở trang Theo dõi.</div>`:''}${MAG&&MAG.loi?`<p class="ghi">⚠️ ${esc(MAG.loi)}</p>`:''}<button class="nut" id="taoma">🔢 Tạo mã ghép máy</button><p class="ghi" style="margin:8px 0 0">Trên máy của ${be}: ${CON=='gt'?'vào <b>⚙️ Cài đặt → 🔗 Kết nối app Bố mẹ</b>':'vào <b>Bố mẹ</b> (trả lời câu đố)'} → gõ 6 số vào ô <b>🔢 Kết nối bằng mã 6 số</b> → <b>Kết nối</b>.</p>`}
-async function taiTT(){if(!CFG.s||!CFG.k)return;try{const r=await fetch(URL_()+'?tt=1&k='+encodeURIComponent(CFG.k)+'&t='+Date.now(),{cache:'no-store'});const x=await r.text();let j=null;try{j=JSON.parse(x)}catch(e){}TT=j&&('meo' in j||'gt' in j)?j:{cu:1}}catch(e){if(!TT)TT={loi:1}}}
+async function taiTT(){if(!coKhoa())return;try{const r=await fetch(URL_()+'?tt=1&k='+encodeURIComponent(CFG.k)+'&t='+Date.now(),{cache:'no-store'});const x=await r.text();let j=null;try{j=JSON.parse(x)}catch(e){}TT=j&&('meo' in j||'gt' in j)?j:{cu:1}}catch(e){if(!TT)TT={loi:1}}}
 function htmlTT(){const H='<h2>🟢 Ngay lúc này</h2>';if(!TT)return H+'<p class="ghi" style="margin:0">Đang kiểm tra…</p>';
  if(TT.cu)return H+'<p class="ghi" style="margin:0">Để xem trực tiếp con đang làm gì, cần dán bản mã Apps Script mới nhất và triển khai "Phiên bản mới".</p>';
  if(TT.loi)return H+'<p class="ghi" style="margin:0">Chưa kết nối được. Kiểm tra mạng của điện thoại.</p>';
@@ -86,10 +93,11 @@ function veTT(){const e=document.getElementById('ngaynay');if(e)e.innerHTML=html
 async function taiCE(){try{const r=await fetch(URL_()+'?ce=1&t='+Date.now(),{cache:'no-store'});const j=await r.json();CEDS=(j&&j.ds)||[]}catch(e){}}
 async function taiCD(){try{const r=await fetch(URL_()+'?cd=1&t='+Date.now(),{cache:'no-store'});CD=await r.json()}catch(e){}}
 
-async function tai(){if(!CFG.s||!CFG.k){ve();return}
+async function tai(){if(!coKhoa()){ve();return}
+ if(CFG.n&&!CFG.api)await layAPI();
  $('#capnhat').textContent='Đang cập nhật…';
  taiCE().then(()=>{try{ve()}catch(e){}});taiTT().then(veTT);taiCD().then(()=>{try{ve()}catch(e){}});
- try{const r=await fetch(`https://script.google.com/macros/s/${encodeURIComponent(CFG.s)}/exec?k=${encodeURIComponent(CFG.k)}&ngay=14&t=${Date.now()}`,{cache:'no-store'});const j=await r.json();DS=(j.ds||[]).map(x=>({...x,loai:MA[x.loai]||x.loai,d:new Date(x.t),o:ct(x.ct)})).filter(x=>x.loai!='Gửi thử');DS.sort((a,b)=>a.d-b.d);DSA=DS;locCon();luc=new Date();loi='';try{localStorage.setItem(KHO+'-ds',JSON.stringify(j))}catch(e){}}
+ try{const r=await fetch(`${URL_()}?k=${encodeURIComponent(CFG.k)}&ngay=14&t=${Date.now()}`,{cache:'no-store'});const j=await r.json();DS=(j.ds||[]).map(x=>({...x,loai:MA[x.loai]||x.loai,d:new Date(x.t),o:ct(x.ct)})).filter(x=>x.loai!='Gửi thử');DS.sort((a,b)=>a.d-b.d);DSA=DS;locCon();luc=new Date();loi='';try{localStorage.setItem(KHO+'-ds',JSON.stringify(j))}catch(e){}}
  catch(e){loi='Chưa tải được dữ liệu mới (máy đang mất mạng?). Đang hiện dữ liệu lần trước.';if(!DSA.length){try{const j=JSON.parse(localStorage.getItem(KHO+'-ds')||'{}');DSA=(j.ds||[]).map(x=>({...x,loai:MA[x.loai]||x.loai,d:new Date(x.t),o:ct(x.ct)})).filter(x=>x.loai!='Gửi thử');DSA.sort((a,b)=>a.d-b.d);locCon()}catch(_){}}}
  ve()}
 function tomTat(ngay){const a=DS.filter(x=>dk(x.d)==ngay),r={hoc:0,choi:0,dung:0,sai:0,dauDung:0,bai:0,ve:0,dungB:0,tongB:0,dat:0,thi:[],veDung:0,manh:0,qua:[],tro:{},choiDs:{},n:a.length};
@@ -124,7 +132,7 @@ function cau(x){const o=x.o;switch(x.loai){
  case 'Bố mẹ tặng vé':return '🎟️ Bố mẹ tặng vé (bé có '+esc(o.veCon)+' vé)';
  case 'Thời gian dùng app':return `⏱️ Học ${esc(o.hoc)} phút, chơi ${esc(o.choi)} phút`;
  default:return esc(x.loai+' '+(x.hd||''))}}
-let baoLinkCon='';const linkCon=()=>`https://liemtran212.github.io/${CON=='gt'?'gau-tuyet':'meomeo'}/#bao=${URL_()}`;
+let baoLinkCon='';const linkCon=()=>`https://liemtran212.github.io/${CON=='gt'?'gau-tuyet':'meomeo'}/#bao=${CFG.n?(CFG.con||''):URL_()}`;
 const MD=(c,G)=>({ty:c.ty||0.7,can:c.can||4,baiVe:c.baiVe||1,phut:c.phut||(G?10:5),choiMax:c.choiMax!=null?c.choiMax:(G?30:0),khoaChoi:c.khoaChoi?1:0,tongMax:c.tongMax!=null?c.tongMax:0,uuTien:c.uuTien||'',ltMoi:c.ltMoi!=null?c.ltMoi:3,ltCong:c.ltCong!=null?(+c.ltCong?1:0):1,tmMoi:c.tmMoi!=null?+c.tmMoi:2,luotVe:c.luotVe!=null?+c.luotVe:3});
 const MON={toan:'Toán',tv:'Tiếng Việt',ta:'Tiếng Anh',tin:'Tin học',kh:'Khoa học',ls:'Lịch sử – Địa lí'};
 let MO={};
@@ -172,10 +180,10 @@ function veCD(){const c=NHAP,g=(k,ds,nhan)=>`<div class="chon">${ds.map(v=>`<but
  <div class="luat">👉 Con học <b>${c.baiVe} bài</b> (mỗi bài đúng ${gt?Math.round(c.ty*100)+'% số câu':c.can+'/6 câu'}) thì được chơi <b>${c.phut} phút</b>; ${tongPhut}.${c.khoaChoi?' <b>Khu vui chơi đang khóa</b>, con chỉ học được.':''}${gt?'':` Một bài mất khoảng 2–3 phút, tức học khoảng <b>${c.baiVe*2}–${c.baiVe*3} phút</b> để chơi ${c.phut} phút.`}</div>
  ${luu}${tt}</div>
  <div class="the" id="g-tang"><h2>🎁 Tặng vé ngay</h2><p class="ghi" style="margin:0 0 8px">Thưởng thêm vé khi con ngoan. ${gt?'Máy của con sẽ báo: "Bố mẹ vừa tặng vé chơi!"':'Con sẽ nghe: "Bố mẹ vừa tặng con vé chơi!"'}</p><div class="chon">${[1,2,3].map(n=>`<button data-tang="${n}">🎟️ +${n} vé</button>`).join('')}</div></div>
- <div class="the" id="ketnoi"><h2>🔗 Kết nối máy của ${esc(be)}</h2>${htmlMa()}<details style="margin-top:12px"><summary style="font-size:15px">Hoặc kết nối bằng cách gửi link</summary><ol class="ghi" style="margin:0 0 8px;padding-left:20px"><li>Bấm <b>📋 Sao chép link</b>, gửi sang máy của con (Zalo, tin nhắn…). Trên máy đó bấm giữ vào link → <b>Sao chép</b>.</li><li>Mở app <b>${gt?'Gấu Tuyết':'Meomeo'}</b> bằng biểu tượng trên màn hình chính (không mở trong Zalo hay Safari).</li><li>${gt?'Vào <b>⚙️ Cài đặt</b> → ô <b>🔗 Kết nối app Bố mẹ</b>':'Vào <b>Bố mẹ</b> (trả lời câu đố) → ô <b>📲 Báo kết quả về máy bố mẹ</b>'} → <b>📋 Dán link</b> → <b>Lưu</b>.</li></ol><p class="ghi" style="margin:0 0 8px">Link này chỉ để máy con gửi kết quả về, không xem được dữ liệu.</p>
- <div class="chon"><button id="molinkcon">📲 Mở app ${gt?'Gấu Tuyết':'Meomeo'}</button><button id="cheplinkcon">📋 Sao chép link</button></div>${baoLinkCon?`<p class="ghi" style="margin:8px 0 0;word-break:break-all">${esc(baoLinkCon)}</p>`:''}</details></div>`}
+ <div class="the" id="ketnoi"><h2>🔗 Kết nối máy của ${esc(be)}</h2>${MOI?'<div class="luat">🎉 <b>Đã tạo gia đình.</b> Giờ tạo mã cho từng con. Nhớ bấm "Sao chép link app Bố mẹ" ở dưới và cất đi, đó là chìa khóa của nhà mình.</div>':''}${htmlMa()}<details style="margin-top:12px"><summary style="font-size:15px">Hoặc kết nối bằng cách gửi link</summary><ol class="ghi" style="margin:0 0 8px;padding-left:20px"><li>Bấm <b>📋 Sao chép link</b>, gửi sang máy của con (Zalo, tin nhắn…). Trên máy đó bấm giữ vào link → <b>Sao chép</b>.</li><li>Mở app <b>${gt?'Gấu Tuyết':'Meomeo'}</b> bằng biểu tượng trên màn hình chính (không mở trong Zalo hay Safari).</li><li>${gt?'Vào <b>⚙️ Cài đặt</b> → ô <b>🔗 Kết nối app Bố mẹ</b>':'Vào <b>Bố mẹ</b> (trả lời câu đố) → ô <b>📲 Báo kết quả về máy bố mẹ</b>'} → <b>📋 Dán link</b> → <b>Lưu</b>.</li></ol><p class="ghi" style="margin:0 0 8px">Link này chỉ để máy con gửi kết quả về, không xem được dữ liệu.</p>
+ <div class="chon"><button id="molinkcon">📲 Mở app ${gt?'Gấu Tuyết':'Meomeo'}</button><button id="cheplinkcon">📋 Sao chép link</button></div>${baoLinkCon?`<p class="ghi" style="margin:8px 0 0;word-break:break-all">${esc(baoLinkCon)}</p>`:''}</details>${CFG.n?`<div style="margin-top:14px;border-top:1px solid var(--vien);padding-top:12px"><b>👨‍👩‍👧 Thêm điện thoại bố/mẹ</b><p class="ghi" style="margin:4px 0 8px">Link app Bố mẹ có chìa khóa xem kết quả của các con. Chỉ gửi riêng cho vợ/chồng, không đăng lên nhóm.</p><button class="nut phu" id="chepbm">📋 Sao chép link app Bố mẹ</button>${baoBM?`<p class="ghi" style="word-break:break-all">${esc(baoBM)}</p>`:''}</div>`:`<div style="margin-top:14px;border-top:1px solid var(--vien);padding-top:12px"><b>🆕 Chuyển sang máy chủ mới</b><p class="ghi" style="margin:4px 0 8px">Không cần Google Sheet, nối máy con bằng mã 6 số, chị em tự thông nhau. Bắt đầu dữ liệu mới.</p><button class="nut phu" id="doimoi">🆕 Tạo gia đình trên máy chủ mới</button></div>`}</div>`}
 function ve(){
- if(!CFG.s||!CFG.k){app.innerHTML='<div class="the trong">App này cần mở bằng <b>đường link riêng</b> của bố mẹ (link có chứa khóa). Hãy mở lại đúng link đó một lần, sau đó app sẽ tự nhớ.</div>';$('#capnhat').textContent='Chưa có khóa';return}
+ if(!coKhoa()){app.innerHTML=`<div class="the" style="text-align:center"><div style="font-size:56px">🏠</div><h2>Chào bố mẹ!</h2><p>Bấm nút dưới để tạo <b>gia đình</b> của mình. Sau đó tạo <b>mã 6 số</b> để nối máy của từng con. Hai con cùng một gia đình sẽ tự gửi thư, giao bài cho nhau.</p><button class="nut" id="taonha">🏠 Tạo gia đình mới</button>${baoNha?`<p class="ghi">${baoNha}</p>`:''}<p class="ghi" style="margin-top:14px">Nhà đã có app Bố mẹ trên điện thoại khác? Mở <b>link app Bố mẹ</b> mà người đó gửi, không cần tạo mới.</p></div>`;$('#capnhat').textContent='Chưa có gia đình';return}
  $('#capnhat').textContent=(luc?'Cập nhật lúc '+gio(luc):'Đang tải…')+(loi?' · ⚠️ chưa có mạng':'');
  if(xem=='cd'){if(!NHAP)NHAP=MD(cdCon(),CON=='gt');veCD();return}
  const be=esc(tenConF(CON)),gt=CON=='gt',{C0,daNhan}=ttCD();
@@ -249,9 +257,12 @@ async function guiCD(goi){baoCD='Đang gửi…';ve();const goc=goi;if(CON=='gt'
  try{await fetch(URL_(),{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:CFG.k,caidat:goi})});await new Promise(r=>setTimeout(r,1500));await taiCD();
   baoCD=goc.tang?`Đã tặng ${goc.tang} vé. Bé sẽ nhận trong khoảng 1 phút.`:goc.khoaApp===true?'Đã gửi lệnh dừng. Máy bé sẽ dừng trong khoảng 1 phút.':goc.khoaApp===false?'Đã cho bé dùng lại. Máy bé sẽ mở trong khoảng 1 phút.':'Đã lưu. Máy bé sẽ đổi theo trong khoảng 1 phút.'}
  catch(e){baoCD='⚠️ Chưa gửi được (điện thoại đang mất mạng?). Anh thử lại nhé.'}ve()}
-app.addEventListener('click',e=>{const t=e.target.closest('button,[data-n]');if(!t)return;
+app.addEventListener('click',async e=>{const t=e.target.closest('button,[data-n]');if(!t)return;
  if(t.dataset.con){CON=t.dataset.con;try{localStorage.setItem(KHO+'-con',CON)}catch(_){}locCon();baoCD='';if(xem=='cd')NHAP=MD(cdCon(),CON=='gt');ve();return}
  if(t.id=='taoma'){taoMa();return}
+ if(t.id=='taonha'){taoNha();return}
+ if(t.id=='doimoi'){if(confirm('Tạo gia đình mới trên máy chủ mới? Dữ liệu cũ vẫn nằm trong Google Sheet, app Bố mẹ sẽ không đọc từ đó nữa.')){CFG={};try{localStorage.removeItem(KHO)}catch(e){}taoNha()}return}
+ if(t.id=='chepbm'){const l=linkBM();(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>{baoBM='✅ Đã sao chép. Gửi riêng cho vợ/chồng, mở trên điện thoại của họ.';ve()}).catch(()=>{baoBM='Bấm giữ để sao chép: '+l;ve()});return}
  if(t.dataset.toi){const e=document.getElementById(t.dataset.toi);e&&scrollTo({top:e.getBoundingClientRect().top+scrollY-130,behavior:'smooth'});return}
  if(t.dataset.tab){if(t.dataset.tab=='cd')moCD(t.dataset.den);else{xem='ngay';baoCD='';ve();scrollTo(0,0)}return}
  if(t.dataset.mo&&t.tagName=='BUTTON'){MO[t.dataset.mo]=true;ve();const e=document.getElementById('d-'+t.dataset.mo);e&&e.scrollIntoView({behavior:'smooth'});return}
@@ -263,13 +274,13 @@ app.addEventListener('click',e=>{const t=e.target.closest('button,[data-n]');if(
  if(t.id=='chotiep'){guiCD({khoaApp:false,choTiep:dk(new Date())});return}
  if(t.dataset.tang){if(confirm(`Tặng bé ${t.dataset.tang} vé chơi?`))guiCD({tang:+t.dataset.tang});return}
  if(t.dataset&&t.dataset.trao!=null){const q=t.dataset.trao;t.disabled=true;t.textContent='Đang lưu…';const be=(DS.filter(x=>x.loai=='Nhận quà'&&x.hd==q).pop()||{}).be||'';fetch(URL_(),{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({be,ds:[Object.assign({t:new Date().toISOString(),loai:'trao',qua:q,ghichu:'Trao từ app Bố mẹ'},CON=='gt'?{app:'gt'}:{})]})}).then(()=>setTimeout(tai,2000)).catch(()=>{t.textContent='Lỗi mạng, thử lại'});return}
- if(t.id=='molinkcon'){location.href=linkCon();return}
- if(t.id=='cheplinkcon'){const l=linkCon();(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>{baoLinkCon='✅ Đã sao chép. Dán vào Zalo gửi sang máy của con, rồi mở link trên máy đó.';ve()}).catch(()=>{baoLinkCon='Không sao chép tự động được. Bấm giữ để chọn và sao chép link này: '+l;ve()});return}
+ if(t.id=='molinkcon'){if(CFG.n&&!CFG.con){try{CFG.con=(await (await fetch(URL_()+'?linkcon=1')).json()).url;localStorage.setItem(KHO,JSON.stringify(CFG))}catch(e){}}location.href=linkCon();return}
+ if(t.id=='cheplinkcon'){if(CFG.n&&!CFG.con){try{CFG.con=(await (await fetch(URL_()+'?linkcon=1')).json()).url;localStorage.setItem(KHO,JSON.stringify(CFG))}catch(e){}}const l=linkCon();(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>{baoLinkCon='✅ Đã sao chép. Dán vào Zalo gửi sang máy của con, rồi mở link trên máy đó.';ve()}).catch(()=>{baoLinkCon='Không sao chép tự động được. Bấm giữ để chọn và sao chép link này: '+l;ve()});return}
  if(t.id=='vengay'){xem='ngay';ve();scrollTo(0,0);return}
  if(t.id=='lui'||t.id=='toi'){const x=new Date(chon+'T12:00:00');x.setDate(x.getDate()+(t.id=='lui'?-1:1));chon=dk(x);ve();scrollTo(0,0)}
  else if(t.dataset.n){chon=t.dataset.n;ve()}});
 $('#lammoi').onclick=()=>{chon=dk(new Date());tai()};
-async function moCD(den){if(!CFG.s)return;xem='cd';baoCD='';NHAP=MD(cdCon(),CON=='gt');ve();scrollTo(0,0);await taiCD();NHAP=MD(cdCon(),CON=='gt');ve();if(den){const e=document.getElementById(den);e&&e.scrollIntoView({behavior:'smooth'})}}
+async function moCD(den){if(!coKhoa())return;xem='cd';baoCD='';NHAP=MD(cdCon(),CON=='gt');ve();scrollTo(0,0);await taiCD();NHAP=MD(cdCon(),CON=='gt');ve();if(den){const e=document.getElementById(den);e&&e.scrollIntoView({behavior:'smooth'})}}
 app.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.mo;if(k&&e.target.tagName=='DETAILS')MO[k]=e.target.open},true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tai()});
 setInterval(()=>{if(!document.hidden)tai()},60000);setInterval(()=>{if(!document.hidden&&xem!='cd')taiTT().then(veTT)},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)taiTT().then(veTT)});
