@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#FFF6EC">
+<title>Học cùng con</title>
+<style>
+:root{--nen:#FFF6EC;--the:#fff;--ink:#3B2A20;--chu:#3B2A20;--nhat:#7A6A5E;--nhan:#FF8FB1;--xanh:#5DBB8A;--do:#E5604D;--vang:#FFD66B;--bo:22px;--co:20px;--nut:64px}
+body.mam{--nen:#FFF3E0;--co:24px;--nut:84px;--bo:28px}
+body.tieu{--nen:#F2F7FF;--nhan:#5B8DEF;--co:19px;--nut:60px}
+body.lon{--nen:#F4F5F7;--ink:#2A3140;--chu:#1F2430;--nhat:#5B6474;--nhan:#3B6FD8;--co:17px;--nut:50px;--bo:14px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100vh;background:var(--nen);color:var(--chu);font:var(--co)/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:760px;margin:0 auto;padding:14px 14px 90px}
+h1{font-size:1.5em;margin:6px 0 10px}h2{font-size:1.2em;margin:16px 0 8px}
+button{font:inherit;font-weight:700;color:var(--chu);background:var(--the);border:3px solid var(--ink);border-radius:var(--bo);min-height:var(--nut);padding:8px 14px;box-shadow:0 4px 0 var(--ink);cursor:pointer}
+body.lon button{border-width:2px;box-shadow:0 2px 0 var(--ink)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button[disabled]{opacity:.45}
+.the{background:var(--the);border:3px solid var(--ink);border-radius:var(--bo);padding:14px;margin:0 0 12px}
+body.lon .the{border-width:1.5px}
+.dau{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:10px}
+.dau .ten{font-weight:800;font-size:1.15em;flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dau button{white-space:nowrap}.dau small{color:var(--nhat);font-weight:600}
+.chip{display:inline-block;background:var(--vang);border:2px solid var(--ink);border-radius:99px;padding:2px 12px;font-weight:800;white-space:nowrap}
+.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+body.mam .luoi{grid-template-columns:repeat(2,1fr)}
+.luoi button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:calc(var(--nut)*1.8);text-align:center}
+.luoi .bieu{font-size:2em;line-height:1}
+.ds button{display:flex;width:100%;text-align:left;align-items:center;gap:10px;margin:0 0 10px}
+.ds button .sao{margin-left:auto;white-space:nowrap;font-size:.85em;color:var(--nhat)}
+.nho{border-left:6px solid var(--nhan);padding:6px 10px;margin:8px 0;background:#FFFDF8;border-radius:8px}
+.tien{height:12px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:#fff;margin:6px 0 12px}.tien i{display:block;height:100%;background:var(--xanh)}
+.cauhoi{font-size:1.12em;font-weight:600}.cauhoi svg{max-width:100%;height:auto}
+.dem{font-size:2em;text-align:center;letter-spacing:4px;margin:6px 0}
+.ps{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 3px}.ps b{border-bottom:2px solid currentColor;padding:0 3px}.ps i{font-style:normal;font-weight:700}
+.chon{display:grid;gap:10px;margin-top:12px}body.mam .chon.ngan{grid-template-columns:repeat(2,1fr)}
+.chon button{text-align:left}.chon.ngan button{text-align:center;font-size:1.25em}
+.chon button.dung{background:#D7F5E3;border-color:#2E8B57}.chon button.sai{background:#FFE0DA;border-color:var(--do)}
+.ys{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap}.ys span{flex:1 1 220px}.ys button{min-height:44px;padding:4px 14px}.ys button.da{background:var(--vang)}
+.manh{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.manh button{min-height:48px;padding:4px 14px}
+.dong{min-height:60px;border:3px dashed var(--ink);border-radius:var(--bo);padding:8px;display:flex;flex-wrap:wrap;gap:8px;background:#fff}
+.o-dien{font-size:1.6em;font-weight:800;text-align:center;border:3px solid var(--ink);border-radius:var(--bo);padding:8px;min-height:64px;background:#fff;width:100%}
+.phim{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.phim button{min-height:58px;font-size:1.3em;padding:0}
+.bao{border-radius:var(--bo);padding:12px;margin-top:12px;border:3px solid}.bao.ok{background:#E7F8EE;border-color:#2E8B57}.bao.x{background:#FFF0EC;border-color:var(--do)}
+.hang{display:flex;gap:10px;margin-top:12px}.hang>*{flex:1}
+.nho2{font-size:.85em;color:var(--nhat)}
+.ky{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed #ccc}.ky b{flex:1;font-weight:600}.ky .m{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);flex:none}
+.ky.nen{padding-left:26px;font-size:.92em}
+input,select,textarea{font:inherit;border:2px solid var(--ink);border-radius:12px;padding:8px 10px;width:100%;background:#fff;color:var(--chu)}
+label{display:block;font-weight:700;margin:10px 0 4px}
+#khen{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:995;background:#fff;border:4px solid var(--ink);border-radius:24px;padding:14px 22px;font-size:1.3em;font-weight:800;pointer-events:none;box-shadow:0 6px 0 var(--ink);text-align:center;max-width:90vw}
+.nut-ve{position:fixed;left:14px;bottom:18px;z-index:980}
+.khoa{position:fixed;inset:0;background:var(--nen);z-index:999;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px}
+.giay{position:fixed;inset:0;pointer-events:none;z-index:997;overflow:hidden}.giay i{position:absolute;top:-20px;width:10px;height:14px;animation:roi 1.8s linear forwards}
+@keyframes roi{to{transform:translateY(110vh) rotate(720deg)}}
+</style></head><body class="tieu"><div id="app"></div>
+<script>
+/* Câu khuôn lấy từ 4 đề cô giao (Gấu Tuyết) */
+/* ===== Ôn đề cô giao: Toán cuối học kì 1 (15 câu, đổi số mỗi lần làm) ===== */
+const OD_TEN='Ôn đề cô giao – Toán cuối HK1';
+const odR=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),odM=a=>a[Math.floor(Math.random()*a.length)];
+const odS=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const OD_C=['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín'];
+function odDoc3(n,du){const tr=Math.floor(n/100),ch=Math.floor(n/10)%10,dv=n%10,p=[];
+ if(du||tr)p.push(OD_C[tr]+' trăm');
+ if(ch==0){if(dv&&(du||tr))p.push('linh')}else p.push(ch==1?'mười':OD_C[ch]+' mươi');
+ if(dv)p.push(dv==1&&ch>1?'mốt':dv==5&&ch>0?'lăm':dv==4&&ch>1?'tư':OD_C[dv]);return p.join(' ')}
+function odDoc(n){if(!n)return'không';const g=[Math.floor(n/1e6)%1000,Math.floor(n/1e3)%1000,n%1000],t=['triệu','nghìn',''],p=[];let du=false;
+ g.forEach((x,i)=>{if(x){p.push(odDoc3(x,du)+(t[i]?' '+t[i]:''));du=true}else if(du&&i<2&&g.slice(i+1).some(Boolean)){}});
+ const s=p.join(' ').trim();return s[0].toUpperCase()+s.slice(1)}
+const odKhac=(ok,ds,n=3)=>{const o=[];ds.forEach(x=>{if(String(x)!=String(ok)&&!o.map(String).includes(String(x)))o.push(x)});return o.slice(0,n)};
+const OD_LM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI','XXII','XXIII'];
+function odGoc(d){let s=`<svg viewBox="0 0 280 160" width="280" style="display:block;margin:8px auto;max-width:100%"><path d="M20 140 A120 120 0 0 1 260 140 Z" fill="#FFF7D6" stroke="#B8902B" stroke-width="2"/>`;
+ for(let a=0;a<=180;a+=10){const r=Math.PI*a/180,c=Math.cos(r),sn=Math.sin(r),l=a%30?8:14;s+=`<line x1="${140+120*c}" y1="${140-120*sn}" x2="${140+(120-l)*c}" y2="${140-(120-l)*sn}" stroke="#7A5B10" stroke-width="1.5"/>`;if(a%30==0)s+=`<text x="${140+92*c}" y="${144-92*sn}" font-size="12" text-anchor="middle" fill="#5A4410">${a}</text>`}
+ const r=Math.PI*d/180;s+=`<line x1="140" y1="140" x2="270" y2="140" stroke="#D6336C" stroke-width="3"/><line x1="140" y1="140" x2="${140+128*Math.cos(r)}" y2="${140-128*Math.sin(r)}" stroke="#D6336C" stroke-width="3"/><circle cx="140" cy="140" r="4" fill="#D6336C"/><text x="150" y="157" font-size="13" fill="#D6336C">O</text></svg>`;return s}
+const OD_SK=[[40,'Hai Bà Trưng khởi nghĩa'],[938,'Ngô Quyền đánh thắng quân Nam Hán trên sông Bạch Đằng'],[1010,'Lý Công Uẩn dời đô về Thăng Long'],[1288,'quân dân nhà Trần thắng trận Bạch Đằng'],[1789,'vua Quang Trung đại phá quân Thanh'],[1945,'Cách mạng tháng Tám thành công'],[1975,'miền Nam hoàn toàn giải phóng']];
+const OD_G=[
+ // 1. Đọc số
+ ()=>{const d=[odR(1,9),odR(0,9),odR(0,9),0,odR(0,9),odR(0,9),odR(0,9),0,odR(1,9)];d[odR(1,2)]=0;const n=+d.join(''),v=[];
+  const doi=(i,j)=>{const x=d.slice();[x[i],x[j]]=[x[j],x[i]];return +x.join('')};v.push(doi(3,4),doi(6,7),doi(1,2),doi(0,1),+[...d.slice(0,8),(d[8]+1)%10||1].join(''),n+1000,n+10,n+100000,n+20000000);
+  return{q:`Số <b>${odS(n)}</b> đọc là:`,ok:odDoc(n),sai:odKhac(n,v).map(odDoc).filter(x=>x!=odDoc(n)).slice(0,3),gt:`Tách số thành từng lớp 3 chữ số từ phải sang trái: ${odS(n)}. Đọc từ lớp triệu, rồi lớp nghìn, rồi lớp đơn vị: ${odDoc(n)}.`}},
+ // 2. Sắp xếp
+ ()=>{const g=odR(2,8)*1e5+odR(1,9)*1e4,a=[g+odR(100,999),g+odR(1000,9999),g+1e5+odR(100,9999),g-odR(1,9)*1e3-odR(0,999)].map(x=>Math.max(10000,x));const t=[...new Set(a)].sort((x,y)=>x-y);if(t.length<4)return OD_G[1]();
+  const f=x=>x.map(odS).join('; '),sw=(i,j)=>{const x=t.slice();[x[i],x[j]]=[x[j],x[i]];return f(x)},b=tron(t.slice());
+  return{q:`Các số ${f(b)} sắp xếp theo thứ tự <b>từ bé đến lớn</b> là:`,ok:f(t),sai:odKhac(f(t),[f(t.slice().reverse()),sw(0,1),sw(2,3),sw(1,2)]),gt:`So sánh số chữ số trước, rồi so từng hàng từ trái sang phải. Thứ tự đúng: ${f(t)}.`}},
+ // 3. Làm tròn đến hàng trăm nghìn
+ ()=>{const n=odR(10,99)*1e5+odR(0,9)*1e4+odR(0,9999),c=Math.floor(n/1e4)%10,ok=Math.round(n/1e5)*1e5;
+  return{q:`Làm tròn số <b>${odS(n)}</b> đến hàng <b>trăm nghìn</b> ta được:`,ok:odS(ok),sai:odKhac(odS(ok),[odS(Math.floor(n/1e5)*1e5),odS(Math.ceil(n/1e5)*1e5+(ok==Math.ceil(n/1e5)*1e5?1e5:0)),odS(Math.round(n/1e4)*1e4),odS(Math.round(n/1e6)*1e6)]),gt:`Chữ số hàng trăm nghìn là ${Math.floor(n/1e5)%10}. Chữ số liền sau (hàng chục nghìn) là ${c} ${c<5?'< 5 nên giữ nguyên':'≥ 5 nên cộng thêm 1'}, các hàng sau đổi thành 0: ${odS(ok)}.`}},
+ // 4. Thế kỉ
+ ()=>{const [y,e]=odM(OD_SK),k=Math.ceil(y/100),L=x=>'Thế kỉ '+OD_LM[x-1];
+  return{q:`Năm ${y}, ${e}. Năm đó thuộc thế kỉ nào?`,ok:L(k),sai:odKhac(L(k),[L(Math.max(1,Math.floor(y/100))),L(k+1),L(Math.max(1,k-1)),L(k+2),L(k+3)]),gt:`Thế kỉ I từ năm 1 đến năm 100, thế kỉ II từ năm 101 đến năm 200… Năm ${y} nằm trong khoảng từ năm ${(k-1)*100+1} đến năm ${k*100} nên thuộc <b>thế kỉ ${OD_LM[k-1]}</b> (thế kỉ ${k}).`}},
+ // 5. Đo góc
+ ()=>{const d=odM([30,40,50,60,70,80,100,110,120,130,140,150]);
+  return{q:`Dùng thước đo góc như hình. Góc đỉnh O có số đo là:${odGoc(d)}`,ok:d+'°',sai:odKhac(d+'°',[(180-d)+'°',(d+10)+'°',(d-10)+'°',(d+20)+'°']),gt:`Một cạnh của góc trùng vạch 0 của thước, cạnh kia chỉ vào vạch ${d}. Đọc trên vòng số bắt đầu từ 0, nên góc có số đo ${d}°. Cẩn thận đừng đọc nhầm sang vòng số ngược (${180-d}°).`}},
+ // 6. Hình thoi
+ ()=>{const D=[['Hình thoi có hai cặp cạnh đối diện song song.',1],['Hình thoi có bốn cạnh bằng nhau.',1],['Các cạnh đối diện của hình thoi song song và bằng nhau.',1],['Hình thoi nào cũng có bốn góc vuông.',0],['Hình thoi chỉ có một cặp cạnh song song.',0],['Hình thoi có hai cạnh kề nhau không bằng nhau.',0]],c=tron(D).slice(0,4),n=c.filter(x=>x[1]).length;
+  return{q:`Có bao nhiêu khẳng định <b>đúng</b>?<br>${c.map((x,i)=>`${'abcd'[i]}) ${x[0]}`).join('<br>')}`,ok:n+' khẳng định',sai:odKhac(n+' khẳng định',[0,1,2,3,4].map(x=>x+' khẳng định')),gt:`Hình thoi có hai cặp cạnh đối diện song song và bốn cạnh bằng nhau; góc của hình thoi không nhất thiết vuông. Khẳng định đúng: ${c.map((x,i)=>x[1]?'abcd'[i]:'').filter(Boolean).join(', ')||'không có'}.`}},
+ // 7. So sánh diện tích
+ ()=>{const k=odM([['dm²','cm²',100],['m²','dm²',100],['cm²','mm²',100]]),a=odR(2,9),b=odR(1,99),t=a*k[2]+b,n=odM([t,t+odR(1,9)*(odR(0,1)?10:1),t-odR(1,9)]),ok=t>n?'>':t<n?'<':'=';
+  return{q:`Chọn dấu thích hợp: <b>${a} ${k[0]} ${b} ${k[1]} … ${odS(n)} ${k[1]}</b>`,ok,sai:['>','<','='].filter(x=>x!=ok),gt:`1 ${k[0]} = ${k[2]} ${k[1]}, nên ${a} ${k[0]} ${b} ${k[1]} = ${a*k[2]} ${k[1]} + ${b} ${k[1]} = ${odS(t)} ${k[1]}. So sánh ${odS(t)} và ${odS(n)}: điền dấu ${ok}.`}},
+ // 8. So sánh khối lượng
+ ()=>{const k=odM([['tấn','kg',1000],['yến','kg',10],['kg','g',1000],['tạ','kg',100]]),a=odR(2,9),b=odR(1,k[2]-1),t=a*k[2]+b,n=odM([t,t+odR(1,9)*(k[2]>10?10:1),t-odR(1,Math.min(9,b))]),ok=t>n?'>':t<n?'<':'=';
+  return{q:`Chọn dấu thích hợp: <b>${a} ${k[0]} ${b} ${k[1]} … ${odS(n)} ${k[1]}</b>`,ok,sai:['>','<','='].filter(x=>x!=ok),gt:`1 ${k[0]} = ${odS(k[2])} ${k[1]}, nên ${a} ${k[0]} ${b} ${k[1]} = ${odS(a*k[2])} + ${b} = ${odS(t)} ${k[1]}. So sánh ${odS(t)} và ${odS(n)}: điền dấu ${ok}.`}},
+ // 9. Cộng
+ ()=>{const a=odR(100000,899999),b=odR(10000,99999),ok=a+b;
+  return{q:`Đặt tính rồi tính: <b>${odS(a)} + ${odS(b)}</b>`,ok:odS(ok),sai:odKhac(odS(ok),[odS(ok-10),odS(ok+100),odS(ok-1000),odS(ok+10)]),gt:`Viết các chữ số cùng hàng thẳng cột, cộng từ phải sang trái, nhớ sang hàng bên trái khi tổng từ 10 trở lên: ${odS(a)} + ${odS(b)} = ${odS(ok)}.`}},
+ // 10. Trừ
+ ()=>{const a=odR(300000,999999),b=odR(100000,a-1000),ok=a-b;
+  return{q:`Đặt tính rồi tính: <b>${odS(a)} − ${odS(b)}</b>`,ok:odS(ok),sai:odKhac(odS(ok),[odS(ok+10),odS(ok-100),odS(ok+1000),odS(ok+100)]),gt:`Viết thẳng cột, trừ từ phải sang trái. Chữ số trên bé hơn chữ số dưới thì mượn 1 ở hàng bên trái (và nhớ trả lại): ${odS(a)} − ${odS(b)} = ${odS(ok)}.`}},
+ // 11. Nhân
+ ()=>{const a=odR(1000,9999),b=odR(12,89),ok=a*b,b1=b%10,b2=Math.floor(b/10);
+  return{q:`Đặt tính rồi tính: <b>${odS(a)} × ${b}</b>`,ok:odS(ok),sai:odKhac(odS(ok),[odS(a*b1+a*b2),odS(ok+a),odS(ok-a),odS(ok+100)]),gt:`Nhân ${odS(a)} với ${b1} được ${odS(a*b1)}. Nhân ${odS(a)} với ${b2} được ${odS(a*b2)}, viết <b>lùi sang trái một cột</b> (tức ${odS(a*b2*10)}). Cộng lại: ${odS(a*b1)} + ${odS(a*b2*10)} = ${odS(ok)}.`}},
+ // 12. Chia
+ ()=>{const b=odM([odR(3,9),odR(12,35)]);let q;do{q=odR(1000,9999);const s=String(q);if(s.includes('0'))break}while(Math.random()<.7);const a=q*b,qs=String(q),bo=qs.includes('0')?+qs.replace('0',''):q+10;
+  return{q:`Đặt tính rồi tính: <b>${odS(a)} : ${b}</b>`,ok:odS(q),sai:odKhac(odS(q),[odS(bo),odS(q+1),odS(q-1),odS(q+10),odS(q*10)]),gt:`Chia từ trái sang phải, mỗi lần hạ một chữ số. Lần nào số bị chia nhỏ hơn số chia thì viết <b>0</b> vào thương rồi hạ tiếp. ${odS(a)} : ${b} = ${odS(q)}. Thử lại: ${odS(q)} × ${b} = ${odS(a)}.`}},
+ // 13a, 13b. Hình chữ nhật tổng – hiệu
+ ()=>{const r=odR(2,8)*10,d=odR(2,10)*2,l=r+d,P=(l+r)*2,S=l*r;OD_TAM.hcn={r,d,l,P,S};
+  return{q:`Một thửa ruộng hình chữ nhật có chu vi <b>${P} m</b>, chiều dài hơn chiều rộng <b>${d} m</b>. Diện tích thửa ruộng là:`,ok:odS(S)+' m²',sai:odKhac(odS(S)+' m²',[odS(P/2*r)+' m²',odS(((P+d)/2)*((P-d)/2))+' m²',odS(l*r*2)+' m²',odS((l+d)*r)+' m²']),gt:`Nửa chu vi: ${P} : 2 = ${P/2} (m). Chiều dài: (${P/2} + ${d}) : 2 = ${l} (m). Chiều rộng: ${l} − ${d} = ${r} (m). Diện tích: ${l} × ${r} = ${odS(S)} (m²).`}},
+ ()=>{const h=OD_TAM.hcn||{S:600},k=odM([2,3,4,5]),kg=h.S*k,ok=kg/10;
+  return{q:`Thửa ruộng ở câu 13a có diện tích ${odS(h.S)} m². Trung bình cứ 1 m² thu hoạch được <b>${k} kg</b> thóc. Hỏi thu hoạch được bao nhiêu <b>yến</b> thóc?`,ok:odS(ok)+' yến',sai:odKhac(odS(ok)+' yến',[odS(kg)+' yến',odS(ok+10)+' yến',odS(kg*10)+' yến',odS(ok-10)+' yến']),gt:`Số thóc: ${odS(h.S)} × ${k} = ${odS(kg)} (kg). Đổi: 1 yến = 10 kg nên ${odS(kg)} kg = ${odS(ok)} yến.`}},
+ // 14. Rút về đơn vị
+ ()=>{const v=odM([['quyển vở',odR(6,15)*1000],['hộp bút',odR(15,40)*1000],['gói kẹo',odR(8,25)*1000]]),a=odR(3,6),b=a+odR(2,5),t=v[1]*a,ok=v[1]*b;
+  return{q:`Lần đầu mẹ mua ${a} ${v[0]} hết <b>${odS(t)} đồng</b>. Lần sau mẹ mua ${b} ${v[0]} cùng loại. Hỏi lần sau mẹ phải trả bao nhiêu tiền?`,ok:odS(ok)+' đồng',sai:odKhac(odS(ok)+' đồng',[odS(t+v[1])+' đồng',odS(t*b)+' đồng',odS(ok-v[1])+' đồng',odS((b-a)*v[1])+' đồng']),gt:`Giá một ${v[0]}: ${odS(t)} : ${a} = ${odS(v[1])} (đồng). Lần sau trả: ${odS(v[1])} × ${b} = ${odS(ok)} (đồng).`}},
+ // 15. Tư duy
+ ()=>{const T=[['số lớn nhất có 3 chữ số khác nhau',987,999],['số bé nhất có 3 chữ số khác nhau',102,100],['số lớn nhất có 2 chữ số khác nhau',98,99],['số bé nhất có 2 chữ số khác nhau',10,10],['số lớn nhất có 4 chữ số khác nhau',9876,9999],['số bé nhất có 4 chữ số khác nhau',1023,1000]];
+  let A,B;do{A=odM(T);B=odM(T)}while(A[1]<=B[1]||A==B);const p=odM(['+','−']),f=(x,y)=>p=='+'?x+y:x-y,ok=f(A[1],B[1]);
+  return{q:`Gọi A là <b>${A[0]}</b>, B là <b>${B[0]}</b>. Giá trị của A ${p} B là:`,ok:odS(ok),sai:odKhac(odS(ok),[odS(f(A[2],B[2])),odS(f(A[2],B[1])),odS(f(A[1],B[2])),odS(ok+1),odS(ok-1)]),gt:`"Các chữ số khác nhau" nghĩa là không được lặp chữ số. A = ${odS(A[1])} (không phải ${odS(A[2])}), B = ${odS(B[1])}${B[1]!=B[2]?` (không phải ${odS(B[2])})`:''}. A ${p} B = ${odS(A[1])} ${p} ${odS(B[1])} = ${odS(ok)}.`}}];
+let OD_TAM={};
+const OD_HANG=['đơn vị','chục','trăm','nghìn','chục nghìn','trăm nghìn','triệu','chục triệu','trăm triệu'],OD_LOP=['đơn vị','đơn vị','đơn vị','nghìn','nghìn','nghìn','triệu','triệu','triệu'];
+const odSoCo=(n,c)=>{const d=Array.from({length:c},(_,i)=>i?odR(0,9):odR(1,9));return +d.join('')};
+const odSvg=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" width="${w}" style="display:block;margin:8px auto;max-width:100%">${b}</svg>`;
+const odT=(x,y,t,c='#3B2A20')=>`<text x="${x}" y="${y}" font-size="15" font-weight="700" fill="${c}" text-anchor="middle">${t}</text>`;
+const odL=(a,b,c='#2B5DAA',w=3)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const odGocVe=d=>{const O=[60,120],r=Math.PI*d/180,E=[O[0]+150*Math.cos(r),O[1]-150*Math.sin(r)*(d==180?1:.75)];let b=odL(O,[220,120])+odL(O,E)+`<circle cx="60" cy="120" r="4" fill="#D6336C"/>`+odT(56,140,'O');if(d==90)b+=`<path d="M60 105 H75 V120" fill="none" stroke="#D6336C" stroke-width="2"/>`;else b+=`<path d="M85 120 A25 25 0 0 0 ${60+25*Math.cos(r)} ${120-25*Math.sin(r)*(d==180?1:.75)}" fill="none" stroke="#D6336C" stroke-width="2"/>`;return odSvg(240,150,b)};
+const odHCN=(M)=>{let b=`<rect x="40" y="25" width="200" height="110" fill="#EAF4FF" stroke="#2B5DAA" stroke-width="3"/>`+odT(30,22,'A')+odT(250,22,'B')+odT(250,152,'C')+odT(30,152,'D');if(M)b+=`<circle cx="140" cy="25" r="4" fill="#D6336C"/>`+odT(140,18,'M','#D6336C');return odSvg(280,160,b)};
+const odThang=()=>odSvg(280,160,`<path d="M40 25 L170 25 L240 135 L40 135 Z" fill="#FFF3E0" stroke="#2B5DAA" stroke-width="3"/><path d="M40 40 H55 V25" fill="none" stroke="#D6336C" stroke-width="2"/><path d="M40 120 H55 V135" fill="none" stroke="#D6336C" stroke-width="2"/>`+odT(30,22,'A')+odT(178,20,'B')+odT(252,150,'C')+odT(30,152,'D'));
+// ---------- bộ sinh câu ----------
+const G=OD_G,Q={
+ docSo:G[0],sapXep:G[1],lamTron:G[2],theKi:G[3],doGoc:G[4],thoiDem:G[5],ssDT:G[6],ssKL:G[7],cong:G[8],tru:G[9],nhan:G[10],chia:G[11],hcnA:G[12],hcnB:G[13],rutVe:G[14],tuDuy:G[15],
+ vietSo:()=>{const n=odSoCo(9,9),d=String(n).split('').map(Number),v=[];const doi=(i,j)=>{const x=d.slice();[x[i],x[j]]=[x[j],x[i]];return +x.join('')};v.push(doi(3,4),doi(6,7),doi(1,2),+String(n).slice(0,8),n*10);
+  return{q:`Số "<b>${odDoc(n).toLowerCase()}</b>" viết là:`,ok:odS(n),sai:odKhac(odS(n),v.map(odS)),gt:`Viết lần lượt từng lớp: lớp triệu, lớp nghìn, lớp đơn vị, mỗi lớp đủ 3 chữ số (thiếu thì viết chữ số 0): ${odS(n)}.`}},
+ giaTri:(c=6)=>{let n,i,dg;do{n=odSoCo(c,c);i=odR(0,c-1);dg=Math.floor(n/10**i)%10}while(dg==0||String(n).split('').filter(x=>x==dg).length>1);const v=dg*10**i;OD_TAM.gt={n,i,dg};
+  return{q:`Giá trị của chữ số <b>${dg}</b> trong số <b>${odS(n)}</b> là:`,ok:odS(v),sai:odKhac(odS(v),[String(dg),odS(v*10),odS(v/10>=1?v/10:v*100),odS(v*100)]),gt:`Chữ số ${dg} ở hàng <b>${OD_HANG[i]}</b>, nên giá trị là ${odS(v)}.`}},
+ soLonNhat:()=>{const g=odR(1,9)*1e5,a=[g*10+odR(0,99999),g*10+odR(0,99999),g+odR(0,99999)*1,odR(10,99)*1e5+odR(0,99999)].map(x=>Math.max(100000,x));const t=[...new Set(a)];if(t.length<4)return Q.soLonNhat();const m=Math.max(...t);
+  return{q:`Số lớn nhất trong các số ${tron(t.slice()).map(odS).join('; ')} là:`,ok:odS(m),sai:t.filter(x=>x!=m).map(odS),gt:`Số nào có nhiều chữ số hơn thì lớn hơn. Cùng số chữ số thì so từng hàng từ trái sang phải. Số lớn nhất: ${odS(m)}.`}},
+ bieuThucTron:()=>{const a=odR(2,9)*1e5,b=odR(1,5)*1e6,c=odR(1,9)*1e5,ok=a+b-c;
+  return{q:`Giá trị của biểu thức <b>${odS(a)} + ${odS(b)} − ${odS(c)}</b> là:`,ok:odS(ok),sai:odKhac(odS(ok),[odS(a+b+c),odS(b-a-c>0?b-a-c:ok+2e5),odS(ok+1e5),odS(ok-1e5)]),gt:`Biểu thức chỉ có cộng và trừ thì tính từ trái sang phải: ${odS(a)} + ${odS(b)} = ${odS(a+b)}; ${odS(a+b)} − ${odS(c)} = ${odS(ok)}.`}},
+ hieuKL:()=>{const y=odR(3,9),x=odR(10,40)*10,a=x+y*10;return{q:`Bao gạo thứ nhất nặng <b>${a} kg</b>, bao gạo thứ hai nặng <b>${x} kg</b>. Bao thứ nhất nặng hơn bao thứ hai bao nhiêu <b>yến</b>?`,ok:y+' yến',sai:odKhac(y+' yến',[y*10+' yến',(y+1)+' yến',Math.max(1,y-1)+' yến']),gt:`Bao thứ nhất nặng hơn: ${a} − ${x} = ${y*10} (kg). Đổi: 10 kg = 1 yến, nên ${y*10} kg = ${y} yến.`}},
+ dtHCNdm:()=>{const a=odR(2,9),b=odR(8,19);const ok=a*10*b;return{q:`Hình chữ nhật có chiều dài <b>${a} dm</b>, chiều rộng <b>${b} cm</b>. Diện tích hình chữ nhật là:`,ok:odS(ok)+' cm²',sai:odKhac(odS(ok)+' cm²',[odS(a*b)+' cm²',odS((a*10+b)*2)+' cm²',odS(ok*10)+' cm²']),gt:`Đổi cùng đơn vị: ${a} dm = ${a*10} cm. Diện tích: ${a*10} × ${b} = ${odS(ok)} (cm²).`}},
+ vuongGoc:()=>{const [x,k,d]=odM([['AB',['AD','BC'],'CD'],['BC',['AB','CD'],'AD'],['CD',['BC','AD'],'AB'],['AD',['AB','CD'],'BC']]),ok=k.join(' và ');
+  return{q:`Trong hình chữ nhật ABCD, cạnh <b>${x}</b> vuông góc với những cạnh nào?${odHCN()}`,ok,sai:[`${d} và ${k[0]}`,`${d} và ${k[1]}`,`Chỉ cạnh ${d}`],gt:`Hai cạnh kề nhau của hình chữ nhật vuông góc với nhau. Cạnh ${x} kề với ${ok}. Cạnh ${d} đối diện, song song với ${x}.`}},
+ loaiGoc:()=>{const d=odM([35,50,90,120,145,180]),t=d<90?'Góc nhọn':d==90?'Góc vuông':d<180?'Góc tù':'Góc bẹt';
+  return{q:`Góc đỉnh O trong hình là góc gì?${odGocVe(d)}`,ok:t,sai:['Góc nhọn','Góc vuông','Góc tù','Góc bẹt'].filter(x=>x!=t),gt:`Góc nhọn bé hơn góc vuông; góc tù lớn hơn góc vuông nhưng bé hơn góc bẹt; góc bẹt có hai cạnh thẳng hàng. Góc này là <b>${t.toLowerCase()}</b>.`}},
+ nhan1:()=>{const a=odR(10000,99999),b=odR(3,9),ok=a*b;return{q:`Đặt tính rồi tính: <b>${odS(a)} × ${b}</b>`,ok:odS(ok),sai:odKhac(odS(ok),[odS(ok-10),odS(ok+100),odS(ok-1000),odS(ok+a)]),gt:`Nhân lần lượt từ phải sang trái, nhớ sang hàng bên trái: ${odS(a)} × ${b} = ${odS(ok)}.`}},
+ chia1:()=>{const b=odR(3,9),q=odR(10000,99999),a=q*b,qs=String(q),bo=qs.includes('0')?+qs.replace('0',''):q+10;return{q:`Đặt tính rồi tính: <b>${odS(a)} : ${b}</b>`,ok:odS(q),sai:odKhac(odS(q),[odS(bo),odS(q+1),odS(q-1),odS(q+10)]),gt:`Chia từ trái sang phải, mỗi lần hạ một chữ số; lần nào không đủ chia thì viết 0 vào thương. ${odS(a)} : ${b} = ${odS(q)}. Thử lại: ${odS(q)} × ${b} = ${odS(a)}.`}},
+ nhanThoi:()=>{const H=[['thoi','<path d="M40 10 L70 45 L40 80 L10 45 Z"/>'],['cn','<rect x="5" y="20" width="70" height="45"/>'],['bh','<path d="M20 20 L78 20 L60 70 L2 70 Z"/>'],['thang','<path d="M22 20 L58 20 L78 70 L2 70 Z"/>']],t=tron(H.slice()),i=t.findIndex(x=>x[0]=='thoi');
+  const svg=odSvg(360,110,t.map((x,k)=>`<g transform="translate(${k*90+5},0)" fill="#EAF4FF" stroke="#2B5DAA" stroke-width="3">${x[1]}</g>${odT(k*90+45,102,'Hình '+(k+1))}`).join(''));
+  return{q:`Hình nào là <b>hình thoi</b>?${svg}`,ok:'Hình '+(i+1),sai:[1,2,3,4].filter(k=>k!=i+1).map(k=>'Hình '+k),gt:`Hình thoi có bốn cạnh bằng nhau và hai cặp cạnh đối diện song song (trông như hình con diều cân đối). Hình chữ nhật có bốn góc vuông; hình bình hành có cạnh kề không bằng nhau; hình thang chỉ có một cặp cạnh song song.`}},
+ veA:()=>{const t=odR(10,40)*1000,d=odR(2,8)*1000,T=2*(t+t+d),nl=t+d;OD_TAM.ve={t,d,T,nl};
+  return{q:`Mua <b>2 vé người lớn và 2 vé trẻ em</b> hết <b>${odS(T)} đồng</b>. Giá vé người lớn đắt hơn vé trẻ em <b>${odS(d)} đồng</b>. Giá một vé <b>người lớn</b> là:`,ok:odS(nl)+' đồng',sai:odKhac(odS(nl)+' đồng',[odS((T+d)/2)+' đồng',odS(t)+' đồng',odS(T/2)+' đồng',odS(nl+d)+' đồng']),gt:`1 vé người lớn và 1 vé trẻ em hết: ${odS(T)} : 2 = ${odS(T/2)} (đồng). Vé người lớn: (${odS(T/2)} + ${odS(d)}) : 2 = ${odS(nl)} (đồng).`}},
+ veB:()=>{const v=OD_TAM.ve||{t:20000,d:4000,T:88000,nl:24000};return{q:`Cũng bài trên (2 vé người lớn và 2 vé trẻ em hết ${odS(v.T)} đồng, vé người lớn đắt hơn ${odS(v.d)} đồng). Giá một vé <b>trẻ em</b> là:`,ok:odS(v.t)+' đồng',sai:odKhac(odS(v.t)+' đồng',[odS(v.nl)+' đồng',odS(v.t-v.d)+' đồng',odS((v.T-v.d)/2)+' đồng']),gt:`Vé trẻ em = vé người lớn − ${odS(v.d)} = ${odS(v.nl)} − ${odS(v.d)} = ${odS(v.t)} (đồng).`}},
+ tongDay:()=>{const a=odR(10,60),b=a+9,ok=5*(a+b);return{q:`Tính nhanh: <b>${Array.from({length:10},(_,i)=>a+i).join(' + ')}</b>`,ok:odS(ok),sai:odKhac(odS(ok),[odS(ok-10),odS(ok+10),odS(10*(a+b)),odS(ok-a)]),gt:`Ghép cặp đầu – cuối: ${a} + ${b} = ${a+b}, ${a+1} + ${b-1} = ${a+b}… Có 5 cặp, mỗi cặp ${a+b}: ${a+b} × 5 = ${ok}.`}},
+ soChan:()=>{let d;do{d=tron([0,1,2,3,4,5,6,7,8,9]).slice(0,6)}while(!d.some(x=>x%2==0)||d.filter(x=>x%2==0).every(x=>x==0)&&d.filter(x=>x).length<5);const ev=d.filter(x=>x%2==0),e=Math.min(...ev),r=d.filter(x=>x!=e).sort((a,b)=>b-a),ok=+[...r,e].join('');
+  const de=d.slice().sort((a,b)=>b-a),g1=+de.join(''),eM=Math.max(...ev),g2=+[...d.filter(x=>x!=eM).sort((a,b)=>b-a),eM].join(''),g3=+[...r.slice(0,4),r[4],e].join('');
+  return{q:`Từ các chữ số <b>${tron(d.slice()).join(', ')}</b>, số <b>chẵn lớn nhất</b> có 6 chữ số khác nhau là:`,ok:odS(ok),sai:odKhac(odS(ok),[odS(g1),odS(g2),odS(+[...r.slice(0,3),r[4],r[3],e].join('')),odS(+[...r.slice(0,4),e,r[4]].join(''))]),gt:`Số chẵn phải tận cùng bằng chữ số chẵn. Để số lớn nhất, đặt chữ số chẵn <b>bé nhất</b> (${e}) ở hàng đơn vị, các chữ số còn lại xếp từ lớn đến bé: ${odS(ok)}.`}},
+ phanTich:()=>{const n=odSoCo(8,8),d=String(n).split('').map(Number),t=d.map((x,i)=>x*10**(7-i)).filter(Boolean),f=a=>a.map(odS).join(' + ');const w1=t.slice();w1[1]=w1[1]/10;const w2=t.slice();w2[w2.length-1]*=10;const w3=t.slice();w3[0]*=10;
+  return{q:`Số <b>${odS(n)}</b> viết thành tổng theo các hàng là:`,ok:f(t),sai:odKhac(f(t),[f(w1),f(w2),f(w3)]),gt:`Mỗi chữ số nhân với giá trị hàng của nó, bỏ qua chữ số 0: ${f(t)}.`}},
+ doiTG:()=>{const a=odR(2,9),b=odR(5,55),ok=a*60+b;return{q:`<b>${a} phút ${b} giây</b> = … giây`,ok:ok+' giây',sai:odKhac(ok+' giây',[a*100+b+' giây',a*60+' giây',a+b*60+' giây',ok+60+' giây']),gt:`1 phút = 60 giây, nên ${a} phút = ${a} × 60 = ${a*60} giây. ${a*60} + ${b} = ${ok} giây.`}},
+ gocTu:()=>({q:`Trong hình thang ABCD, góc <b>tù</b> là:${odThang()}`,ok:'Góc đỉnh B; cạnh BA, BC',sai:['Góc đỉnh A; cạnh AB, AD','Góc đỉnh C; cạnh CB, CD','Góc đỉnh D; cạnh DA, DC'],gt:`Góc A và góc D là góc vuông (có kí hiệu góc vuông). Góc C nhọn. Góc B lớn hơn góc vuông nên là góc tù, đỉnh B, hai cạnh BA và BC.`}),
+ thoiKhong:()=>{const k=odM(['Có bốn góc vuông.','Chỉ có một cặp cạnh song song.','Có hai cạnh kề nhau không bằng nhau.']);return{q:`Đặc điểm nào sau đây <b>không phải</b> của hình thoi?`,ok:k,sai:['Có bốn cạnh bằng nhau.','Có hai cặp cạnh đối diện song song.','Các cạnh đối diện bằng nhau.'],gt:`Hình thoi có bốn cạnh bằng nhau và hai cặp cạnh đối diện song song. "${k}" không đúng với hình thoi.`}},
+ abc:()=>{const a=odR(1000,9999),b=odR(10000,99999),c=odR(1000,a+b-1000),ok=a+b-c;return{q:`Giá trị của biểu thức <b>${odS(a)} + ${odS(b)} − ${odS(c)}</b> là:`,ok:odS(ok),sai:odKhac(odS(ok),[odS(a+b+c),odS(ok+10),odS(ok-100),odS(ok+1000)]),gt:`Tính từ trái sang phải: ${odS(a)} + ${odS(b)} = ${odS(a+b)}; ${odS(a+b)} − ${odS(c)} = ${odS(ok)}.`}},
+ cong3:()=>{const a=odR(10000,99999),b=odR(1000,9999),c=odR(100000,499999),ok=a+b+c;return{q:`Đặt tính rồi tính: <b>${odS(a)} + ${odS(b)} + ${odS(c)}</b>`,ok:odS(ok),sai:odKhac(odS(ok),[odS(ok-10),odS(ok+100),odS(ok-1000),odS(ok+10)]),gt:`Viết các số thẳng cột theo hàng, cộng từ phải sang trái, nhớ sang hàng bên trái: ${odS(ok)}.`}},
+ chiaDu:()=>{const b=odR(3,9),q=odR(10000,99999),r=odR(1,b-1),a=q*b+r;return{q:`Đặt tính rồi tính: <b>${odS(a)} : ${b}</b>`,ok:`${odS(q)} (dư ${r})`,sai:odKhac(`${odS(q)} (dư ${r})`,[`${odS(q)} (dư ${r+1<b?r+1:r-1||b-1})`,`${odS(q+1)} (dư ${r})`,`${odS(q)}`,`${odS(q-1)} (dư ${r+b})`]),gt:`${odS(q)} × ${b} = ${odS(q*b)}; ${odS(a)} − ${odS(q*b)} = ${r}. Số dư ${r} bé hơn số chia ${b} là đúng.`}},
+ lamTronGT:()=>{const s=OD_TAM.gt||{n:5273992};const n=s.n,ok=Math.round(n/1e5)*1e5;return{q:`Cũng số <b>${odS(n)}</b>: làm tròn đến hàng <b>trăm nghìn</b> được:`,ok:odS(ok),sai:odKhac(odS(ok),[odS(Math.floor(n/1e5)*1e5),odS(Math.floor(n/1e5)*1e5+1e5),odS(Math.round(n/1e4)*1e4),odS(ok+1e5),odS(ok-1e5),odS(Math.round(n/1e3)*1e3)]),gt:`Nhìn chữ số hàng chục nghìn (${Math.floor(n/1e4)%10}): ${Math.floor(n/1e4)%10<5?'bé hơn 5 nên giữ nguyên':'từ 5 trở lên nên cộng 1 vào hàng trăm nghìn'}: ${odS(ok)}.`}},
+ demGoc:()=>{const [t,n]=odM([['góc vuông',2],['góc nhọn',1],['góc tù',1]]);return{q:`Hình thang ABCD có bao nhiêu <b>${t}</b>?${odThang()}`,ok:n+' '+t,sai:[0,1,2,3,4].filter(x=>x!=n).slice(0,3).map(x=>x+' '+t),gt:`Góc A, góc D vuông (có kí hiệu). Góc B tù. Góc C nhọn. Vậy có ${n} ${t}.`}},
+ thoiSS:()=>({q:`Hình thoi có bao nhiêu <b>cặp cạnh song song</b>?`,ok:'2 cặp',sai:['1 cặp','3 cặp','4 cặp'],gt:`Hình thoi ABCD có AB song song CD và AD song song BC: 2 cặp cạnh song song.`}),
+ hcnVG:()=>({q:`Hình chữ nhật có bao nhiêu <b>cặp cạnh vuông góc</b> với nhau?${odHCN()}`,ok:'4 cặp',sai:['2 cặp','1 cặp','3 cặp'],gt:`Mỗi góc vuông cho một cặp cạnh vuông góc: AB và AD, AB và BC, CD và BC, CD và AD. Có 4 góc vuông nên có 4 cặp.`}),
+ hcnVuong:()=>{let a,b;do{a=odR(6,14);b=odR(2,a-1)}while((a+b)%2);const P=2*(a+b),c=P/4;return{q:`Hình chữ nhật dài <b>${a} cm</b>, rộng <b>${b} cm</b>. Một hình vuông có <b>chu vi bằng</b> chu vi hình chữ nhật đó. Diện tích hình vuông là:`,ok:c*c+' cm²',sai:odKhac(c*c+' cm²',[a*b+' cm²',P+' cm²',P*P/4+' cm²',(c+1)*(c+1)+' cm²']),gt:`Chu vi hình chữ nhật: (${a} + ${b}) × 2 = ${P} (cm). Cạnh hình vuông: ${P} : 4 = ${c} (cm). Diện tích hình vuông: ${c} × ${c} = ${c*c} (cm²).`}},
+ tuoi:()=>{const d=odR(24,32),n=odR(2,5),c=odR(5,12),T=2*c+d+2*n;return{q:`Bố hơn con <b>${d} tuổi</b>. Sau <b>${n} năm</b> nữa, tổng số tuổi của hai bố con là <b>${T} tuổi</b>. Tuổi hai bố con <b>hiện nay</b> là:`,ok:`Con ${c} tuổi, bố ${c+d} tuổi`,sai:odKhac(`Con ${c} tuổi, bố ${c+d} tuổi`,[`Con ${c+n} tuổi, bố ${c+d+n} tuổi`,`Con ${(T-d)/2} tuổi, bố ${(T+d)/2} tuổi`,`Con ${c-n} tuổi, bố ${c+d-n} tuổi`]),gt:`Tổng tuổi hiện nay: ${T} − ${n} × 2 = ${T-2*n} (tuổi). Tuổi con: (${T-2*n} − ${d}) : 2 = ${c}. Tuổi bố: ${c} + ${d} = ${c+d}. (Hiệu số tuổi không đổi theo thời gian.)`}},
+ truNgoac:()=>{const X=odR(15,40)*1000+odR(0,9)*100,a=odR(100,999),b=odR(100,999),ok=X-(a+b);return{q:`Tính giá trị biểu thức <b>${odS(X)} − (a + b)</b> với a = ${a}, b = ${b}.`,ok:odS(ok),sai:odKhac(odS(ok),[odS(X-a+b),odS(X+a+b),odS(ok+100),odS(ok-10)]),gt:`Thay số: ${odS(X)} − (${a} + ${b}). Tính trong ngoặc trước: ${a} + ${b} = ${a+b}. Rồi ${odS(X)} − ${a+b} = ${odS(ok)}.`}},
+ nhanNgoac:()=>{const m=odR(1000,4999),n=odM([1000,2000,3000,5000])*1+odR(0,0)-m%1000+ (1000-0),p=odR(2,9);const nn=(Math.ceil(m/1000)+odR(0,3))*1000-m;const ok=(m+nn)*p;return{q:`Tính giá trị biểu thức <b>(m + n) × p</b> với m = ${odS(m)}, n = ${odS(nn)}, p = ${p}.`,ok:odS(ok),sai:odKhac(odS(ok),[odS(m+nn*p),odS(m*p+nn),odS(ok+p),odS((m+nn)*(p+1))]),gt:`Thay số: (${odS(m)} + ${odS(nn)}) × ${p}. Trong ngoặc trước: ${odS(m)} + ${odS(nn)} = ${odS(m+nn)}. Rồi ${odS(m+nn)} × ${p} = ${odS(ok)}.`}},
+ binhHanh:()=>({q:`Đặc điểm nào sau đây <b>đúng</b> với hình bình hành?`,ok:'Có hai cặp cạnh đối diện song song và bằng nhau.',sai:['Có bốn góc vuông.','Có bốn cạnh bằng nhau.','Chỉ có một cặp cạnh song song.'],gt:`Hình bình hành có hai cặp cạnh đối diện song song và bằng nhau. Góc của nó không nhất thiết vuông, các cạnh kề không nhất thiết bằng nhau.`}),
+ gocSoDo:()=>{const d=odM([180,90,120,60]),t=d<90?'Góc nhọn':d==90?'Góc vuông':d<180?'Góc tù':'Góc bẹt';return{q:`Góc có số đo <b>${d}°</b> là:`,ok:t,sai:['Góc nhọn','Góc vuông','Góc tù','Góc bẹt'].filter(x=>x!=t),gt:`Góc nhọn bé hơn 90°; góc vuông bằng 90°; góc tù lớn hơn 90° và bé hơn 180°; góc bẹt bằng 180°. Vậy ${d}° là ${t.toLowerCase()}.`}},
+ doiTY:()=>{const k=odM([['tấn',1000],['tạ',100],['yến',10]]),a=odR(2,9),b=odR(1,9),k2=k[1]>10?['yến',10]:['kg',1],ok=a*k[1]+b*k2[1];return{q:`<b>${a} ${k[0]} ${b} ${k2[0]}</b> = … kg`,ok:odS(ok)+' kg',sai:odKhac(odS(ok)+' kg',[odS(a*k[1]+b)+' kg',odS(a*k[1])+' kg',odS(a*100+b*10)+' kg',odS(ok*10)+' kg']),gt:`1 ${k[0]} = ${odS(k[1])} kg${k2[0]=='yến'?', 1 yến = 10 kg':''}. ${a} ${k[0]} = ${odS(a*k[1])} kg, ${b} ${k2[0]} = ${b*k2[1]} kg. Cộng lại: ${odS(ok)} kg.`}},
+ danSo:()=>{const P=odR(15000,60000),a=odR(300,900),b=odR(300,900),ok=P+a+b;return{q:`Một xã có <b>${odS(P)} người</b>. Năm thứ nhất số dân tăng <b>${a} người</b>, năm thứ hai tăng <b>${b} người</b>. Sau hai năm, xã có bao nhiêu người?`,ok:odS(ok)+' người',sai:odKhac(odS(ok)+' người',[odS(P+a)+' người',odS(P+b)+' người',odS(ok+100)+' người',odS(P+a*2)+' người']),gt:`Sau năm thứ nhất: ${odS(P)} + ${a} = ${odS(P+a)} (người). Sau năm thứ hai: ${odS(P+a)} + ${b} = ${odS(ok)} (người).`}},
+ hangLop:()=>{let n,i,dg;do{n=odSoCo(7,7);i=odR(0,6);dg=Math.floor(n/10**i)%10}while(dg==0||String(n).split('').filter(x=>x==dg).length>1);const v=dg*10**i,f=(h,l,g)=>`Hàng ${h}, lớp ${l}, giá trị ${odS(g)}`;const j=i==6?5:i+1,k=i==0?1:i-1;
+  return{q:`Trong số <b>${odS(n)}</b>, chữ số <b>${dg}</b> thuộc hàng nào, lớp nào và có giá trị bao nhiêu?`,ok:f(OD_HANG[i],OD_LOP[i],v),sai:odKhac(f(OD_HANG[i],OD_LOP[i],v),[f(OD_HANG[j],OD_LOP[j],dg*10**j),f(OD_HANG[k],OD_LOP[k],dg*10**k),f(OD_HANG[i],OD_LOP[i]=='nghìn'?'triệu':'nghìn',v),f(OD_HANG[i],OD_LOP[i],dg)]),gt:`Đếm hàng từ phải sang trái: đơn vị, chục, trăm (lớp đơn vị); nghìn, chục nghìn, trăm nghìn (lớp nghìn); triệu (lớp triệu). Chữ số ${dg} ở hàng ${OD_HANG[i]}, lớp ${OD_LOP[i]}, giá trị ${odS(v)}.`}},
+ ssTG:()=>{if(Math.random()<.5){const a=odR(2,8),b=odR(5,55),t=a*60+b,n=odM([t,t+odR(5,40),t-odR(5,40),a*100+b]),ok=t>n?'>':t<n?'<':'=';return{q:`Chọn dấu thích hợp: <b>${a} phút ${b} giây … ${n} giây</b>`,ok,sai:['>','<','='].filter(x=>x!=ok),gt:`${a} phút ${b} giây = ${a} × 60 + ${b} = ${t} giây. So sánh ${t} và ${n}: điền dấu ${ok}.`}}
+  const a=odR(2,9),t=a*100,n=odM([t,t+odR(1,9)*10,t-odR(1,9)*10]),ok=t>n?'>':t<n?'<':'=';return{q:`Chọn dấu thích hợp: <b>${a} thế kỉ … ${n} năm</b>`,ok,sai:['>','<','='].filter(x=>x!=ok),gt:`1 thế kỉ = 100 năm, nên ${a} thế kỉ = ${t} năm. So sánh ${t} và ${n}: điền dấu ${ok}.`}},
+ noi:()=>{let o;do{const a=odR(1000,9999),b=odR(1000,9999),c=odR(2,9),d=odR(1000,9999)*odR(2,9);const e=odR(2,9);o=[[`${odS(a)} + ${odS(b)}`,a+b],[`${odS(a+b+d%997)} − ${odS(b)}`,a+d%997],[`${odS(a)} × ${c}`,a*c],[`${odS(d*e/ e*e)} : ${e}`,d]]}while(new Set(o.map(x=>x[1])).size<4);const k=odR(0,3);
+  return{q:`Phép tính nào có kết quả bằng <b>${odS(o[k][1])}</b>?`,ok:o[k][0],sai:o.filter((_,i)=>i!=k).map(x=>x[0]),gt:`Tính từng phép tính: ${o.map(x=>`${x[0]} = ${odS(x[1])}`).join('; ')}. Phép tính đúng là ${o[k][0]}.`}},
+ lamTron6:()=>{const n=odR(110000,949999),ok=Math.round(n/1e5)*1e5;return{q:`Làm tròn số <b>${odS(n)}</b> đến hàng <b>trăm nghìn</b> được:`,ok:odS(ok),sai:odKhac(odS(ok),[odS(Math.floor(n/1e5)*1e5),odS(Math.floor(n/1e5)*1e5+1e5),odS(Math.round(n/1e4)*1e4),odS(Math.round(n/1e3)*1e3)]),gt:`Chữ số hàng chục nghìn là ${Math.floor(n/1e4)%10}: ${Math.floor(n/1e4)%10<5?'bé hơn 5 nên giữ nguyên hàng trăm nghìn':'từ 5 trở lên nên cộng 1 vào hàng trăm nghìn'}, các hàng sau thành 0: ${odS(ok)}.`}},
+ btNhanCong:()=>{const a=odR(1000,9999),b=odR(2,9),c=odR(1000,9999),ok=a*b+c;return{q:`Tính giá trị biểu thức <b>a × b + c</b> với a = ${odS(a)}, b = ${b}, c = ${odS(c)}.`,ok:odS(ok),sai:odKhac(odS(ok),[odS(a*(b+c)),odS((a+c)*b),odS(ok+10),odS(ok-100)]),gt:`Nhân trước, cộng sau: ${odS(a)} × ${b} = ${odS(a*b)}; ${odS(a*b)} + ${odS(c)} = ${odS(ok)}.`}},
+ btTruChia:()=>{const c=odR(2,9),q=odR(500,1999),b=odR(1000,4999),a=q*c+b,ok=q;return{q:`Tính giá trị biểu thức <b>(a − b) : c</b> với a = ${odS(a)}, b = ${odS(b)}, c = ${c}.`,ok:odS(ok),sai:odKhac(odS(ok),[odS(a-Math.floor(b/c)),odS(ok+1),odS(ok*c),odS(ok+10)]),gt:`Trong ngoặc trước: ${odS(a)} − ${odS(b)} = ${odS(a-b)}. Rồi ${odS(a-b)} : ${c} = ${odS(ok)}.`}},
+ tinhNhanh:()=>{const R1=odR(2,5)*10000,R2=odR(2,5)*10000,a=odR(10001,R1-1001),b=odR(10001,R2-1001),d=R1-a,c=R2-b,ok=R1+R2;return{q:`Tính bằng cách thuận tiện: <b>${odS(a)} + ${odS(b)} + ${odS(c)} + ${odS(d)}</b>`,ok:odS(ok),sai:odKhac(odS(ok),[odS(ok+1000),odS(ok-1000),odS(ok+100),odS(ok+10000)]),gt:`Nhóm các số có tổng tròn: (${odS(a)} + ${odS(d)}) + (${odS(b)} + ${odS(c)}) = ${odS(R1)} + ${odS(R2)} = ${odS(ok)}.`}},
+ hcnNuaA:()=>{const r=odR(2,8)*10,d=odR(2,10)*2,l=r+d,N=l+r,S=l*r;OD_TAM.hcn={S};return{q:`Một thửa ruộng hình chữ nhật có <b>nửa chu vi ${N} m</b>, chiều dài hơn chiều rộng <b>${d} m</b>. Diện tích thửa ruộng là:`,ok:odS(S)+' m²',sai:odKhac(odS(S)+' m²',[odS(N*d)+' m²',odS(((N+d)/2)*((N+d)/2))+' m²',odS(2*S)+' m²',odS((l+d)*r)+' m²']),gt:`Chiều dài: (${N} + ${d}) : 2 = ${l} (m). Chiều rộng: ${l} − ${d} = ${r} (m). Diện tích: ${l} × ${r} = ${odS(S)} (m²).`}},
+ hcnNuaB:()=>{const h=OD_TAM.hcn||{S:800},k=odM([10,20,25,50].filter(k=>h.S*k%1000==0)),kg=h.S*k/10,ok=kg/100;return{q:`Thửa ruộng trên có diện tích ${odS(h.S)} m². Cứ <b>10 m²</b> thu hoạch được <b>${k} kg</b> thóc. Hỏi thu hoạch được bao nhiêu <b>tạ</b> thóc?`,ok:odS(ok)+' tạ',sai:odKhac(odS(ok)+' tạ',[odS(kg)+' tạ',odS(kg/10)+' tạ',odS(ok+1)+' tạ',odS(ok*10)+' tạ']),gt:`${odS(h.S)} m² gấp 10 m² số lần: ${odS(h.S)} : 10 = ${odS(h.S/10)}. Số thóc: ${odS(h.S/10)} × ${k} = ${odS(kg)} (kg). 1 tạ = 100 kg nên ${odS(kg)} kg = ${odS(ok)} tạ.`}},
+ dungSai:()=>{const a=odR(5,8)*2,b=odR(4,a-2),Y=[[`AM = ${a/2} cm`,`AM = ${a/2+1} cm`],[`AD = ${b} cm`,`AD = ${a} cm`],['AB vuông góc với AD','AB vuông góc với CD'],[`Chu vi hình chữ nhật là ${2*(a+b)} cm`,`Chu vi hình chữ nhật là ${a+b} cm`]].map(x=>{const d=Math.random()<.55;return[d?x[0]:x[1],d]}),n=Y.filter(x=>x[1]).length;
+  return{q:`Hình chữ nhật ABCD có AB = <b>${a} cm</b>, AD = <b>${b} cm</b>, M là <b>trung điểm</b> của AB.${odHCN(1)}Có bao nhiêu ý <b>đúng</b>?<br>${Y.map((x,i)=>`${'abcd'[i]}) ${x[0]}`).join('<br>')}`,ok:n+' ý đúng',sai:[0,1,2,3,4].filter(x=>x!=n).slice(0,3).map(x=>x+' ý đúng'),gt:`M là trung điểm AB nên AM = ${a} : 2 = ${a/2} cm. AD = BC = ${b} cm. Hai cạnh kề AB, AD vuông góc; AB song song CD. Chu vi = (${a} + ${b}) × 2 = ${2*(a+b)} cm. Ý đúng: ${Y.map((x,i)=>x[1]?'abcd'[i]:'').filter(Boolean).join(', ')||'không có'}.`}}
+};
+
+Q.giaTri7=()=>Q.giaTri(7);
+function odBu(ok,sai){const o=sai.filter(x=>x!=ok);if(o.length>=3||/^[<>=]$/.test(ok))return o.slice(0,3);const m=String(ok).match(/(\d[\d ]*)/);if(!m)return o;const n=+m[1].replace(/ /g,''),bien=[n+1,n-1,n+10,n-10,n*10,n+100].filter(x=>x>0);for(const x of bien){const t=String(ok).replace(m[1],odS(x)).replace(/^(\d[\d ]*)/,v=>v);if(t!=ok&&!o.includes(t))o.push(t);if(o.length>=3)break}return o}
+
+/* ===== THƯ VIỆN CÂU KHUÔN: mỗi khuôn sinh một câu mới mỗi lần (số liệu đổi) =====
+   Trả về {d:'chon',q,ok,sai,gt} | {d:'dien',q,dap,gt} | {d:'nghe',noi,q,ok,sai,hien,gt}
+   Đặt tên khuôn: <lớp>.<kỹ năng>. Lớp 0 = tiền tiểu học. */
+const kR=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),kM=a=>a[Math.floor(Math.random()*a.length)];
+const kS=n=>{const s=String(n),[a,b]=s.split('.');return a.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(b!=null?','+b:'')};
+const kTP=(x,c=3)=>+(+x).toFixed(c);
+const kF=(t,m)=>`<span class="ps"><b>${t}</b><i>${m}</i></span>`;
+const kUC=(a,b)=>b?kUC(b,a%b):a;
+const kNhieu=(ok,ds,n=3)=>{const o=[];for(const x of ds){const s=String(x);if(s!=String(ok)&&!o.includes(s)&&!/NaN|undefined|^-|\/0(?!\d)/.test(s))o.push(s);if(o.length>=n)break}let k=1;if(!/\d/.test(String(ok)))return o;while(o.length<n&&k<40){const v=String(ok).replace(/\d+/,m=>String(+m+k*(o.length+1)));if(!o.includes(v)&&v!=String(ok))o.push(v);k++}return o};
+const kChon=(q,ok,ds,gt,them={})=>({d:'chon',q,ok:String(ok),sai:kNhieu(ok,ds),gt,...them});
+const kDien=(q,dap,gt,don='')=>({d:'dien',q,dap:String(dap),don,gt});
+const kTH=['🍎','🐟','⭐','🎈','🐥','🌸','🚗','🍓'],kTEN={'🍎':'quả táo','🐟':'con cá','⭐':'ngôi sao','🎈':'quả bóng','🐥':'chú gà con','🌸':'bông hoa','🚗':'cái ô tô','🍓':'quả dâu'};
+const kNhom=(n,e)=>`<div class="dem">${Array(n).fill(e).join(' ')}</div>`;
+const kDH=(h,m)=>{const a=(h%12+m/60)*30,b=m*6,x=(r,g)=>[60+r*Math.sin(g*Math.PI/180),60-r*Math.cos(g*Math.PI/180)];const[hx,hy]=x(28,a),[mx,my]=x(42,b);
+ let s=`<svg viewBox="0 0 120 120" width="150" style="display:block;margin:6px auto"><circle cx="60" cy="60" r="56" fill="#fff" stroke="#3B2A20" stroke-width="4"/>`;for(let i=1;i<=12;i++){const[p,q]=x(44,i*30);s+=`<text x="${p}" y="${q+5}" font-size="13" text-anchor="middle" font-weight="700">${i}</text>`}
+ return s+`<line x1="60" y1="60" x2="${hx}" y2="${hy}" stroke="#D6336C" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="60" x2="${mx}" y2="${my}" stroke="#2B5DAA" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="60" r="4"/></svg>`};
+const kHINH={tron:['Hình tròn','<circle cx="40" cy="40" r="32"/>'],vuong:['Hình vuông','<rect x="10" y="10" width="60" height="60"/>'],tamgiac:['Hình tam giác','<path d="M40 8 L74 72 L6 72 Z"/>'],chunhat:['Hình chữ nhật','<rect x="4" y="20" width="72" height="40"/>']};
+const kHinhSvg=k=>`<svg viewBox="0 0 80 80" width="110" style="display:block;margin:6px auto" fill="#FFD6E5" stroke="#3B2A20" stroke-width="4">${kHINH[k][1]}</svg>`;
+const kCHU=['a','ă','â','b','c','d','đ','e','ê','g','h','i','k','l','m','n','o','ô','ơ','p','q','r','s','t','u','ư','v','x','y'];
+const KH={
+ /* ---------- Tiền tiểu học (giao diện Mầm: nghe rồi chạm) ---------- */
+ '0.chu':(ts={})=>{const ds=ts.ds||kCHU,c=kM(ds),o=[c,...tron(ds.filter(x=>x!=c)).slice(0,2)];return{d:'nghe',noi:`Con chạm vào chữ ${c} nhé.`,q:'Chạm vào chữ cô đọc',ok:c,sai:o.slice(1),chu:1,gt:`Đây là chữ ${c}.`}},
+ '0.dem':(ts={})=>{const n=kR(1,ts.max||10),e=kM(kTH);return{d:'nghe',noi:`Có mấy ${kTEN[e]}? Con đếm rồi chạm vào số đúng nhé.`,q:'Đếm xem có mấy?',hien:kNhom(n,e),ok:String(n),sai:kNhieu(n,[n+1,n-1,n+2,n-2].filter(x=>x>0&&x<=(ts.max||10)+2),2),gt:`Đếm lần lượt: có ${n} ${kTEN[e]}.`}},
+ '0.so':(ts={})=>{const n=kR(0,ts.max||10);return{d:'nghe',noi:`Con chạm vào số ${n} nhé.`,q:'Chạm vào số cô đọc',ok:String(n),sai:kNhieu(n,[n+1,n-1,n+3,n-3,(n+5)%11].filter(x=>x>=0),2),gt:`Đây là số ${n}.`}},
+ '0.hinh':()=>{const k=kM(Object.keys(kHINH));return{d:'nghe',noi:`Đây là hình gì? Con chạm vào tên đúng nhé. ${''}`,q:'Đây là hình gì?',hien:kHinhSvg(k),ok:kHINH[k][0],sai:tron(Object.keys(kHINH).filter(x=>x!=k)).slice(0,2).map(x=>kHINH[x][0]),gt:`Đây là ${kHINH[k][0].toLowerCase()}.`}},
+ '0.nhieu':()=>{const a=kR(1,6),b=kR(1,6)+(Math.random()<.5?0:0);if(a==b)return KH['0.nhieu']();const e=kM(kTH);return{d:'nghe',noi:`Bên nào có nhiều ${kTEN[e]} hơn?`,q:`Bên nào nhiều hơn?`,hien:`<div style="display:flex;gap:12px;justify-content:center"><div class="dem" style="border:3px dashed #9BB8E8;border-radius:14px;padding:6px">${Array(a).fill(e).join(' ')}<br><b>Bên trái</b></div><div class="dem" style="border:3px dashed #F4A3BE;border-radius:14px;padding:6px">${Array(b).fill(e).join(' ')}<br><b>Bên phải</b></div></div>`,ok:a>b?'Bên trái':'Bên phải',sai:[a>b?'Bên phải':'Bên trái'],gt:`Bên trái có ${a}, bên phải có ${b}.`}},
+ /* ---------- Lớp 1 ---------- */
+ '1.dem':()=>{const n=kR(1,10),e=kM(kTH);return kChon(`Có bao nhiêu ${kTEN[e]}?${kNhom(n,e)}`,n,[n+1,n-1,n+2,n-2],`Đếm lần lượt từng ${kTEN[e]}: có ${n}.`)},
+ '1.sosanh10':(ts={})=>{const m=ts.max||10,a=kR(0,m),b=kM([a,kR(0,m),kR(0,m)]),ok=a>b?'>':a<b?'<':'=';return{d:'chon',q:`Chọn dấu: <b>${a} … ${b}</b>`,ok,sai:['>','<','='].filter(x=>x!=ok),gt:`${a} ${ok=='>'?'lớn hơn':ok=='<'?'bé hơn':'bằng'} ${b}, nên điền dấu ${ok}.`}},
+ '1.cong10':()=>{const a=kR(0,9),b=kR(0,10-a);return kDien(`<b>${a} + ${b} = ?</b>`,a+b,`Đếm thêm ${b} từ ${a}: ${a} + ${b} = ${a+b}.`)},
+ '1.tru10':()=>{const a=kR(1,10),b=kR(0,a);return kDien(`<b>${a} − ${b} = ?</b>`,a-b,`Có ${a}, bớt đi ${b}, còn ${a-b}.`)},
+ '1.tachgop':()=>{const n=kR(3,10),a=kR(1,n-1);return kDien(`Số <b>${n}</b> gồm <b>${a}</b> và mấy?`,n-a,`${a} + ${n-a} = ${n}, nên ${n} gồm ${a} và ${n-a}.`)},
+ '1.so100':()=>{const c=kR(1,9),d=kR(0,9),n=c*10+d;return kChon(`Số gồm <b>${c} chục</b> và <b>${d} đơn vị</b> là:`,n,[d*10+c,c+d,c*10,n+10],`${c} chục là ${c*10}, thêm ${d} đơn vị được ${n}.`)},
+ '1.sosanh100':()=>KH['1.sosanh10']({max:99}),
+ '1.cong100':()=>{let a,b;do{a=kR(10,89);b=kR(1,99-a)}while((a%10)+(b%10)>9);return kDien(`Đặt tính rồi tính: <b>${a} + ${b}</b>`,a+b,`Cộng đơn vị với đơn vị, chục với chục: ${a} + ${b} = ${a+b}.`)},
+ '1.tru100':()=>{let a,b;do{a=kR(20,99);b=kR(1,a-1)}while((a%10)<(b%10));return kDien(`Đặt tính rồi tính: <b>${a} − ${b}</b>`,a-b,`Trừ đơn vị với đơn vị, chục với chục: ${a} − ${b} = ${a-b}.`)},
+ '1.gio':()=>{const h=kR(1,12);return kChon(`Đồng hồ chỉ mấy giờ?${kDH(h,0)}`,h+' giờ',[(h%12+1)+' giờ',((h+10)%12+1)+' giờ',(h==12?1:h+2)+' giờ'],`Kim ngắn (đỏ) chỉ số ${h}, kim dài (xanh) chỉ số 12: ${h} giờ.`)},
+ '1.hinh':()=>{const k=kM(Object.keys(kHINH));return kChon(`Đây là hình gì?${kHinhSvg(k)}`,kHINH[k][0],Object.keys(kHINH).filter(x=>x!=k).map(x=>kHINH[x][0]),`Đây là ${kHINH[k][0].toLowerCase()}.`)},
+ '1.cm':()=>{const a=kR(5,30),b=kR(5,30);if(a==b)return KH['1.cm']();return kChon(`Bút chì dài <b>${a} cm</b>, thước kẻ dài <b>${b} cm</b>. Vật nào dài hơn?`,a>b?'Bút chì':'Thước kẻ',[a>b?'Thước kẻ':'Bút chì','Dài bằng nhau'],`${Math.max(a,b)} cm > ${Math.min(a,b)} cm.`)},
+ '1.loivan':()=>{const a=kR(2,7),b=kR(1,9-a),e=kM(['quả cam','cái kẹo','bông hoa','viên bi']);return Math.random()<.5?kDien(`Lan có <b>${a}</b> ${e}, mẹ cho thêm <b>${b}</b> ${e}. Lan có tất cả mấy ${e}?`,a+b,`${a} + ${b} = ${a+b} (${e}).`):kDien(`Lan có <b>${a+b}</b> ${e}, Lan cho bạn <b>${b}</b> ${e}. Lan còn lại mấy ${e}?`,a,`${a+b} − ${b} = ${a} (${e}).`)},
+ /* ---------- Lớp 2 ---------- */
+ '2.congnho':()=>{let a,b;do{a=kR(15,89);b=kR(5,99-a)}while((a%10)+(b%10)<10);return kDien(`Đặt tính rồi tính: <b>${a} + ${b}</b>`,a+b,`${a%10} + ${b%10} = ${a%10+b%10}, viết ${(a+b)%10} nhớ 1. Hàng chục cộng thêm 1 nhớ: kết quả ${a+b}.`)},
+ '2.trunho':()=>{let a,b;do{a=kR(21,99);b=kR(5,a-5)}while((a%10)>=(b%10));return kDien(`Đặt tính rồi tính: <b>${a} − ${b}</b>`,a-b,`${a%10} không trừ được ${b%10}, lấy ${a%10+10} − ${b%10} = ${a%10+10-b%10}, viết ${a%10+10-b%10} nhớ 1 sang hàng chục: kết quả ${a-b}.`)},
+ '2.so1000':()=>{const t=kR(1,9),c=kR(0,9),d=kR(0,9),n=t*100+c*10+d;return kChon(`Số gồm <b>${t} trăm, ${c} chục, ${d} đơn vị</b> là:`,n,[t*100+d*10+c,d*100+c*10+t,t*100+c+d*10,n+100],`${t} trăm = ${t*100}, ${c} chục = ${c*10}: ${t*100} + ${c*10} + ${d} = ${n}.`)},
+ '2.congtru1000':()=>{const a=kR(100,800),b=kR(10,999-a);return Math.random()<.5?kDien(`Đặt tính rồi tính: <b>${a} + ${b}</b>`,a+b,`Cộng từ hàng đơn vị, nhớ sang hàng bên trái: ${a+b}.`):kDien(`Đặt tính rồi tính: <b>${a+b} − ${b}</b>`,a,`Trừ từ hàng đơn vị, mượn khi cần: ${a}.`)},
+ '2.bang25':()=>{const s=kM([2,5]),b=kR(1,10);return Math.random()<.6?kDien(`<b>${s} × ${b} = ?</b>`,s*b,`Bảng nhân ${s}: ${s} × ${b} = ${s*b}.`):kDien(`<b>${s*b} : ${s} = ?</b>`,b,`Vì ${s} × ${b} = ${s*b} nên ${s*b} : ${s} = ${b}.`)},
+ '2.kglit':()=>{const a=kR(2,30),b=kR(1,a-1),[dv,vat]=kM([['kg','bao gạo'],['l','can nước']]);return kDien(`Một ${vat} có <b>${a} ${dv}</b>, dùng hết <b>${b} ${dv}</b>. Còn lại bao nhiêu ${dv}?`,a-b,`${a} − ${b} = ${a-b} (${dv}).`,dv)},
+ '2.nhieuit':()=>{const a=kR(10,60),b=kR(2,25),e=kM(['quyển sách','cây bút','viên bi']);return Math.random()<.5?kDien(`An có <b>${a}</b> ${e}. Bình có <b>nhiều hơn</b> An <b>${b}</b> ${e}. Bình có bao nhiêu ${e}?`,a+b,`Nhiều hơn thì cộng: ${a} + ${b} = ${a+b}.`):kDien(`An có <b>${a+b}</b> ${e}. Bình có <b>ít hơn</b> An <b>${b}</b> ${e}. Bình có bao nhiêu ${e}?`,a,`Ít hơn thì trừ: ${a+b} − ${b} = ${a}.`)},
+ '2.dodai':()=>{const k=kM([['m','dm',10],['dm','cm',10],['m','cm',100]]),a=kR(1,9);return kDien(`<b>${a} ${k[0]} = … ${k[1]}</b>`,a*k[2],`1 ${k[0]} = ${k[2]} ${k[1]}, nên ${a} ${k[0]} = ${a*k[2]} ${k[1]}.`,k[1])},
+ '2.giophut':()=>{const h=kR(1,12),m=kM([0,15,30,45]);const t=m==0?`${h} giờ`:m==30?`${h} giờ 30 phút`:`${h} giờ ${m} phút`;return kChon(`Đồng hồ chỉ mấy giờ?${kDH(h,m)}`,t,[`${h%12+1} giờ ${m||''}`.trim()+(m?' phút':''),`${h} giờ ${(m+15)%60} phút`.replace(' 0 phút',''),`${(h+5)%12+1} giờ`],`Kim ngắn gần số ${h}, kim dài chỉ ${m} phút: ${t}.`)},
+ /* ---------- Lớp 3 ---------- */
+ '3.bangnhan':()=>{const a=kR(3,9),b=kR(2,10);return kDien(`<b>${a} × ${b} = ?</b>`,a*b,`Bảng nhân ${a}: ${a} × ${b} = ${a*b}.`)},
+ '3.bangchia':()=>{const a=kR(3,9),b=kR(2,10);return kDien(`<b>${a*b} : ${a} = ?</b>`,b,`Vì ${a} × ${b} = ${a*b} nên ${a*b} : ${a} = ${b}.`)},
+ '3.nhan1':()=>{const a=kR(12,499),b=kR(2,9);return kDien(`Đặt tính rồi tính: <b>${a} × ${b}</b>`,a*b,`Nhân từ hàng đơn vị, nhớ sang hàng bên trái: ${a} × ${b} = ${a*b}.`)},
+ '3.chiadu':()=>{const b=kR(2,9),q=kR(10,99),r=kR(0,b-1),a=q*b+r;return kChon(`Đặt tính rồi tính: <b>${a} : ${b}</b>`,r?`${q} (dư ${r})`:`${q}`,[r?`${q}`:`${q} (dư 1)`,`${q+1}${r?` (dư ${r})`:''}`,`${q} (dư ${r+b})`,`${q-1} (dư ${r})`],`${q} × ${b} = ${q*b}; ${a} − ${q*b} = ${r}. Số dư bé hơn số chia.`)},
+ '3.gapgiam':()=>{const a=kR(3,50),k=kR(2,6);return Math.random()<.5?kDien(`<b>Gấp</b> ${a} lên ${k} lần được bao nhiêu?`,a*k,`Gấp lên thì nhân: ${a} × ${k} = ${a*k}.`):kDien(`<b>Giảm</b> ${a*k} đi ${k} lần được bao nhiêu?`,a,`Giảm đi thì chia: ${a*k} : ${k} = ${a}.`)},
+ '3.motphan':()=>{const k=kR(2,9),n=k*kR(2,9);return kDien(`Tìm <b>1/${k}</b> của <b>${n}</b>.`,n/k,`Lấy ${n} chia cho ${k}: ${n} : ${k} = ${n/k}.`)},
+ '3.so100000':()=>{const n=kR(10000,99999),d=String(n).split('').map(Number);return kChon(`Số <b>${kS(n)}</b> gồm:`,`${d[0]} chục nghìn, ${d[1]} nghìn, ${d[2]} trăm, ${d[3]} chục, ${d[4]} đơn vị`,[`${d[1]} chục nghìn, ${d[0]} nghìn, ${d[2]} trăm, ${d[3]} chục, ${d[4]} đơn vị`,`${d[0]} nghìn, ${d[1]} trăm, ${d[2]} chục, ${d[3]} đơn vị`,`${d[4]} chục nghìn, ${d[3]} nghìn, ${d[2]} trăm, ${d[1]} chục, ${d[0]} đơn vị`],`Đọc từ trái sang phải: chục nghìn, nghìn, trăm, chục, đơn vị.`)},
+ '3.congtru100000':()=>{const a=kR(10000,60000),b=kR(1000,99999-a);return Math.random()<.5?kDien(`Đặt tính rồi tính: <b>${kS(a)} + ${kS(b)}</b>`,a+b,`Kết quả: ${kS(a+b)}.`):kDien(`Đặt tính rồi tính: <b>${kS(a+b)} − ${kS(b)}</b>`,a,`Kết quả: ${kS(a)}.`)},
+ '3.chuvi':()=>{if(Math.random()<.5){const c=kR(3,25);return kDien(`Hình vuông cạnh <b>${c} cm</b>. Chu vi hình vuông là bao nhiêu cm?`,c*4,`Chu vi hình vuông = cạnh × 4 = ${c} × 4 = ${c*4} (cm).`,'cm')}const a=kR(6,30),b=kR(2,a-1);return kDien(`Hình chữ nhật dài <b>${a} cm</b>, rộng <b>${b} cm</b>. Chu vi là bao nhiêu cm?`,(a+b)*2,`Chu vi = (dài + rộng) × 2 = (${a} + ${b}) × 2 = ${(a+b)*2} (cm).`,'cm')},
+ '3.dientich':()=>{if(Math.random()<.5){const c=kR(2,12);return kDien(`Hình vuông cạnh <b>${c} cm</b>. Diện tích là bao nhiêu cm²?`,c*c,`Diện tích hình vuông = cạnh × cạnh = ${c} × ${c} = ${c*c} (cm²).`,'cm²')}const a=kR(4,15),b=kR(2,a-1);return kDien(`Hình chữ nhật dài <b>${a} cm</b>, rộng <b>${b} cm</b>. Diện tích là bao nhiêu cm²?`,a*b,`Diện tích = dài × rộng = ${a} × ${b} = ${a*b} (cm²).`,'cm²')},
+ '3.lama':()=>{const L=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX'],n=kR(1,20);return kChon(`Số La Mã <b>${L[n]}</b> là số mấy?`,n,[n+1,n-1,n==4?6:n==9?11:n+2,n+5].filter(x=>x>0&&x<=20),`${L[n]} = ${n}. Chữ I đứng trước V hay X thì bớt đi 1 (IV = 4, IX = 9).`)},
+ '3.loivan2':()=>{const a=kR(20,80),b=kR(5,30),k=kR(2,4);return kDien(`Thùng thứ nhất có <b>${a}</b> lít dầu. Thùng thứ hai có số dầu <b>gấp ${k} lần</b> thùng thứ nhất. Cả hai thùng có bao nhiêu lít dầu?`,a+a*k,`Thùng thứ hai: ${a} × ${k} = ${a*k} (l). Cả hai thùng: ${a} + ${a*k} = ${a+a*k} (l).`,'l')},
+ /* ---------- Lớp 4 học kì 2 ---------- */
+ '4.rutgon':()=>{const t0=kR(1,8),m0=kR(t0+1,12),k=kR(2,6),g=kUC(t0,m0),t=t0/g,m=m0/g;return kChon(`Rút gọn phân số ${kF(t*k,m*k)} được:`,`${t}/${m}`,[`${t*k}/${m}`,`${t}/${m*k}`,`${t+1}/${m}`,`${t*2}/${m*2}`],`Chia cả tử và mẫu cho ${k}: ${t*k} : ${k} = ${t}, ${m*k} : ${k} = ${m}.`,{psDap:1})},
+ '4.ssps':()=>{const m=kR(3,12),a=kR(1,m-1),b=kR(1,m-1);if(a==b)return KH['4.ssps']();const ok=a>b?'>':'<';return{d:'chon',q:`Chọn dấu: ${kF(a,m)} … ${kF(b,m)}`,ok,sai:['>','<','='].filter(x=>x!=ok),gt:`Hai phân số cùng mẫu ${m}: phân số nào có tử lớn hơn thì lớn hơn.`}},
+ '4.congps':()=>{const m=kR(3,12),a=kR(1,m-2),b=kR(1,m-a-1);return Math.random()<.5?kChon(`${kF(a,m)} + ${kF(b,m)} = ?`,`${a+b}/${m}`,[`${a+b}/${m*2}`,`${a*b}/${m}`,`${a+b+1}/${m}`],`Cùng mẫu: cộng hai tử, giữ nguyên mẫu: ${a} + ${b} = ${a+b}.`):kChon(`${kF(a+b,m)} − ${kF(b,m)} = ?`,`${a}/${m}`,[`${a+b}/${m}`,`${a+1}/${m}`,`${a}/${m*2}`],`Cùng mẫu: trừ hai tử, giữ nguyên mẫu: ${a+b} − ${b} = ${a}.`)},
+ '4.nhanps':()=>{const a=kR(1,5),b=kR(2,7),c=kR(1,5),d=kR(2,7);return kChon(`${kF(a,b)} × ${kF(c,d)} = ?`,`${a*c}/${b*d}`,[`${a+c}/${b+d}`,`${a*d}/${b*c}`,`${a*c}/${b+d}`],`Nhân tử với tử, mẫu với mẫu: ${a} × ${c} = ${a*c}; ${b} × ${d} = ${b*d}.`)},
+ '4.tbc':()=>{const n=kR(3,4),tb=kR(10,60),ds=[];let s=0;for(let i=0;i<n-1;i++){const x=tb+kR(-9,9);ds.push(x);s+=x}ds.push(tb*n-s);if(ds.some(x=>x<=0))return KH['4.tbc']();return kDien(`Tìm số trung bình cộng của: <b>${ds.join('; ')}</b>`,tb,`Tổng: ${ds.join(' + ')} = ${tb*n}. Chia cho ${n} số: ${tb*n} : ${n} = ${tb}.`)},
+ /* ---------- Lớp 5 ---------- */
+ '5.stpdoc':()=>{const a=kR(1,99),b=kR(1,99),n=kTP(a+b/100,2);return kChon(`Số thập phân gồm <b>${a} đơn vị</b> và <b>${b} phần trăm</b> là:`,kS(n),[kS(kTP(a+b/10,2)),kS(kTP(b+a/100,2)),kS(kTP(a+b/1000,3))],`${b} phần trăm = ${kS(kTP(b/100,2))}. Vậy số đó là ${kS(n)}.`)},
+ '5.stpss':()=>{const a=kTP(kR(100,999)/100,2),b=kTP(a+kM([-1,1])*kR(1,50)/100,2);const ok=a>b?'>':a<b?'<':'=';return{d:'chon',q:`Chọn dấu: <b>${kS(a)} … ${kS(b)}</b>`,ok,sai:['>','<','='].filter(x=>x!=ok),gt:`So phần nguyên trước, rồi so lần lượt hàng phần mười, phần trăm.`}},
+ '5.stpcong':()=>{const a=kTP(kR(100,9999)/100,2),b=kTP(kR(100,9999)/100,2);return Math.random()<.5?kDien(`Đặt tính rồi tính: <b>${kS(a)} + ${kS(b)}</b>`,kS(kTP(a+b,2)),`Đặt dấu phẩy thẳng cột rồi cộng như số tự nhiên: ${kS(kTP(a+b,2))}.`):kDien(`Đặt tính rồi tính: <b>${kS(kTP(a+b,2))} − ${kS(b)}</b>`,kS(a),`Đặt dấu phẩy thẳng cột rồi trừ: ${kS(a)}.`)},
+ '5.stpnhan':()=>{const a=kTP(kR(11,999)/10,1),b=kR(2,9);return kDien(`Đặt tính rồi tính: <b>${kS(a)} × ${b}</b>`,kS(kTP(a*b,1)),`Nhân như số tự nhiên, rồi đếm ${1} chữ số ở phần thập phân để đặt dấu phẩy: ${kS(kTP(a*b,1))}.`)},
+ '5.stpchia':()=>{const b=kR(2,9),q=kTP(kR(11,999)/10,1),a=kTP(q*b,1);return kDien(`Đặt tính rồi tính: <b>${kS(a)} : ${b}</b>`,kS(q),`Chia như số tự nhiên; khi chia tới chữ số đầu tiên của phần thập phân thì viết dấu phẩy vào thương: ${kS(q)}.`)},
+ '5.doidv':()=>{const k=kM([['m','km',1000],['g','kg',1000],['cm','m',100],['kg','tấn',1000]]),n=kR(1,9999);return kChon(`<b>${kS(n)} ${k[0]} = … ${k[1]}</b>`,kS(kTP(n/k[2],3)),[kS(kTP(n/k[2]/10,4)),kS(kTP(n/k[2]*10,3)),kS(n*k[2])],`1 ${k[1]} = ${kS(k[2])} ${k[0]}, nên chia ${kS(n)} cho ${kS(k[2])}: ${kS(kTP(n/k[2],3))} ${k[1]}.`)},
+ '5.dttamgiac':()=>{const a=kR(4,30),h=kR(2,20)*2;return kDien(`Tam giác có đáy <b>${a} cm</b>, chiều cao <b>${h} cm</b>. Diện tích là bao nhiêu cm²?`,a*h/2,`Diện tích tam giác = đáy × chiều cao : 2 = ${a} × ${h} : 2 = ${a*h/2} (cm²).`,'cm²')},
+ '5.dtthang':()=>{const a=kR(6,30),b=kR(2,a-1),h=kR(2,12)*2;return kDien(`Hình thang có hai đáy <b>${a} cm</b> và <b>${b} cm</b>, chiều cao <b>${h} cm</b>. Diện tích là bao nhiêu cm²?`,(a+b)*h/2,`Diện tích = (đáy lớn + đáy bé) × chiều cao : 2 = (${a} + ${b}) × ${h} : 2 = ${(a+b)*h/2} (cm²).`,'cm²')},
+ '5.phantram':()=>{if(Math.random()<.5){const n=kR(2,40)*5,p=kM([10,20,25,50,75]);return kDien(`Tìm <b>${p}%</b> của <b>${n}</b>.`,kS(kTP(n*p/100,2)),`${n} × ${p} : 100 = ${kS(kTP(n*p/100,2))}.`)}const b=kM([20,25,40,50]),a=b*kR(1,3)/kM([1,2,4]);if(a%1)return KH['5.phantram']();return kDien(`Tỉ số phần trăm của <b>${a}</b> và <b>${b}</b> là bao nhiêu %?`,kS(kTP(a/b*100,2)),`${a} : ${b} = ${kS(kTP(a/b,4))}; nhân 100 rồi viết thêm kí hiệu %: ${kS(kTP(a/b*100,2))}%.`,'%')},
+ '5.thetich':()=>{if(Math.random()<.5){const c=kR(2,10);return kDien(`Hình lập phương cạnh <b>${c} cm</b>. Thể tích là bao nhiêu cm³?`,c*c*c,`Thể tích = cạnh × cạnh × cạnh = ${c} × ${c} × ${c} = ${c*c*c} (cm³).`,'cm³')}const a=kR(3,12),b=kR(2,10),c=kR(2,9);return kDien(`Hình hộp chữ nhật dài <b>${a} cm</b>, rộng <b>${b} cm</b>, cao <b>${c} cm</b>. Thể tích là bao nhiêu cm³?`,a*b*c,`Thể tích = dài × rộng × cao = ${a} × ${b} × ${c} = ${a*b*c} (cm³).`,'cm³')},
+ '5.vantoc':()=>{const v=kR(3,12)*5,t=kR(1,5),k=kR(0,2);if(k==0)return kDien(`Một ô tô đi với vận tốc <b>${v} km/giờ</b> trong <b>${t} giờ</b>. Quãng đường ô tô đi được là bao nhiêu km?`,v*t,`Quãng đường = vận tốc × thời gian = ${v} × ${t} = ${v*t} (km).`,'km');if(k==1)return kDien(`Một xe máy đi quãng đường <b>${v*t} km</b> hết <b>${t} giờ</b>. Vận tốc của xe máy là bao nhiêu km/giờ?`,v,`Vận tốc = quãng đường : thời gian = ${v*t} : ${t} = ${v} (km/giờ).`,'km/giờ');return kDien(`Một người đi quãng đường <b>${v*t} km</b> với vận tốc <b>${v} km/giờ</b>. Người đó đi hết bao nhiêu giờ?`,t,`Thời gian = quãng đường : vận tốc = ${v*t} : ${v} = ${t} (giờ).`,'giờ')},
+ '5.tongti':()=>{const a=kR(1,4),b=kR(a+1,7),u=kR(3,30),T=(a+b)*u;return kDien(`Tổng hai số là <b>${T}</b>. Tỉ số của hai số là ${kF(a,b)}. Tìm số bé.`,a*u,`Tổng số phần bằng nhau: ${a} + ${b} = ${a+b}. Giá trị một phần: ${T} : ${a+b} = ${u}. Số bé: ${u} × ${a} = ${a*u}.`)}
+};
+// Câu khuôn từ 4 đề cô giao (lớp 4)
+if(typeof Q!='undefined')for(const k of Object.keys(Q))KH['od.'+k]=()=>{const x=Q[k]();return{d:'chon',q:x.q,ok:x.ok,sai:odBu(x.ok,x.sai),gt:x.gt}};
+function sinhKhuon(k,ts){const f=KH[k];if(!f)return null;for(let i=0;i<8;i++){try{const x=f(ts||{});if(x&&(x.d=='dien'?x.dap!=null:x.ok!=null&&x.sai&&x.sai.length))return x}catch(e){}}return null}
+
+/* ===== Kiểm tra một gói bài (dùng chung cho app Học cùng con và công cụ soạn) =====
+   Trả về {loi:[...], canh:[...], soCau, soKhuon}. loi = phải sửa mới dùng được; canh = nên xem lại. */
+const KG_DANG={chon:'Chọn đáp án',dungsai:'Đúng / Sai',sapxep:'Sắp xếp',dien:'Điền đáp án',nghe:'Nghe rồi chọn',khuon:'Câu tự sinh'};
+function kiemGoi(p,soLanThu=200){const loi=[],canh=[];let soCau=0,soKhuon=0;
+ const L=(m)=>loi.push(m),C=(m)=>canh.push(m),chu=v=>typeof v=='string'&&v.trim().length>0;
+ if(!p||typeof p!='object'||Array.isArray(p)){return{loi:['Không đọc được: nội dung phải là một gói bài dạng JSON { ... }.'],canh,soCau,soKhuon}}
+ if(!chu(p.id))L('Thiếu "id" của gói (ví dụ "l2-tv-hk1").');
+ if(!Number.isInteger(p.lop)||p.lop<0||p.lop>12)L('"lop" phải là số từ 0 (mầm non) đến 12.');
+ if(!chu(p.mon))L('Thiếu "mon" (mã môn, ví dụ "toan", "tv", "ta").');
+ if(!chu(p.tenMon))L('Thiếu "tenMon" (tên môn hiển thị, ví dụ "Tiếng Việt").');
+ if(![1,2].includes(p.hk))L('"hk" phải là 1 hoặc 2 (học kì).');
+ if(!Array.isArray(p.bai)||!p.bai.length){L('Gói chưa có bài nào trong "bai".');return{loi,canh,soCau,soKhuon}}
+ const ids=new Set();
+ p.bai.forEach((b,i)=>{const t=`Bài ${i+1}${b&&b.ten?' ('+String(b.ten).slice(0,40)+')':''}`;
+  if(!b||typeof b!='object'){L(t+': không đúng dạng.');return}
+  if(!chu(b.id))L(t+': thiếu "id".');else if(ids.has(b.id))L(t+': "id" bị trùng với bài khác: '+b.id);else ids.add(b.id);
+  if(!chu(b.ten))L(t+': thiếu tên bài "ten".');
+  if(b.nho!=null&&!Array.isArray(b.nho))L(t+': "nho" (ghi nhớ) phải là danh sách.');
+  if(b.loai!='de'&&!(b.nho||[]).length)C(t+': chưa có ghi nhớ – con sẽ vào làm bài luôn.');
+  if(!Array.isArray(b.cau)||!b.cau.length){L(t+': chưa có câu hỏi.');return}
+  b.cau.forEach((c,j)=>{const tc=`${t}, câu ${j+1}`;if(!c||typeof c!='object'){L(tc+': không đúng dạng.');return}
+   if(!KG_DANG[c.d]){L(tc+': dạng câu "'+c.d+'" không có. Dùng: '+Object.keys(KG_DANG).join(', '));return}
+   if(c.d=='khuon'){soKhuon++;const n=+c.n||1;if(typeof KH=='undefined'||!KH[c.k]){L(tc+': không có khuôn "'+c.k+'".');return}
+    let hong=0;for(let r=0;r<soLanThu;r++){const x=sinhKhuon(c.k,c.ts);if(!x||(x.d!='dien'&&x.sai&&x.sai.length<1))hong++}
+    if(hong)L(tc+`: khuôn "${c.k}" sinh lỗi ${hong}/${soLanThu} lần.`);soCau+=n;return}
+   soCau++;
+   if(c.d!='dungsai'&&!chu(c.q)&&!(c.d=='nghe'&&chu(c.noi)))L(tc+': thiếu nội dung câu hỏi "q".');
+   if(c.d=='chon'||c.d=='nghe'){if(!chu(String(c.ok==null?'':c.ok)))L(tc+': thiếu đáp án đúng "ok".');
+    if(!Array.isArray(c.sai)||!c.sai.length)L(tc+': cần ít nhất 1 đáp án sai trong "sai".');
+    else{if(c.sai.map(String).includes(String(c.ok)))L(tc+': đáp án sai trùng với đáp án đúng.');if(new Set(c.sai.map(String)).size<c.sai.length)C(tc+': có đáp án sai bị lặp.')}}
+   if(c.d=='nghe'&&!chu(c.noi))L(tc+': câu nghe cần "noi" (câu app đọc lên).');
+   if(c.d=='dungsai'){if(!Array.isArray(c.y)||!c.y.length)L(tc+': cần danh sách ý "y" dạng [["câu", true/false], ...].');
+    else c.y.forEach((y,k)=>{if(!Array.isArray(y)||!chu(y[0])||typeof y[1]!='boolean')L(tc+`: ý ${k+1} phải dạng ["câu", true] hoặc ["câu", false].`)})}
+   if(c.d=='sapxep'){if(!Array.isArray(c.ds)||c.ds.length<2)L(tc+': cần ít nhất 2 mảnh trong "ds" (đúng thứ tự).');else if(new Set(c.ds).size<c.ds.length)C(tc+': có mảnh trùng nhau – con xếp khác thứ tự vẫn có thể đúng.')}
+   if(c.d=='dien'&&!chu(String(c.dap==null?'':c.dap)))L(tc+': thiếu đáp án "dap".');
+   if(c.d!='dungsai'&&c.d!='khuon'&&!chu(c.gt))C(tc+': chưa có giải thích "gt" khi con làm sai.');
+   if(/<script|on\w+\s*=|javascript:/i.test(JSON.stringify(c)))L(tc+': có mã lệnh không được phép.')})});
+ return{loi,canh,soCau,soKhuon}}
+
+</script>
+<script>
+/* ===================== Học cùng con – khung chung, đọc nội dung từ kho ===================== */
+const $=s=>document.querySelector(s),app=$('#app'),KEY='hoc-v1',KHO='kho/';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tron=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mot=a=>a[Math.floor(Math.random()*a.length)];
+const homnay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const khongTag=h=>String(h||'').replace(/<svg[\s\S]*?<\/svg>/g,' ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+S=Object.assign({ten:'',lop:null,namHoc:null,slot:'meo',ve:0,hang:[],ky:{},sai:[],xong:{},luat:{ty:.7,baiVe:1,phut:10,choiMax:30},link:'',tgCho:0},S);
+const luu=()=>{S.baoLink=S.link;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let V={m:'nha'};const A={},M={};
+/* ---------- Năm học, lớp, giao diện theo tuổi ---------- */
+const namHocNay=()=>{const d=new Date();return d.getMonth()>=7?d.getFullYear():d.getFullYear()-1};
+const hkNay=()=>{const m=new Date().getMonth()+1;return m>=8?1:m<=5?2:0};
+const lopNay=()=>S.lop==null?null:Math.min(12,S.lop+Math.max(0,Math.min(12,namHocNay()-(+S.namHoc>2000?+S.namHoc:namHocNay()))));
+const TEN_LOP=l=>l==0?'Mầm non':'Lớp '+l;
+const giaoDien=l=>l==null?'tieu':l<=1?'mam':l<=5?'tieu':'lon';
+const MON_BIEU={toan:'🔢',tv:'📖',ta:'🔤',kh:'🔬',ls:'🗺️',tin:'💻',chu:'🔤','toan-de':'📝',dd:'🌱',nhac:'🎵',mt:'🎨'};
+/* ---------- Lời nói, âm thanh, khen ---------- */
+let giongVi=null;const timGiong=()=>{try{const v=speechSynthesis.getVoices();giongVi=v.find(x=>/vi/i.test(x.lang))||null}catch(e){}};try{speechSynthesis.onvoiceschanged=timGiong;timGiong()}catch(e){}
+function doc(t,lang){try{if(lang=='vi'||lang=='vi-VN')lang=null;if(!t||S.tatTieng)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(khongTag(t));u.lang=lang||'vi-VN';if(!lang&&giongVi)u.voice=giongVi;u.rate=giaoDien(lopNay())=='mam'?.9:1;speechSynthesis.speak(u)}catch(e){}}
+let ac=null;function hieu(k){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);const f={dung:[660,880],sai:[300,220],qua:[520,780,1040]}[k]||[600];let t=ac.currentTime;g.gain.value=.08;f.forEach((x,i)=>o.frequency.setValueAtTime(x,t+i*.12));o.start(t);o.stop(t+f.length*.12+.05)}catch(e){}}
+function bung(n=40){const g=document.createElement('div');g.className='giay';const m=['#FF8FB1','#FFD66B','#5DBB8A','#5B8DEF','#C59BFF'];for(let i=0;i<n;i++){const x=document.createElement('i');x.style.left=Math.random()*100+'%';x.style.background=mot(m);x.style.animationDelay=Math.random()*.6+'s';g.appendChild(x)}document.body.appendChild(g);setTimeout(()=>g.remove(),2600)}
+function khen(t){let k=$('#khen');if(k)k.remove();k=document.createElement('div');k.id='khen';k.innerHTML=t;document.body.appendChild(k);setTimeout(()=>k.remove(),Math.min(6000,3000+khongTag(t).length*60))}
+const LOI_KHEN=['Giỏi quá!','Đúng rồi!','Tuyệt vời!','Chính xác!','Con làm tốt lắm!'],LOI_VIEN=['Chưa đúng rồi, mình xem lại nhé.','Gần đúng rồi, cố lên!','Không sao, sai để nhớ lâu hơn.'];
+/* ---------- Ghi và gửi kết quả về app Bố mẹ (cùng định dạng Meomeo / Gấu Tuyết) ---------- */
+function ghi(loai,o={}){S.hang=S.hang||[];S.hang.push({t:new Date().toISOString(),loai,...o,nguon:'hoc',...(S.slot=='gt'?{app:'gt'}:{})});if(S.hang.length>3000)S.hang.splice(0,S.hang.length-3000);luu()}
+let dangGui=false;
+async function guiChac(url,lo,be){const body=JSON.stringify({be,id:lo[0].t+'~'+lo[lo.length-1].t+'~'+lo.length,ds:lo});try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body});const t=(await r.text()).trim();if(t=='ok')return true;S.guiLoi={luc:Date.now(),t:t.slice(0,120)};return false}catch(e){await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body});return true}}
+async function guiDi(){if(dangGui||!S.link||!(S.hang||[]).length||navigator.onLine===false)return;dangGui=true;const lo=S.hang.slice(0,200);
+ try{if(await guiChac(S.link,lo,S.ten)){S.hang.splice(0,lo.length);S.guiLuc=new Date().toISOString();S.guiLoi=null}luu()}catch(e){}dangGui=false}
+setInterval(guiDi,30000);setTimeout(guiDi,4000);
+/* thời gian học: chỉ tính khi đang ở màn học và có chạm trong 2 phút */
+let cham=Date.now();addEventListener('pointerdown',()=>{cham=Date.now()},true);
+const MAN_HOC=['bai','hoi','ketqua'];
+setInterval(()=>{if(document.hidden||!MAN_HOC.includes(V.m)||Date.now()-cham>120000)return;S.tgCho=(S.tgCho||0)+5;if(S.tgCho>=300)xaTG()},5000);
+function xaTG(){if((S.tgCho||0)<30)return;ghi('tg',{hoc:Math.round(S.tgCho/6)/10,choi:0});S.tgCho=0;luu()}
+/* ngay lúc này */
+function moTa(){if(S.khoaApp)return['khac','App đang bị bố mẹ dừng'];const m=V.m;
+ if(m=='hoi'&&V.ds){const d=V.ds.filter(q=>q.dung===true).length,ten=V.kieu=='de'?'Làm '+V.ten:V.kieu=='kt'?'Làm bài kiểm tra hôm nay':V.kieu=='on'?'Ôn câu từng sai':'Làm bài "'+V.ten+'"';return['hoc',`${ten}: câu ${Math.min(V.k+1,V.ds.length)}/${V.ds.length}, đúng ${d}`]}
+ if(m=='bai')return['hoc','Đọc ghi nhớ bài "'+(V.b&&V.b.ten||'')+'"'];if(m=='mon')return['hoc','Đang chọn bài môn '+(V.tenMon||'')];
+ return['khac',{nha:'Ở màn hình chính',ban:'Xem bản đồ kỹ năng',bome:'Ở mục dành cho bố mẹ',ketqua:'Xem kết quả bài',dau:'Mới mở app'}[m]||'Đang dùng app']}
+let ttCu='',ttLuc=0;function guiTT(tat){if(!S.link)return;const[k,mo]=tat?['tat','Đã thoát app hoặc tắt màn hình']:moTa();
+ const body=JSON.stringify({tt:{ai:S.slot=='gt'?'gt':'meo',be:S.ten,t:Date.now(),k,mo,ng:Math.floor((Date.now()-cham)/60000)}});ttLuc=Date.now();
+ try{if(tat&&navigator.sendBeacon){navigator.sendBeacon(S.link,new Blob([body],{type:'text/plain'}));return}fetch(S.link,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body}).catch(()=>{})}catch(e){}}
+setInterval(()=>{if(document.hidden)return;const mo=moTa()[1];if((mo!==ttCu&&Date.now()-ttLuc>6000)||Date.now()-ttLuc>45000){ttCu=mo;guiTT()}},3000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){xaTG();guiTT(1);if(S.link&&(S.hang||[]).length&&navigator.sendBeacon){const lo=S.hang.slice(0,200);if(navigator.sendBeacon(S.link,new Blob([JSON.stringify({be:S.ten,ds:lo})],{type:'text/plain'}))){S.hang.splice(0,lo.length);luu()}}}else{ttCu='';ttLuc=0}});
+/* cài đặt từ app Bố mẹ (con lớn đọc phần gt, con nhỏ đọc phần chung như Meomeo) */
+function apCD(c){if(!c||typeof c!='object')return;let doi=0,tang=0;const so=(v,a,b)=>{v=+v;return isFinite(v)&&v>=a&&v<=b};
+ if(c.khoaApp!=null&&!!c.khoaApp!==!!S.khoaApp){S.khoaApp=!!c.khoaApp;doi=1}
+ if(c.sua&&c.sua>(S.cdSua||0)){if(so(c.baiVe,1,5))S.luat.baiVe=+c.baiVe;if(so(c.phut,1,60))S.luat.phut=+c.phut;if(so(c.choiMax,0,240))S.luat.choiMax=+c.choiMax;S.cdSua=c.sua;doi=1}
+ S.daTang=S.daTang||[];(Array.isArray(c.tang)?c.tang:[]).forEach(t=>{if(t&&t.id&&!S.daTang.includes(t.id)&&Date.now()-t.id<3*86400000){S.daTang.push(t.id);const n=Math.min(Math.max(+t.n||1,1),5);S.ve+=n;tang+=n;doi=1}});
+ if(!doi)return;S.daTang=S.daTang.slice(-40);luu();ghi('nhancd',{sua:c.sua||0,veCon:S.ve});ve();if(tang)setTimeout(()=>{hieu('qua');khen(`🎟️ Bố mẹ tặng con ${tang} vé chơi!`);doc(`Bố mẹ vừa tặng con ${tang} vé chơi!`)},500)}
+async function layCD(){if(!S.link||navigator.onLine===false||document.hidden)return;try{const c=await (await fetch(S.link+'?cd=1&t='+Date.now(),{cache:'no-store'})).json();apCD(S.slot=='gt'?(c.gt||{}):c)}catch(e){}}
+setInterval(layCD,60000);setTimeout(layCD,2500);
+/* ---------- Kho nội dung ---------- */
+let ML=null,KN={};const GOI_NHO={};
+const goiRieng=()=>{try{return JSON.parse(localStorage.getItem('hoc-goi-rieng')||'[]')}catch(e){return[]}};
+async function napMucLuc(){if(ML)return ML;try{const [a,b]=await Promise.all([fetch(KHO+'muc-luc.json',{cache:'no-cache'}).then(r=>r.json()),fetch(KHO+'ky-nang.json',{cache:'no-cache'}).then(r=>r.json())]);ML=a.goi;b.forEach(k=>KN[k.id]=k)}catch(e){ML=[]}
+ goiRieng().forEach(p=>{ML=ML.filter(m=>m.id!=p.id);ML.push({id:p.id,lop:p.lop,mon:p.mon,tenMon:p.tenMon,hk:p.hk,rieng:1,soBai:p.bai.length,de:p.bai.some(b=>b.loai=='de')?1:0});GOI_NHO[p.id]=p;p.bai.forEach(b=>(b.ky||[b.id]).forEach(k=>{if(!KN[k])KN[k]={id:k,lop:p.lop,mon:p.mon,ten:b.ten,goi:p.id,bai:b.id,can:b.can||[]}}))});return ML}
+async function napGoi(id){if(GOI_NHO[id])return GOI_NHO[id];const m=(ML||[]).find(x=>x.id==id);if(!m)return null;try{const p=await (await fetch(KHO+m.file,{cache:'no-cache'})).json();GOI_NHO[id]=p;return p}catch(e){return null}}
+async function timBai(goiId,baiId){const p=await napGoi(goiId);return p&&{p,b:p.bai.find(x=>x.id==baiId)}}
+/* ---------- Kỹ năng: đếm đúng/sai, tìm kỹ năng nền khi yếu ---------- */
+const kyS=id=>S.ky[id]||(S.ky[id]={n:0,d:0,g:[]});
+function ghiKy(id,dung){if(!id)return;const k=kyS(id);k.n++;if(dung)k.d++;k.g.push(dung?1:0);if(k.g.length>12)k.g.shift();k.luc=Date.now()}
+const tyLe=id=>{const k=S.ky[id];return k&&k.g.length?k.g.reduce((a,b)=>a+b,0)/k.g.length:null};
+const muc=id=>{const k=S.ky[id],t=tyLe(id);if(!k||!k.g.length)return['chua','#E3E3E3','Chưa học'];if(k.g.length<6)return['tap','#BFD9FF','Mới tập'];if(t<.6)return['yeu','#FFB4A6','Cần ôn'];if(t<.85)return['kha','#FFE08A','Khá'];return['vung','#9BE3B8','Vững']};
+const yeu=id=>{const k=S.ky[id];return k&&k.g.length>=6&&tyLe(id)<.6};
+function nenYeu(id,sau=0,da=new Set()){const k=KN[id];if(!k||sau>4)return[];const o=[];(k.can||[]).forEach(c=>{if(da.has(c))return;da.add(c);if(KN[c]){const t=tyLe(c);if(t==null||t<.85)o.push({...KN[c],sau});o.push(...nenYeu(c,sau+1,da))}});return o}
+/* ---------- Biến câu trong kho thành câu cho con làm ---------- */
+function moRong(b,kieu){const o=[];(b.cau||[]).forEach(c=>{if(c.d=='khuon'){for(let i=0;i<(+c.n||1);i++){const x=sinhKhuon(c.k,c.ts);if(x)o.push({...x,ky:(b.ky||[b.id])[0],tu:b.id})}}else o.push({...c,ky:(b.ky||[b.id])[0],tu:b.id})});
+ if(kieu=='de')return o;return o.length>12?tron(o).slice(0,10):tron(o)}
+function chuanBi(q){if(q.d=='chon'||q.d=='nghe')q.op=tron([String(q.ok),...(q.sai||[]).map(String)]);if(q.d=='sapxep'){q.tron=tron(q.ds.map((t,i)=>({t,i})));if(q.tron.every((x,i)=>x.i==i)&&q.ds.length>1)q.tron.reverse();q.chon=[]}if(q.d=='dungsai')q.tl=q.y.map(()=>null);if(q.d=='dien')q.nhap='';return q}
+const chuan=s=>String(s==null?'':s).toLowerCase().replace(/<[^>]+>/g,'').replace(/\s+/g,'').replace(/[.。]$/,'');
+const khopDien=(nhap,dap)=>{const a=chuan(nhap),b=chuan(dap);if(!a)return false;if(a==b)return true;if(!b.includes('.')&&a.replace(/\./g,'')==b)return true;return a.replace(/\./g,',')==b.replace(/\./g,',')};
+const soPhim=dap=>/^[\d\s,./:+−-]+$/.test(String(dap));
+/* ---------- Màn hình ---------- */
+function ve(){const l=lopNay();document.body.className=giaoDien(l);if(S.khoaApp){app.innerHTML=`<div class="khoa"><div><div style="font-size:80px">🌙</div><h1>Bố mẹ đã cho app nghỉ</h1><p>Con đi chơi việc khác nhé!</p></div></div>`;return}
+ if(!S.ten||S.lop==null)V={m:'dau'};const f=M[V.m]||M.nha;const h=f();if(h!=null)app.innerHTML=h;window.scrollTo&&window.scrollTo(0,V.cuon||0);V.cuon=0;sauVe()}
+function sauVe(){if(V.m=='hoi'){const q=V.ds[V.k];if(q&&!q.daDoc){q.daDoc=1;if(q.d=='nghe')setTimeout(()=>doc(q.noi),250);else if(giaoDien(lopNay())=='mam')setTimeout(()=>doc(q.q),250)}}}
+const dauTrang=(tieuDe,ve0=1)=>`<div class="dau">${ve0?`<button data-a="ve" data-v="${V.lui||'nha'}" style="min-height:44px">← Về</button>`:'<span></span>'}<span class="ten">${tieuDe}</span><span class="chip" title="Vé chơi">🎟️ ${S.ve}</span></div>`;
+M.dau=()=>`<h1>👋 Chào mừng đến với Học cùng con</h1><div class="the"><p style="margin-top:0">Bố mẹ điền giúp con mấy thông tin này nhé. Sau này đổi được trong mục <b>Bố mẹ</b>.</p>
+ <label>Tên con</label><input id="ften" maxlength="24" value="${esc(S.ten)}" placeholder="Ví dụ: Linh Chi">
+ <label>Con đang học</label><select id="flop">${[0,1,2,3,4,5,6,7,8,9,10].map(l=>`<option value="${l}" ${S.lop==l?'selected':''}>${l==0?'Mầm non (5–6 tuổi)':'Lớp '+l}</option>`).join('')}</select>
+ <p class="nho2">Mỗi năm, từ tháng 8 app tự lên lớp cho con.</p>
+ <label>Trên app Bố mẹ, con là</label><select id="fslot"><option value="gt" ${S.slot=='gt'?'selected':''}>Con lớn</option><option value="meo" ${S.slot!='gt'?'selected':''}>Con nhỏ</option></select>
+ <button data-a="luudau" style="width:100%;margin-top:16px;background:var(--vang)">Bắt đầu học ✨</button></div>`;
+A.luudau=()=>{const t=($('#ften').value||'').trim();if(!t){alert('Bố mẹ nhập tên con nhé.');return 1}S.ten=t.slice(0,24);S.lop=+$('#flop').value;S.namHoc=namHocNay();S.lopDaBao=S.lop;S.slot=$('#fslot').value=='gt'?'gt':'meo';luu();ghi('lenlop',{lop:S.lop,ghichu:'Đặt lớp'});V={m:'nha'};ve();return 1};
+function monTheoLop(l){const ds=(ML||[]).filter(m=>m.lop==l),o={};ds.forEach(m=>{const k=m.mon;(o[k]=o[k]||{mon:k,tenMon:m.tenMon,goi:[]}).goi.push(m)});return Object.values(o).sort((a,b)=>(a.mon=='toan-de')-(b.mon=='toan-de'))}
+const loiChao=()=>{const h=new Date().getHours();return h<11?'Chào buổi sáng':h<14?'Chào buổi trưa':h<18?'Chào buổi chiều':'Chào buổi tối'};
+M.nha=()=>{if(!ML){napMucLuc().then(()=>ve());return dauTrang('Học cùng con',0)+'<p>Đang mở sách vở…</p>'}
+ const l=lopNay(),gd=giaoDien(l),mon=monTheoLop(l),kt=S.ktNgay==homnay(),soSai=(S.sai||[]).length;
+ const yeuDs=Object.keys(S.ky).filter(yeu).filter(id=>KN[id]&&KN[id].lop==l).slice(0,3);
+ let h=dauTrang(`${loiChao()}, ${esc(S.ten)}!`,0)+`<p style="margin:-4px 0 12px;color:var(--nhat);font-weight:700">${TEN_LOP(l)} · ${hkNay()?'Học kì '+hkNay():'Nghỉ hè'}</p>`;
+ if(S.lopDaBao!=l){S.lopDaBao=l;luu();ghi('lenlop',{lop:l});setTimeout(()=>{bung(60);khen(`🎉 Con đã lên ${TEN_LOP(l)}!`);doc(`Chúc mừng con đã lên ${TEN_LOP(l)}!`)},400)}
+ if(!mon.length){const duoi=[...new Set((ML||[]).filter(m=>m.lop<l).map(m=>m.lop))].sort((a,b)=>b-a)[0];
+  h+=`<div class="the">📚 Bài ${TEN_LOP(l).toLowerCase()} đang được soạn. ${duoi!=null?`Trong lúc chờ, con ôn lại <b>${TEN_LOP(duoi)}</b> nhé.`:''}</div>`;if(duoi!=null)h+=`<div class="luoi">${monTheoLop(duoi).map(m=>`<button data-a="mon" data-v="${duoi}|${esc(m.mon)}"><span class="bieu">${MON_BIEU[m.mon]||'📘'}</span>${esc(m.tenMon)}<small>${TEN_LOP(duoi)}</small></button>`).join('')}</div>`}
+ else h+=`<h2>${gd=='mam'?'Hôm nay con học gì?':'Môn học'}</h2><div class="luoi">${mon.map(m=>{const xong=m.goi.reduce((s,g)=>s+Object.keys(S.xong).filter(k=>k.startsWith(g.id+'/')).length,0),tong=m.goi.reduce((s,g)=>s+g.soBai,0);return`<button data-a="mon" data-v="${l}|${esc(m.mon)}"><span class="bieu">${MON_BIEU[m.mon]||'📘'}</span>${esc(m.tenMon)}<small style="color:var(--nhat)">${xong}/${tong} bài</small></button>`}).join('')}</div>`;
+ if(yeuDs.length)h+=`<div class="the" style="margin-top:14px;background:#FFF4EF"><b>🧱 Cần ôn lại</b>${yeuDs.map(id=>{const n=nenYeu(id)[0];return`<p style="margin:6px 0">${esc(KN[id].ten)}${n?` – nên ôn bài nền <b>${esc(n.ten)}</b> (${TEN_LOP(n.lop)}). <button data-a="moBai" data-v="${esc(n.goi)}|${esc(n.bai)}" style="min-height:40px;padding:2px 12px">Ôn ngay</button>`:''}</p>`}).join('')}</div>`;
+ h+=`<h2>Ôn luyện</h2><div class="luoi"><button data-a="kt" ${kt?'disabled':''}><span class="bieu">📝</span>Bài kiểm tra hôm nay<small>${kt?'Con làm rồi, mai nhé':'10 câu · được mở quà'}</small></button><button data-a="on" ${soSai?'':'disabled'}><span class="bieu">🔁</span>Ôn câu từng sai<small>${soSai} câu</small></button><button data-a="ve" data-v="ban"><span class="bieu">🗺️</span>Bản đồ kỹ năng<small>Con giỏi phần nào</small></button><button data-a="choi" ${S.ve>0?'':'disabled'}><span class="bieu">🎡</span>Khu vui chơi<small>${S.ve} vé</small></button></div>
+ <div style="text-align:center;margin-top:22px"><button data-a="bome" style="min-height:44px;background:transparent;box-shadow:none;border-style:dashed">👨‍👩‍👧 Dành cho bố mẹ</button></div>`;return h};
+A.ve=v=>{V=v=='mon'&&V.ctx&&V.ctx.mon?{m:'mon',...V.ctx}:{m:v||'nha'};ve();return 1};
+A.mon=v=>{const[l,mon]=v.split('|');V={m:'mon',lop:+l,mon,tenMon:(ML.find(m=>m.lop==+l&&m.mon==mon)||{}).tenMon||''};ve();return 1};
+M.mon=()=>{const goi=(ML||[]).filter(m=>m.lop==V.lop&&m.mon==V.mon).sort((a,b)=>a.hk-b.hk);const ch=goi.filter(g=>!GOI_NHO[g.id]);if(ch.length){Promise.all(ch.map(g=>napGoi(g.id))).then(()=>{if(V.m=='mon')ve()});return dauTrang(esc(V.tenMon))+'<p>Đang mở sách…</p>'}
+ const hk=hkNay();let h=dauTrang(`${MON_BIEU[V.mon]||'📘'} ${esc(V.tenMon)}`)+`<p style="margin:-4px 0 10px;color:var(--nhat);font-weight:700">${TEN_LOP(V.lop)}</p>`;
+ goi.forEach(g=>{const p=GOI_NHO[g.id];if(!p)return;h+=`<h2>${p.bai.some(b=>b.loai=='de')?'Đề ôn tập':'Học kì '+p.hk}${p.hk==hk&&!p.bai.some(b=>b.loai=='de')?' <span class="chip">đang học</span>':''}</h2><div class="ds">${p.bai.map((b,i)=>{const x=S.xong[p.id+'/'+b.id],y=(b.ky||[]).some(yeu);
+  return`<button data-a="moBai" data-v="${esc(p.id)}|${esc(b.id)}"><span>${b.loai=='de'?'📝':x?'✅':'📘'}</span><span>${i+1}. ${esc(b.ten)}${y?' <span class="chip" style="background:#FFB4A6">cần ôn</span>':''}</span><span class="sao">${x?(b.loai=='de'?x.best+' điểm':'⭐'.repeat(x.sao||1)):''}</span></button>`}).join('')}</div>`});
+ return h};
+A.moBai=async v=>{const[g,b]=v.split('|');if(!ML)await napMucLuc();const r=await timBai(g,b);if(!r||!r.b){alert('Không mở được bài này.');return 1}
+ const lui=V.m=='mon'?'mon':'nha',ctx={lop:V.lop,mon:V.mon,tenMon:V.tenMon};
+ if(r.b.loai=='de'||!(r.b.nho||[]).length){batDau(r.p,r.b,ctx,lui);return 1}
+ V={m:'bai',p:r.p,b:r.b,ctx,lui};ve();setTimeout(()=>{if(giaoDien(lopNay())=='mam')doc(r.b.nho[0])},300);return 1};
+M.bai=()=>{const b=V.b;return dauTrang('📒 Ghi nhớ')+`<h1 style="font-size:1.3em">${esc(b.ten)}</h1><div class="the">${b.nho.map((t,i)=>`<div class="nho">${t} <button data-a="docnho" data-v="${i}" style="min-height:36px;padding:0 10px;margin-left:6px;box-shadow:none;border-width:2px" aria-label="Đọc">🔊</button></div>`).join('')}</div><button data-a="lam" style="width:100%;background:var(--vang)">✏️ Làm bài</button>`};
+A.docnho=v=>{doc(V.b.nho[+v]);return 1};
+A.lam=()=>{batDau(V.p,V.b,V.ctx,V.lui=='bai'?'mon':V.lui);return 1};
+function batDau(p,b,ctx,lui){const kieu=b.loai=='de'?'de':'bai',ds=moRong(b,kieu).map(chuanBi);if(!ds.length){alert('Bài này chưa có câu hỏi.');return}
+ V={m:'hoi',kieu,p,b,ten:b.ten,mon:p.tenMon,ds,k:0,bd:Date.now(),ctx,lui:lui=='bai'?'mon':lui};if(ctx){V.lop=ctx.lop;V.mon2=ctx.mon}ve()}
+/* ---------- Làm câu hỏi ---------- */
+M.hoi=()=>{const q=V.ds[V.k],thi=V.kieu=='de'||V.kieu=='kt',n=V.ds.length;
+ let h=dauTrang(V.kieu=='de'?'📝 '+esc(V.ten):V.kieu=='kt'?'📝 Kiểm tra':V.kieu=='on'?'🔁 Ôn câu sai':esc(V.ten))+`<div class="nho2">Câu ${V.k+1}/${n}${thi?'':' · đúng '+V.ds.filter(x=>x.dung===true).length}</div><div class="tien"><i style="width:${V.k/n*100}%"></i></div><div class="the">`;
+ const loa=q.noi||giaoDien(lopNay())=='mam'?`<button data-a="nghe" style="min-height:44px;padding:0 12px;float:right;margin:0 0 6px 8px">🔊</button>`:'';
+ h+=`${loa}<div class="cauhoi">${q.q||''}</div>${q.hien?`<div>${q.hien}</div>`:''}`;
+ const da=q.dung!=null;
+ if(q.d=='chon'||q.d=='nghe'){const ngan=q.op.every(o=>khongTag(o).length<=8);h+=`<div class="chon ${ngan?'ngan':''}">${q.op.map((o,i)=>`<button data-a="chon" data-v="${i}" ${da?'disabled':''} class="${da&&!thi?(o==String(q.ok)?'dung':o==q.tl?'sai':''):da&&o==q.tl?'da':''}">${o}</button>`).join('')}</div>`}
+ if(q.d=='dungsai')h+=q.y.map((y,i)=>`<div class="ys"><span>${y[0]}</span><button data-a="ds" data-v="${i}|1" class="${q.tl[i]===true?'da':''}" ${da?'disabled':''}>Đúng</button><button data-a="ds" data-v="${i}|0" class="${q.tl[i]===false?'da':''}" ${da?'disabled':''}>Sai</button>${da&&!thi?(q.tl[i]===y[1]?' ✅':' ❌ '+(y[1]?'Đúng':'Sai')):''}</div>`).join('')+(da?'':`<button data-a="nop" ${q.tl.includes(null)?'disabled':''} style="width:100%;margin-top:8px">Kiểm tra</button>`);
+ if(q.d=='sapxep')h+=`<div class="dong">${q.chon.map((i,k)=>`<button data-a="bo" data-v="${k}" ${da?'disabled':''} style="min-height:44px">${esc(q.ds[i])}</button>`).join('')||'<span class="nho2">Chạm các mảnh bên dưới theo đúng thứ tự</span>'}</div><div class="manh">${q.tron.map(x=>q.chon.includes(x.i)?'':`<button data-a="xep" data-v="${x.i}" ${da?'disabled':''}>${esc(x.t)}</button>`).join('')}</div>${da?'':`<button data-a="nop" ${q.chon.length<q.ds.length?'disabled':''} style="width:100%">Kiểm tra</button>`}`;
+ if(q.d=='dien'){const phim=soPhim(q.dap);h+=`<div style="display:flex;gap:8px;align-items:center;margin-top:10px">${phim?`<div class="o-dien" id="odien">${esc(q.nhap)||'&nbsp;'}</div>`:`<input id="odien" class="o-dien" value="${esc(q.nhap)}" ${da?'disabled':''} autocomplete="off">`}${q.don?`<b>${esc(q.don)}</b>`:''}</div>`;
+  if(phim&&!da)h+=`<div class="phim">${['7','8','9','⌫','4','5','6',',','1','2','3','/','0',' ','−'].map(k=>`<button data-a="phim" data-v="${k==' '?'cach':k}">${k==' '?'␣':k}</button>`).join('')}<button data-a="nop" style="background:var(--vang)">OK</button></div>`;else if(!da)h+=`<button data-a="nop" style="width:100%;margin-top:10px">Kiểm tra</button>`}
+ h+='</div>';
+ if(da&&!thi)h+=`<div class="bao ${q.dung?'ok':'x'}"><b>${q.dung?'✅ '+mot(LOI_KHEN):'❌ '+mot(LOI_VIEN)}</b>${!q.dung&&q.d!='dungsai'?`<div>Đáp án đúng: <b>${q.d=='sapxep'?esc(q.ds.join(' ')):q.d=='dien'?esc(q.dap)+(q.don?' '+esc(q.don):''):q.ok}</b></div>`:''}${q.gt?`<div style="margin-top:6px">${q.gt}</div>`:''}</div>`;
+ if(da)h+=`<button data-a="tiep" style="width:100%;margin-top:14px;background:var(--vang)">${V.k+1<n?'Câu tiếp →':'Xem kết quả 🎉'}</button>`;
+ return h};
+A.nghe=()=>{const q=V.ds[V.k];doc(q.noi||q.q);return 1};
+const xong=(dung)=>{const q=V.ds[V.k],thi=V.kieu=='de'||V.kieu=='kt';q.dung=dung;ghiKy(q.ky,dung);
+ if(V.kieu=='on'){if(dung)S.sai=S.sai.filter(x=>x.id!=q.saiId)}else if(!dung){S.sai=(S.sai||[]).filter(x=>!(x.q.q==q.q&&x.q.d==q.d));const{op,tron:_t,chon,tl,nhap,dung:_d,daDoc,...goc}=q;S.sai.push({id:Date.now()+''+Math.random(),q:goc,ten:V.ten,t:Date.now()});S.sai=S.sai.slice(-80)}
+ luu();if(!thi){hieu(dung?'dung':'sai');if(dung&&giaoDien(lopNay())!='lon')doc(mot(LOI_KHEN))}
+ if(thi){V.k++;if(V.k>=V.ds.length){ketThuc();return}}ve()};
+A.chon=v=>{const q=V.ds[V.k];if(q.dung!=null)return 1;q.tl=q.op[+v];xong(q.tl==String(q.ok));return 1};
+A.ds=v=>{const[i,b]=v.split('|'),q=V.ds[V.k];q.tl[+i]=b=='1';ve();return 1};
+A.xep=v=>{const q=V.ds[V.k];q.chon.push(+v);ve();return 1};
+A.bo=v=>{const q=V.ds[V.k];q.chon.splice(+v,1);ve();return 1};
+A.phim=v=>{const q=V.ds[V.k];if(v=='⌫')q.nhap=q.nhap.slice(0,-1);else if(q.nhap.length<16)q.nhap+=v=='cach'?' ':v;const o=$('#odien');if(o)o.innerHTML=esc(q.nhap)||'&nbsp;';return 1};
+A.nop=()=>{const q=V.ds[V.k];if(q.dung!=null)return 1;
+ if(q.d=='dungsai'){if(q.tl.includes(null))return 1;xong(q.y.every((y,i)=>q.tl[i]===y[1]))}
+ else if(q.d=='sapxep'){xong(q.chon.map(i=>q.ds[i]).join(' ')==q.ds.join(' '))}
+ else if(q.d=='dien'){const o=$('#odien');if(o&&o.tagName=='INPUT')q.nhap=o.value;if(!String(q.nhap).trim()){khen('Con nhập đáp án đã nhé ✏️');return 1}q.tl=q.nhap;xong(khopDien(q.nhap,q.dap)||khopDien(String(q.nhap).replace(/−/g,'-'),String(q.dap).replace(/−/g,'-')))}
+ return 1};
+A.tiep=()=>{V.k++;if(V.k>=V.ds.length)ketThuc();else ve();return 1};
+function ketThuc(){const ds=V.ds,d=ds.filter(q=>q.dung===true).length,n=ds.length,diem=Math.round(d/n*100)/10,ty=d/n,giay=Math.round((Date.now()-V.bd)/1000);
+ let veMoi=0,goiY=null;
+ if(V.kieu=='bai'){const kk=V.p.id+'/'+V.b.id,cu=S.xong[kk]||{},sao=ty>=.9?3:ty>=.7?2:1;S.xong[kk]={best:Math.max(cu.best||0,diem),sao:Math.max(cu.sao||0,sao),t:Date.now()};
+  if(ty>=(S.luat.ty||.7)){veMoi=S.luat.baiVe||1;S.ve+=veMoi}
+  ghi('bai',{mon:V.mon,tro:V.ten,dung:d,tong:n,dat:ty>=.7?'1':'0',...(veMoi?{ve:'1'}:{}),ky:(V.b.ky||[])[0]||'',lop:V.p.lop});if(veMoi)ghi('ve',{veCon:S.ve});
+  const k=(V.b.ky||[])[0];if(k&&yeu(k))goiY=nenYeu(k)[0]||null}
+ if(V.kieu=='de'){const kk=V.p.id+'/'+V.b.id,cu=S.xong[kk]||{};S.xong[kk]={best:Math.max(cu.best||0,diem),t:Date.now()};
+  ghi('thi',{mon:'Toán',tro:V.ten,dung:d,tong:n,diem,giay,cauSai:ds.map((q,i)=>q.dung?null:i+1).filter(Boolean).join(', ').slice(0,30)})}
+ if(V.kieu=='kt'){S.ktNgay=homnay();ghi('kt',{mon:'Tổng hợp',tro:'Bài kiểm tra hôm nay',dung:d,tong:n,diem,giay})}
+ if(V.kieu=='on')ghi('on',{dung:d,tong:n,con:(S.sai||[]).length});
+ luu();guiDi();V={...V,m:'ketqua',d,n,diem,veMoi,goiY};ve();
+ if(ty>=.7){bung(ty>=.9?80:40);hieu('qua')}
+ if(V.kieu=='de'||V.kieu=='kt')try{qtThuong(diem,V.kieu=='kt'?'Bài kiểm tra hôm nay':V.ten)}catch(e){}
+ doc(ty>=.9?`Tuyệt vời! Con đúng ${d} trên ${n} câu.`:ty>=.7?`Giỏi lắm! Con đúng ${d} trên ${n} câu.`:`Con đúng ${d} trên ${n} câu. Mình ôn lại nhé!`)}
+M.ketqua=()=>{const ty=V.d/V.n,thi=V.kieu=='de'||V.kieu=='kt';let h=dauTrang('Kết quả')+`<div class="the" style="text-align:center"><div style="font-size:70px">${ty>=.9?'🏆':ty>=.7?'🌟':'💪'}</div><h1>${thi?String(V.diem).replace('.',',')+' điểm':`Đúng ${V.d}/${V.n} câu`}</h1>${thi?`<p>Đúng ${V.d}/${V.n} câu</p>`:''}${V.veMoi?`<p class="chip">🎟️ +${V.veMoi} vé chơi</p>`:V.kieu=='bai'?`<p class="nho2">Đúng từ ${Math.ceil((S.luat.ty||.7)*V.n)} câu là được vé chơi.</p>`:''}</div>`;
+ if(V.goiY)h+=`<div class="the" style="background:#FFF4EF">🧱 Phần này con còn hay nhầm. Mình ôn lại bài nền <b>${esc(V.goiY.ten)}</b> (${TEN_LOP(V.goiY.lop)}) trước nhé.<button data-a="moBai" data-v="${esc(V.goiY.goi)}|${esc(V.goiY.bai)}" style="width:100%;margin-top:10px">Ôn bài nền</button></div>`;
+ if(thi){const sai=V.ds.map((q,i)=>({q,i})).filter(x=>!x.q.dung);if(sai.length)h+=`<h2>Xem lại câu sai</h2>`+sai.map(({q,i})=>`<div class="the"><div class="nho2">Câu ${i+1}</div><div class="cauhoi">${q.q||''}</div>${q.hien||''}<p>Con chọn: <b>${q.d=='dungsai'?'(chưa đúng hết)':esc(q.tl==null?'—':khongTag(q.tl))}</b><br>Đáp án: <b>${q.d=='dien'?esc(q.dap):q.d=='sapxep'?esc(q.ds.join(' ')):q.d=='dungsai'?q.y.map(y=>khongTag(y[0])+': '+(y[1]?'Đúng':'Sai')).join('; '):q.ok}</b></p>${q.gt?`<div class="nho">${q.gt}</div>`:''}</div>`).join('')}
+ h+=`<div class="hang"><button data-a="ve" data-v="${V.lui||'nha'}">← Về</button>${V.kieu=='bai'||V.kieu=='de'?`<button data-a="lamlai" style="background:var(--vang)">↻ Làm lại</button>`:''}</div>`;return h};
+A.lamlai=()=>{batDau(V.p,V.b,V.ctx,V.lui);return 1};
+/* ---------- Ôn câu sai, kiểm tra hôm nay ---------- */
+A.on=()=>{const ds=tron(S.sai||[]).slice(0,10).map(x=>chuanBi({...x.q,saiId:x.id}));if(!ds.length)return 1;V={m:'hoi',kieu:'on',ten:'Ôn câu sai',ds,k:0,bd:Date.now(),lui:'nha'};ve();return 1};
+A.kt=async()=>{if(S.ktNgay==homnay())return 1;const l=lopNay(),hk=hkNay()||2;let goi=(ML||[]).filter(m=>m.lop==l&&!m.de);const ps=(await Promise.all(goi.map(g=>napGoi(g.id)))).filter(Boolean);
+ let bai=[];ps.forEach(p=>p.bai.forEach(b=>{if(S.xong[p.id+'/'+b.id])bai.push(b)}));if(bai.length<2)ps.filter(p=>p.hk==hk||hk==0).forEach(p=>bai.push(...p.bai));
+ if(!bai.length){alert('Chưa có bài cho '+TEN_LOP(l)+'.');return 1}
+ let ds=[];for(let i=0;i<40&&ds.length<10;i++){const b=mot(bai),c=moRong(b,'bai');if(c.length){const x=mot(c);if(!ds.some(y=>y.q==x.q))ds.push(x)}}
+ V={m:'hoi',kieu:'kt',ten:'Bài kiểm tra hôm nay',mon:'Tổng hợp',ds:ds.map(chuanBi),k:0,bd:Date.now(),lui:'nha'};ve();return 1};
+/* ---------- Bản đồ kỹ năng ---------- */
+M.ban=()=>{const l=lopNay();if(!ML){napMucLuc().then(ve);return''}
+ const ds=Object.values(KN).filter(k=>k.lop==l&&!k.mon.endsWith('-de')&&!/\.de$/.test(k.id));let h=dauTrang('🗺️ Bản đồ kỹ năng')+`<p class="nho2">Màu: <span style="color:#2E8B57">●</span> vững · <span style="color:#C99A00">●</span> khá · <span style="color:#E5604D">●</span> cần ôn · <span style="color:#5B8DEF">●</span> mới tập · ⚪ chưa học. Khi một phần cần ôn, app chỉ ra bài nền ở lớp dưới.</p>`;
+ const mon={};ds.forEach(k=>(mon[k.mon]=mon[k.mon]||[]).push(k));
+ Object.entries(mon).forEach(([m,a])=>{const ten=(ML.find(x=>x.lop==l&&x.mon==m)||{}).tenMon||m;h+=`<h2>${MON_BIEU[m]||'📘'} ${esc(ten)}</h2><div class="the">`+a.map(k=>{const[x,mau,chu]=muc(k.id),t=tyLe(k.id);let r=`<div class="ky"><span class="m" style="background:${mau}"></span><b>${esc(k.ten)}</b><small>${chu}${t!=null&&S.ky[k.id].g.length>=3?' · '+Math.round(t*100)+'%':''}</small></div>`;
+  if(x=='yeu')r+=nenYeu(k.id).slice(0,3).map(n=>`<div class="ky nen"><span>↳</span><b>Nền: ${esc(n.ten)} <small>(${TEN_LOP(n.lop)})</small></b><button data-a="moBai" data-v="${esc(n.goi)}|${esc(n.bai)}" style="min-height:36px;padding:0 10px">Ôn</button></div>`).join('');return r}).join('')+'</div>'});
+ return h||dauTrang('Bản đồ kỹ năng')+'<p>Chưa có kỹ năng cho lớp này.</p>'};
+/* ---------- Khu vui chơi (dùng chung trang khu vui chơi, đọc vé của app này) ---------- */
+A.choi=()=>{if(S.ve<=0){khen('Con làm bài để được vé chơi nhé 🎟️');return 1}xaTG();luu();location.href='choi/';return 1};
+/* ---------- Dành cho bố mẹ ---------- */
+A.bome=()=>{const a=2+Math.floor(Math.random()*8),b=3+Math.floor(Math.random()*7);const t=prompt(`Phần này dành cho bố mẹ.\n${a} × ${b} = ?`);if(t==null)return 1;if(+t!==a*b){alert('Chưa đúng.');return 1}V={m:'bome'};ve();return 1};
+M.bome=()=>{const l=lopNay(),rieng=goiRieng();return dauTrang('👨‍👩‍👧 Bố mẹ')+`<div class="the"><h2 style="margin-top:0">Thông tin của con</h2>
+ <label>Tên con</label><input id="bten" value="${esc(S.ten)}" maxlength="24">
+ <label>Đang học</label><select id="blop">${[0,1,2,3,4,5,6,7,8,9,10,11,12].map(x=>`<option value="${x}" ${l==x?'selected':''}>${x==0?'Mầm non':'Lớp '+x}</option>`).join('')}</select>
+ <label>Trên app Bố mẹ, con là</label><select id="bslot"><option value="gt" ${S.slot=='gt'?'selected':''}>Con lớn</option><option value="meo" ${S.slot!='gt'?'selected':''}>Con nhỏ</option></select>
+ <label><input type="checkbox" id="btt" style="width:auto" ${S.tatTieng?'checked':''}> Tắt giọng đọc</label>
+ <button data-a="luubm" style="width:100%;margin-top:12px">💾 Lưu</button></div>
+ <div class="the"><h2 style="margin-top:0">🔗 Kết nối app Bố mẹ</h2><p class="nho2">${S.link?'✅ Đã kết nối'+(S.guiLuc?' · gửi lần cuối '+new Date(S.guiLuc).toLocaleString('vi-VN'):'')+((S.hang||[]).length?` · còn ${S.hang.length} kết quả chờ gửi`:''):'Chưa kết nối – kết quả vẫn được giữ lại, khi kết nối sẽ tự gửi.'}</p>${typeof ghepO=='function'?ghepO():''}
+ <details><summary>Hoặc dán link kết nối</summary><input id="blink" value="${esc(S.link)}" placeholder="https://…"><button data-a="luulink" style="width:100%;margin-top:8px">Lưu link</button></details></div>
+ <div class="the"><h2 style="margin-top:0">📥 Bài tự soạn</h2><p class="nho2">Dán gói bài soạn ở công cụ <b>Soạn bài</b> (hoặc nhờ AI soạn theo mẫu) vào đây. App kiểm tra trước khi thêm.</p>
+ <textarea id="bgoi" rows="4" placeholder='{"id":"rieng-...","lop":2,"mon":"tv",...}'></textarea><button data-a="themgoi" style="width:100%;margin-top:8px">Kiểm tra và thêm</button><div id="bbao"></div>
+ ${rieng.length?`<p><b>Đã thêm:</b></p>`+rieng.map(p=>`<div class="ky"><b>${esc(p.tenMon)} – ${TEN_LOP(p.lop)} HK${p.hk} (${p.bai.length} bài)</b><button data-a="xoagoi" data-v="${esc(p.id)}" style="min-height:36px;padding:0 10px">Xóa</button></div>`).join(''):''}
+ <p class="nho2"><a href="soan/" target="_blank">✏️ Mở công cụ Soạn bài</a></p></div>
+ <div class="the"><h2 style="margin-top:0">Luật vé chơi</h2><p class="nho2">Đúng từ 70% số câu → +${S.luat.baiVe} vé. Mỗi vé chơi ${S.luat.phut} phút. Bố mẹ đổi trong app Bố mẹ (Cài đặt).</p></div>`};
+A.luubm=()=>{const t=($('#bten').value||'').trim();if(t)S.ten=t.slice(0,24);const l=+$('#blop').value;if(l!==lopNay()){S.lop=l;S.namHoc=namHocNay();S.lopDaBao=l;ghi('lenlop',{lop:l,ghichu:'Bố mẹ đổi lớp'})}S.slot=$('#bslot').value=='gt'?'gt':'meo';S.tatTieng=$('#btt').checked;luu();khen('Đã lưu ✅');ve();return 1};
+A.luulink=()=>{const v=($('#blink').value||'').trim();if(v&&!/^https:\/\/[\w.-]+\/(n\/[\w-]+\/[\w-]+|macros\/s\/[\w-]+\/exec)$/.test(v)){alert('Link chưa đúng. Bố mẹ sao chép lại ở app Bố mẹ: Cài đặt → Kết nối.');return 1}S.link=v;luu();if(v){ghi('thu',{ghichu:'Kết nối Học cùng con'});guiDi()}ve();return 1};
+A.themgoi=()=>{const bao=t=>{$('#bbao').innerHTML=t};let p;try{p=JSON.parse($('#bgoi').value)}catch(e){bao('<p style="color:var(--do)">❌ Không đọc được. Dán đúng nguyên gói JSON (bắt đầu bằng { và kết thúc bằng }).</p>');return 1}
+ const r=kiemGoi(p,60);if(r.loi.length){bao(`<p style="color:var(--do)"><b>❌ Cần sửa ${r.loi.length} lỗi:</b></p><ul>${r.loi.slice(0,12).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`);return 1}
+ if(JSON.stringify(p).length>400000){bao('❌ Gói quá lớn (tối đa khoảng 400 KB). Chia thành nhiều gói nhỏ.');return 1}
+ p.rieng=1;const ds=goiRieng().filter(x=>x.id!=p.id);ds.push(p);try{localStorage.setItem('hoc-goi-rieng',JSON.stringify(ds))}catch(e){bao('❌ Máy hết chỗ lưu.');return 1}ML=null;KN={};Object.keys(GOI_NHO).forEach(k=>delete GOI_NHO[k]);
+ napMucLuc().then(()=>{ve();setTimeout(()=>khen(`✅ Đã thêm ${p.bai.length} bài (${r.soCau} câu)${r.canh.length?' · '+r.canh.length+' lưu ý':''}`),50)});return 1};
+A.xoagoi=v=>{if(!confirm('Xóa gói bài này khỏi máy? Kết quả con đã làm vẫn giữ.'))return 1;localStorage.setItem('hoc-goi-rieng',JSON.stringify(goiRieng().filter(x=>x.id!=v)));ML=null;KN={};Object.keys(GOI_NHO).forEach(k=>delete GOI_NHO[k]);napMucLuc().then(ve);return 1};
+/* ---------- Bấm ---------- */
+app.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;const f=A[t.dataset.a];if(f){e.preventDefault();f(t.dataset.v)}});
+app.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='odien'){e.preventDefault();A.nop()}});
+/* ===== Kết nối với app Bố mẹ bằng mã 6 số ===== */
+async function ghepLayDanhBa(){const r=await fetch('/meomeo/ghep.json?t='+Date.now(),{cache:'no-store'});return (await r.json()).api||''}
+const ghepO=()=>`<div style="margin:8px 0 4px"><b>🔢 Kết nối bằng mã 6 số</b> <small style="opacity:.75">(cách nhanh)</small></div><div style="display:flex;gap:8px;align-items:stretch"><input type="tel" inputmode="numeric" pattern="[0-9]*" id="maghep" maxlength="7" placeholder="● ● ● ● ● ●" autocomplete="off" style="flex:1;min-width:0;font-size:28px;letter-spacing:8px;text-align:center;padding:8px;border:2px solid var(--ink,#333);border-radius:12px"><button data-a="ghepma" style="margin:0;min-width:110px">Kết nối</button></div><p id="ghepbao" style="margin:6px 0 12px;font-size:15px;opacity:.85">Trên app Bố mẹ: <b>⚙️ Cài đặt → 🔗 Kết nối → Tạo mã ghép máy</b>, rồi gõ 6 số vào đây.</p>`;
+A.ghepma=()=>{const i=document.getElementById('maghep'),ma=(i&&i.value||'').replace(/\D/g,''),bao=t=>{const b=document.getElementById('ghepbao');if(b)b.innerHTML=t};
+ if(ma.length!=6){bao('⚠️ Mã gồm đúng <b>6 chữ số</b>.');return 1}
+ bao('⏳ Đang kết nối…');
+ (async()=>{try{const d=await ghepLayDanhBa();if(!d){bao('Cách kết nối bằng mã chưa được bật. Bố mẹ dùng cách dán link ở dưới nhé.');return}
+  const r=await (await fetch(d+'/ghep?ma='+ma+'&t='+Date.now(),{cache:'no-store'})).json();
+  if(!r.url){bao('❌ Mã không đúng hoặc đã quá 10 phút. Bố mẹ tạo mã mới rồi gõ lại nhé.');return}
+  if(typeof GOI!='undefined')S.baoLink=r.url;else S.link=r.url;S.guiLoi=null;luu();
+  try{if(typeof guiGT=='function')guiGT();else if(typeof guiDi=='function')guiDi()}catch(e){}
+  ve();setTimeout(()=>bao('✅ <b>Đã kết nối với app Bố mẹ!</b> Kết quả học sẽ tự gửi về.'),60)}catch(e){bao('📶 Chưa kết nối được. Kiểm tra mạng rồi thử lại.')}})();
+ return 1};
+
+/* ===== QUÀ THẬT: bài thi, bài kiểm tra → hộp quà bí mật (học, ôn, bài tập chỉ cho vé chơi) =====
+   Bố mẹ đặt danh sách quà, ngưỡng điểm, số hộp tối đa mỗi tuần trong app Bố mẹ (Cài đặt → Quà thật). */
+const QT_MD=[{id:'but',ten:'Hộp bút chì màu',e:'🖍️',l:'dd',bat:1},{id:'so',ten:'Cuốn sổ tay xinh',e:'📒',l:'dd',bat:1},{id:'tay',ten:'Cục tẩy hình thú',e:'🐰',l:'dd',bat:1},
+ {id:'dan',ten:'Tấm nhãn dán lấp lánh',e:'✨',l:'dd',bat:1},{id:'kep',ten:'Kẹp tóc, kẹp sách xinh',e:'🎀',l:'dc',bat:1},{id:'thu',ten:'Thú bông nhỏ',e:'🧸',l:'dc',bat:1},
+ {id:'ga',ten:'Đi ăn gà rán',e:'🍗',l:'an',bat:1},{id:'pz',ten:'Đi ăn pizza',e:'🍕',l:'an',bat:1}];
+window.QT=1;
+const qtS=()=>{S.qt=Object.assign({luot:0,tuan:'',nTuan:0,ls:[]},S.qt||{});return S.qt};
+const qtCD=()=>{const c=S.qtCD||{};return{ds:(Array.isArray(c.qua)&&c.qua.length?c.qua:QT_MD).filter(x=>x&&x.bat!==0&&x.ten),ng:+c.quaNguong||8,tuan:+c.quaTuan||3}};
+const qtTuanK=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const qtGhi=(l,o)=>{try{typeof ghiGT=='function'?ghiGT(l,o):ghi(l,o)}catch(e){}};
+const qtNoi=t=>{try{if(typeof doc=='function')doc(t,'vi',null,'me')}catch(e){}};
+const qtLop=h=>{let o=document.getElementById('qtlop');if(!o){o=document.createElement('div');o.id='qtlop';o.style.cssText='position:fixed;inset:0;z-index:996;background:rgba(40,30,60,.55);display:flex;align-items:center;justify-content:center;padding:18px';document.body.appendChild(o)}
+ o.innerHTML=`<div style="background:#fff;border:4px solid #3B2A20;border-radius:28px;max-width:460px;width:100%;padding:22px;text-align:center;font-size:20px;box-shadow:0 8px 0 #3B2A20">${h}</div>`;return o};
+const qtDong=()=>{const o=document.getElementById('qtlop');if(o)o.remove();qtNut()};
+// Gọi khi xong một bài thi / bài kiểm tra (điểm thang 10)
+function qtThuong(diem,ten){const Q=qtS(),C=qtCD(),k=qtTuanK();if(Q.tuan!=k){Q.tuan=k;Q.nTuan=0}
+ diem=Math.round(diem*10)/10;const dd=String(diem).replace('.',',');
+ if(!C.ds.length)return;
+ if(diem<C.ng){setTimeout(()=>{qtLop(`<div style="font-size:64px">💪</div><b>Con được ${dd} điểm.</b><p>Từ <b>${C.ng} điểm</b> là được mở hộp quà bí mật. Lần sau cố lên nhé!</p><button data-qt="dong" style="width:100%">Vâng ạ</button>`);qtNoi(`Con được ${dd} điểm. Từ ${C.ng} điểm là được mở hộp quà. Cố lên nhé!`)},900);return}
+ const muon=diem>=10?2:1,con=Math.max(0,C.tuan-Q.nTuan),n=Math.min(muon,con);
+ if(!n){setTimeout(()=>{qtLop(`<div style="font-size:64px">🌟</div><b>Giỏi quá, ${dd} điểm!</b><p>Tuần này con đã nhận đủ <b>${C.tuan} hộp quà</b> rồi. Tuần sau làm bài tốt sẽ có hộp quà tiếp nhé!</p><button data-qt="dong" style="width:100%">Vâng ạ</button>`);qtNoi(`Giỏi quá! Tuần này con đã nhận đủ hộp quà rồi. Tuần sau làm tốt sẽ có tiếp nhé!`)},900);return}
+ Q.luot+=n;Q.nTuan+=n;luu();qtGhi('hopqua',{tro:ten||'Bài kiểm tra',diem,luot:n});
+ setTimeout(()=>{qtLop(`<div style="font-size:84px;animation:qtrung 1s ease-in-out infinite">🎁</div><b style="font-size:24px">${dd} điểm! Con được ${n} lượt mở hộp quà bí mật!</b><p>Quà thật do bố mẹ chuẩn bị.</p><div style="display:flex;gap:10px"><button data-qt="mo" style="flex:1;background:#FF8FB1">🎁 Mở ngay</button><button data-qt="dong" style="flex:1">Để sau</button></div>`);qtNoi(`Giỏi quá! Con được ${n} lượt mở hộp quà bí mật!`);try{bung(40)}catch(e){}},900)}
+function qtMo(){const Q=qtS(),C=qtCD();if(Q.luot<=0||!C.ds.length){qtDong();return}
+ qtLop(`<div id="qthop" style="font-size:120px;display:inline-block;animation:qtlac .18s linear infinite">🎁</div><p><b>Đang mở hộp quà…</b></p>`);
+ setTimeout(()=>{const g=C.ds[Math.floor(Math.random()*C.ds.length)];Q.luot--;Q.ls.push({t:Date.now(),id:g.id,ten:g.ten,e:g.e,l:g.l});Q.ls=Q.ls.slice(-30);
+  try{S.kho=S.kho||[];S.kho.push({k:'qt-'+(g.id||''),ten:g.ten,ngay:new Date().toISOString(),trao:0})}catch(e){}
+  luu();qtGhi('qua',{qua:g.ten});try{bung(60)}catch(e){}
+  const an=g.l=='an';
+  qtLop(`<div style="font-size:110px">${g.e||'🎁'}</div><b style="font-size:26px">${esc(g.ten)}!</b><p>${an?'🎟️ <b>Phiếu hẹn</b>: bố mẹ sẽ đưa con đi khi sắp xếp được nhé.':'Con đưa máy cho <b>bố mẹ xem</b> để nhận quà nhé!'}</p>${Q.luot>0?`<button data-qt="mo" style="width:100%;background:#FF8FB1;margin-bottom:8px">🎁 Mở hộp tiếp (còn ${Q.luot})</button>`:''}<button data-qt="dong" style="width:100%">Tuyệt quá!</button>`);
+  qtNoi(an?`Hoan hô! Con trúng phiếu hẹn ${g.ten}. Bố mẹ sẽ đưa con đi khi sắp xếp được nhé!`:`Hoan hô! Con trúng ${g.ten}! Con đưa máy cho bố mẹ xem để nhận quà nhé!`)},1600)}
+// nút hộp quà nổi ở màn hình chính khi còn lượt chưa mở
+function qtNut(){let b=document.getElementById('qtnut');const n=(S.qt&&S.qt.luot)||0,o=V&&V.m=='nha'&&n>0&&!document.getElementById('qtlop');
+ if(!o){if(b)b.remove();return}
+ if(!b){b=document.createElement('button');b.id='qtnut';b.dataset.qt='mo';b.style.cssText='position:fixed;right:16px;bottom:18px;z-index:990;font-size:22px;padding:12px 18px;border-radius:999px;border:3px solid #3B2A20;background:#FFB3C9;box-shadow:0 5px 0 #3B2A20;animation:qtrung 1.4s ease-in-out infinite';document.body.appendChild(b)}
+ b.textContent='🎁 Mở hộp quà ('+n+')'}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-qt]');if(!t)return;e.stopPropagation();e.preventDefault();if(t.dataset.qt=='mo')qtMo();else qtDong()},true);
+{const st=document.createElement('style');st.textContent='@keyframes qtrung{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.08) rotate(-4deg)}}@keyframes qtlac{0%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}100%{transform:rotate(-10deg)}}#qtlop button{font-size:20px;padding:12px;border-radius:16px;border:3px solid #3B2A20;background:#fff;font-weight:700}';document.head.appendChild(st)}
+setInterval(qtNut,800);
+// nhận cài đặt quà từ app Bố mẹ
+{const g0=typeof apCDGT=='function'?'gt':typeof apCD=='function'?'meo':'';
+ const boc=f=>function(c){try{if(c&&typeof c=='object'&&(c.qua||c.quaNguong||c.quaTuan)){S.qtCD={qua:c.qua,quaNguong:c.quaNguong,quaTuan:c.quaTuan};luu()}}catch(e){}return f.apply(this,arguments)};
+ if(g0=='gt')apCDGT=boc(apCDGT);else if(g0=='meo')apCD=boc(apCD)}
+// Gấu Tuyết: học, ôn không còn mở mảnh ghép; bài thi, đề cô giao, kiểm tra cuối tuần → hộp quà
+if(typeof congManh=='function'){congManh=function(){};
+ const dv0=datVe;datVe=function(dung,tong){const r=dv0.apply(this,arguments);try{if((V.thi||V.ktt)&&tong&&!V.daQT){V.daQT=1;qtThuong(dung/tong*10,V.odCo?'Đề cô giao số '+V.odCo:V.ktt?'Kiểm tra cuối tuần':'Thi thử')}}catch(e){}return r}}
+window.__qt={thuong:qtThuong,mo:qtMo,dv:()=>String(datVe).slice(0,70),cm:()=>String(congManh).slice(0,40),S:()=>S.qt};
+
+napMucLuc().then(()=>{if(V.m=='nha')ve()});ve();
+window.__hoc={S:()=>S,V:()=>V,datV:v=>{V=v;ve()},ve:()=>ve(),A,KN:()=>KN,ML:()=>ML,apCD,ketThuc:()=>ketThuc()};
+</script></body></html>

@@ -1,0 +1,204 @@
+{
+ "phienBan": "2026.12",
+ "tao": "2026-12-30T04:42:38.485Z",
+ "goi": [
+  {
+   "id": "l0-chu-hk1",
+   "lop": 0,
+   "mon": "chu",
+   "tenMon": "Làm quen chữ cái",
+   "hk": 1,
+   "file": "lop0/chu-hk1.json",
+   "phienBan": "2026.12",
+   "soBai": 4,
+   "de": 0
+  },
+  {
+   "id": "l0-toan-hk1",
+   "lop": 0,
+   "mon": "toan",
+   "tenMon": "Làm quen với Toán",
+   "hk": 1,
+   "file": "lop0/toan-hk1.json",
+   "phienBan": "2026.12",
+   "soBai": 5,
+   "de": 0
+  },
+  {
+   "id": "l1-toan-hk1",
+   "lop": 1,
+   "mon": "toan",
+   "tenMon": "Toán",
+   "hk": 1,
+   "file": "lop1/toan-hk1.json",
+   "phienBan": "2026.12",
+   "soBai": 7,
+   "de": 0
+  },
+  {
+   "id": "l1-toan-hk2",
+   "lop": 1,
+   "mon": "toan",
+   "tenMon": "Toán",
+   "hk": 2,
+   "file": "lop1/toan-hk2.json",
+   "phienBan": "2026.12",
+   "soBai": 6,
+   "de": 0
+  },
+  {
+   "id": "l2-toan-hk1",
+   "lop": 2,
+   "mon": "toan",
+   "tenMon": "Toán",
+   "hk": 1,
+   "file": "lop2/toan-hk1.json",
+   "phienBan": "2026.12",
+   "soBai": 4,
+   "de": 0
+  },
+  {
+   "id": "l2-toan-hk2",
+   "lop": 2,
+   "mon": "toan",
+   "tenMon": "Toán",
+   "hk": 2,
+   "file": "lop2/toan-hk2.json",
+   "phienBan": "2026.12",
+   "soBai": 5,
+   "de": 0
+  },
+  {
+   "id": "l3-toan-hk1",
+   "lop": 3,
+   "mon": "toan",
+   "tenMon": "Toán",
+   "hk": 1,
+   "file": "lop3/toan-hk1.json",
+   "phienBan": "2026.12",
+   "soBai": 7,
+   "de": 0
+  },
+  {
+   "id": "l3-toan-hk2",
+   "lop": 3,
+   "mon": "toan",
+   "tenMon": "Toán",
+   "hk": 2,
+   "file": "lop3/toan-hk2.json",
+   "phienBan": "2026.12",
+   "soBai": 5,
+   "de": 0
+  },
+  {
+   "id": "l4-kh-hk1",
+   "lop": 4,
+   "mon": "kh",
+   "tenMon": "Khoa học",
+   "hk": 1,
+   "file": "lop4/kh-hk1.json",
+   "phienBan": "2026.12",
+   "soBai": 6,
+   "de": 0
+  },
+  {
+   "id": "l4-ls-hk1",
+   "lop": 4,
+   "mon": "ls",
+   "tenMon": "Lịch sử và Địa lí",
+   "hk": 1,
+   "file": "lop4/ls-hk1.json",
+   "phienBan": "2026.12",
+   "soBai": 3,
+   "de": 0
+  },
+  {
+   "id": "l4-ta-hk1",
+   "lop": 4,
+   "mon": "ta",
+   "tenMon": "Tiếng Anh",
+   "hk": 1,
+   "file": "lop4/ta-hk1.json",
+   "phienBan": "2026.12",
+   "soBai": 4,
+   "de": 0
+  },
+  {
+   "id": "l4-tin-hk1",
+   "lop": 4,
+   "mon": "tin",
+   "tenMon": "Tin học",
+   "hk": 1,
+   "file": "lop4/tin-hk1.json",
+   "phienBan": "2026.12",
+   "soBai": 10,
+   "de": 0
+  },
+  {
+   "id": "l4-toan-de-hk1",
+   "lop": 4,
+   "mon": "toan-de",
+   "tenMon": "Đề cô giao – Toán",
+   "hk": 1,
+   "file": "lop4/toan-de-hk1.json",
+   "phienBan": "2026.12",
+   "soBai": 4,
+   "de": 1
+  },
+  {
+   "id": "l4-toan-hk1",
+   "lop": 4,
+   "mon": "toan",
+   "tenMon": "Toán",
+   "hk": 1,
+   "file": "lop4/toan-hk1.json",
+   "phienBan": "2026.12",
+   "soBai": 6,
+   "de": 0
+  },
+  {
+   "id": "l4-toan-hk2",
+   "lop": 4,
+   "mon": "toan",
+   "tenMon": "Toán",
+   "hk": 2,
+   "file": "lop4/toan-hk2.json",
+   "phienBan": "2026.12",
+   "soBai": 5,
+   "de": 0
+  },
+  {
+   "id": "l4-tv-hk1",
+   "lop": 4,
+   "mon": "tv",
+   "tenMon": "Tiếng Việt",
+   "hk": 1,
+   "file": "lop4/tv-hk1.json",
+   "phienBan": "2026.12",
+   "soBai": 9,
+   "de": 0
+  },
+  {
+   "id": "l5-toan-hk1",
+   "lop": 5,
+   "mon": "toan",
+   "tenMon": "Toán",
+   "hk": 1,
+   "file": "lop5/toan-hk1.json",
+   "phienBan": "2026.12",
+   "soBai": 7,
+   "de": 0
+  },
+  {
+   "id": "l5-toan-hk2",
+   "lop": 5,
+   "mon": "toan",
+   "tenMon": "Toán",
+   "hk": 2,
+   "file": "lop5/toan-hk2.json",
+   "phienBan": "2026.12",
+   "soBai": 4,
+   "de": 0
+  }
+ ]
+}

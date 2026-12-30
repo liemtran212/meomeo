@@ -51,7 +51,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const dk=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const gio=d=>{const x=new Date(d);return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
 const THU=['CN','T2','T3','T4','T5','T6','T7'];
-const AI={be:'bé',bo:'Bố',me:'Mẹ',chi:'Chị Linh Chi',co:'Cô Hương',chu:'Chú Thắng',cau:'Cậu Trưởng',mo:'Mợ Dịu'};const MA0={nhancd:'Máy bé nhận cài đặt',nhakhoa:'Chơi nha khoa'};const MA={cau:'Câu hỏi',luot:'Xong một bài',manh:'Mở mảnh ghép',qua:'Nhận quà',choi:'Dùng vé chơi',thoitrang:'Chơi thời trang',nhacon:'Việc nhà',kt:'Bài kiểm tra',hopqua:'Được hộp quà',nauan:'Chơi nấu ăn',bay:'Chơi Mèo bay',thu:'Gửi thử',tangve:'Bố mẹ tặng vé',trao:'Bố mẹ đã trao quà',tg:'Thời gian dùng app',on:'Ôn hôm nay',lt:'Học chữ',tche:'Truyện chế',tm:'Học Toán',cegiao:'Bài chị giao',cechung:'Nhiệm vụ chị em',cegv:'Em làm bài chị giao',chuoi:'Chuỗi ngày học',cdo:'Câu đố hôm nay',bai:'Xong một bài',thi:'Thi thử',ve:'Được vé',...MA0};
+const AI={be:'bé',bo:'Bố',me:'Mẹ',chi:'Chị Linh Chi',co:'Cô Hương',chu:'Chú Thắng',cau:'Cậu Trưởng',mo:'Mợ Dịu'};const MA0={nhancd:'Máy bé nhận cài đặt',nhakhoa:'Chơi nha khoa',lenlop:'Lên lớp'};const MA={cau:'Câu hỏi',luot:'Xong một bài',manh:'Mở mảnh ghép',qua:'Nhận quà',choi:'Dùng vé chơi',thoitrang:'Chơi thời trang',nhacon:'Việc nhà',kt:'Bài kiểm tra',hopqua:'Được hộp quà',nauan:'Chơi nấu ăn',bay:'Chơi Mèo bay',thu:'Gửi thử',tangve:'Bố mẹ tặng vé',trao:'Bố mẹ đã trao quà',tg:'Thời gian dùng app',on:'Ôn hôm nay',lt:'Học chữ',tche:'Truyện chế',tm:'Học Toán',cegiao:'Bài chị giao',cechung:'Nhiệm vụ chị em',cegv:'Em làm bài chị giao',chuoi:'Chuỗi ngày học',cdo:'Câu đố hôm nay',bai:'Xong một bài',thi:'Thi thử',ve:'Được vé',...MA0};
 const ct=s=>{const o={};String(s||'').split('; ').forEach(p=>{const i=p.indexOf(': ');if(i>0)o[p.slice(0,i)]=p.slice(i+2)});return o};
 const phut=x=>{x=Math.round(x);return x<60?x+' phút':Math.floor(x/60)+' giờ '+(x%60?x%60+' phút':'')};
 let NDK=null;fetch('../noidung.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{NDK=j;ve()}).catch(()=>{});
@@ -125,6 +125,7 @@ function cau(x){const o=x.o;switch(x.loai){
  case 'Chơi thời trang':return '👗 Thiết kế đồ cho '+esc(AI[o.ai||x.hd]||x.hd)+(o.dip?' đi '+esc(String(o.dip).replace(/^đi /,'')):'')+(o.sao?' · '+'⭐'.repeat(+o.sao):'');
  case 'Chơi nấu ăn':return '🍳 Nấu món '+esc(o.mon||x.hd)+(o.sao?' · '+'⭐'.repeat(+o.sao):'');
  case 'Được hộp quà':return '🎁 Được '+esc(o.luot||1)+' lượt mở hộp quà ('+esc(o.tro||'')+', '+esc(String(o.diem).replace('.',','))+' điểm)';
+ case 'Lên lớp':return '🎓 '+(o.ghichu?esc(o.ghichu)+': ':'Lên ')+(o.lop==0||o.lop=='0'?'Mầm non':'Lớp '+esc(o.lop));
  case 'Bài kiểm tra':return '📝 '+esc(o.tro||'Bài kiểm tra')+': <b>'+esc(o.diem)+' điểm</b> ('+esc(o.dung)+'/'+esc(o.tong)+')';
  case 'Việc nhà':return '🏠 Làm việc nhà: '+esc(o.viec||'')+(o.sao?' · '+'⭐'.repeat(+o.sao):'');
  case 'Chơi Mèo bay':{const na=String(o.chang||'').startsWith('Nấc');return '🐱 Mèo bay '+(na?'':'chặng ')+esc(o.chang||x.hd)+': '+esc(o.diem)+(na?' cột':' điểm')+(o.qua=='1'?(na?' – lên nấc mới!':' – qua chặng!'):'')}
